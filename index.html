@@ -1403,7 +1403,7 @@
   // === MULTI-LANGUAGE SWITCHER (KO / EN / JA / ZH) ===
   const I18N = {
     ko: {
-      nav: ['홈','캘린더','신상품','최근 판매가','커뮤니티'],
+      nav: ['홈','캘린더','신상품','커뮤니티','최근 판매가'],
       searchPh: '짱구 굿즈·일정·게시글 검색',
       write: '글쓰기', writeNew: '새 글 쓰기', writePlus: '+ 글쓰기',
       quick: ['전체 캘린더','한국 소식','일본 가챠','중국 굿즈','커뮤니티','최근 판매가'],
@@ -1415,7 +1415,7 @@
       moreBtn: '전체보기 →'
     },
     en: {
-      nav: ['Home','Calendar','New Items','Market Price','Community'],
+      nav: ['Home','Calendar','New Items','Community','Market Price'],
       searchPh: 'Search Shin-chan goods, events, posts',
       write: 'Write', writeNew: 'New Post', writePlus: '+ Write',
       quick: ['All Events','Korea News','Japan Gacha','China Goods','Community','Market Price'],
@@ -1427,7 +1427,7 @@
       moreBtn: 'See all →'
     },
     ja: {
-      nav: ['ホーム','カレンダー','新商品','最近相場','コミュニティ'],
+      nav: ['ホーム','カレンダー','新商品','コミュニティ','最近相場'],
       searchPh: 'クレしんグッズ・日程・投稿を検索',
       write: '投稿', writeNew: '新規投稿', writePlus: '+ 投稿',
       quick: ['全体予定','韓国ニュース','日本ガシャ','中国グッズ','コミュニティ','最近相場'],
@@ -1439,7 +1439,7 @@
       moreBtn: '一覧 →'
     },
     zh: {
-      nav: ['首页','日历','新品','近期成交价','社区'],
+      nav: ['首页','日历','新品','社区','近期成交价'],
       searchPh: '搜索蜡笔小新周边、日程、帖子',
       write: '发帖', writeNew: '发布新帖', writePlus: '+ 发帖',
       quick: ['全部日历','韩国资讯','日本扭蛋','中国周边','社区','近期成交价'],
@@ -1661,13 +1661,19 @@
   pSel.addEventListener('change', (e) => loadPreset(e.target.value));
   function calcUpdate() {
     const retailKrw = (parseFloat(rIn.value)||0) * (parseFloat(fxIn.value)||1);
-    const total = (parseFloat(mIn.value)||0) + (parseFloat(feeIn.value)||0);
-    const diff = total - retailKrw, pct = retailKrw ? diff/retailKrw*100 : 0;
-    document.getElementById('premiumPct').textContent = `${pct>=0?'+':''}${pct.toFixed(1)}%`;
-    document.getElementById('premiumDiff').textContent = diff>=0 ? `정가보다 +${fmt(diff)}원 비쌈` : `정가보다 ${fmt(Math.abs(diff))}원 저렴`;
     const vb = document.getElementById('verdictBadge');
-    vb.className = 'verdict ' + (pct<=0?'good':pct<=70?'warn':'hot');
-    vb.textContent = pct<=0?'정가 이하':pct<=30?'소폭 플미':pct<=70?'플미 주의':'과열 플미';
+    if (mIn.value === '') {
+      document.getElementById('premiumPct').textContent = '—';
+      document.getElementById('premiumDiff').textContent = '판매완료 실거래가가 아직 확인되지 않았어요';
+      vb.className = 'verdict'; vb.textContent = '시세 미확인';
+    } else {
+      const total = (parseFloat(mIn.value)||0) + (parseFloat(feeIn.value)||0);
+      const diff = total - retailKrw, pct = retailKrw ? diff/retailKrw*100 : 0;
+      document.getElementById('premiumPct').textContent = `${pct>=0?'+':''}${pct.toFixed(1)}%`;
+      document.getElementById('premiumDiff').textContent = diff>=0 ? `정가보다 +${fmt(diff)}원 비쌈` : `정가보다 ${fmt(Math.abs(diff))}원 저렴`;
+      vb.className = 'verdict ' + (pct<=0?'good':pct<=70?'warn':'hot');
+      vb.textContent = pct<=0?'정가 이하':pct<=30?'소폭 플미':pct<=70?'플미 주의':'과열 플미';
+    }
     const cb = document.getElementById('customsBadge'), cf = document.getElementById('customsFill'), cd = document.getElementById('customsDetail');
     if (curSel.value === 'KRW') { cb.className='verdict good'; cb.textContent='국내 구매'; cf.style.width='0%'; cd.textContent='국내 정발 상품은 관부가세 대상이 아니에요.'; }
     else {
