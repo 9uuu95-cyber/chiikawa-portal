@@ -3,27 +3,31 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>짱구 포털</title>
-<meta name="description" content="짱구는 못말려(크레용 신짱) 한·일·중 팝업·체험전·가챠 발매 캘린더, 신상품, 번개장터·메루카리 실거래가 시세, 직구 관부가세 계산기 및 FAQ까지 한눈에!" />
+<title>산리오 포털</title>
+<meta name="description" content="산리오 캐릭터즈 전체의 한·일·중 팝업·콜라보·신상품 발매 캘린더, 신규 캐릭터 데뷔 일정, 번개장터·메루카리 실거래가 시세, 직구 관부가세 계산기 및 FAQ까지 한눈에!" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="짱구 포털 · 짱구는 못말려 굿즈 캘린더 & 실거래가" />
-<meta property="og:description" content="연말 팝업·체험전·극장 특전 일정, 반다이 가챠·이치방쿠지·52TOYS 신상, 매일 업데이트되는 실거래가 시세를 한곳에서 확인하세요." />
+<meta property="og:title" content="산리오 포털 · 산리오 캐릭터즈 굿즈 캘린더 & 실거래가" />
+<meta property="og:description" content="용산·성수·잠실 팝업과 스타벅스·케이스티파이 콜라보, 산리오 숍·당리쿠지 신상, 신규 캐릭터(쵸코치라·그란피니비) 데뷔 일정까지 한곳에서 확인하세요." />
 <meta name="twitter:card" content="summary" />
 <style>
   :root {
     --bg: #FFFFFF;
-    --bg-soft: #FFFBF0;
+    --bg-soft: #FFF7FB;
     --surface: #FFFFFF;
-    --surface-hover: #FFF7E0;
+    --surface-hover: #FFF0F6;
     --ink: #1C1917;
     --ink-sub: #57534E;
     --ink-muted: #8A837A;
-    --line: #EFE7D6;
-    --line-strong: #DED2B8;
+    --line: #F3E3EC;
+    --line-strong: #E7CBD9;
 
-    --primary: #1580CC;
-    --primary-bg: #E8F5FE;
-    --primary-ink: #0B609E;
+    --primary: #FF6B9D;
+    --primary-bg: #FFEAF2;
+    --primary-ink: #C2185B;
+    --sky: #4DABF7;
+    --sky-bg: #E8F4FE;
+    --lavender: #9775FA;
+    --lavender-bg: #F3EEFF;
 
     --accent: #FFD43B;
     --shin-red: #E63946;
@@ -36,10 +40,10 @@
     --tag-reserve-bg: #E6F6EE;
     --tag-release: #1580CC;
     --tag-release-bg: #E8F5FE;
-    --tag-popup: #7C5CFC;
-    --tag-popup-bg: #F1EDFF;
-    --tag-exhibit: #9333EA;
-    --tag-exhibit-bg: #F3E8FF;
+    --tag-popup: #8B5CF6;
+    --tag-popup-bg: #F3EEFF;
+    --tag-exhibit: #7B61FF;
+    --tag-exhibit-bg: #EFEAFF;
     --tag-gift: #C25E00;
     --tag-gift-bg: #FFF1DB;
     --tag-restock: #E63946;
@@ -49,10 +53,10 @@
 
     --kr: #E63946;
     --kr-bg: #FDECEC;
-    --jp: #1580CC;
-    --jp-bg: #E8F5FE;
-    --cn: #0F9D58;
-    --cn-bg: #E6F6EE;
+    --jp: #2F8FD8;
+    --jp-bg: #E8F4FE;
+    --cn: #12B886;
+    --cn-bg: #E6FAF2;
 
     --good: #0F9D58;
     --good-bg: #E6F6EE;
@@ -62,7 +66,7 @@
     --hot-bg: #FFE4E6;
 
     --radius: 16px;
-    --shadow: 0 6px 20px rgba(120, 90, 20, 0.08);
+    --shadow: 0 8px 24px rgba(194, 90, 140, 0.12);
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -114,7 +118,7 @@
   }
   .brand-dot {
     width: 10px; height: 10px; border-radius: 50%;
-    background: linear-gradient(135deg, #3182F6, #E85D75);
+    background: linear-gradient(135deg, #FF6B9D, #9775FA 55%, #4DABF7);
   }
   .nav-links {
     display: flex;
@@ -232,6 +236,9 @@
   .banner-slide.theme-red { background: linear-gradient(125deg, #991B1B 0%, #E63946 55%, #FF8A8A 100%); }
   .banner-slide.theme-orange { background: linear-gradient(125deg, #9A3412 0%, #D95B0C 55%, #FFB35C 100%); }
   .banner-slide.theme-teal { background: linear-gradient(125deg, #0F5132 0%, #0E8A6E 55%, #57D6B5 100%); }
+  .banner-slide.theme-pink { background: linear-gradient(125deg, #B81D5B 0%, #FF6B9D 55%, #FFB3CC 100%); }
+  .banner-slide.theme-lavender { background: linear-gradient(125deg, #5436A8 0%, #9775FA 55%, #C9B6FF 100%); }
+  .banner-slide.theme-mint { background: linear-gradient(125deg, #0B8F72 0%, #22C1A3 55%, #9AE6D3 100%); }
 
   .banner-meta { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
   .banner-pill {
@@ -659,7 +666,7 @@
   .post-body-wrap .post-sec-title { font-weight: 800; font-size: 13px; color: #475569; margin: 12px 0 4px; }
   .post-body-wrap a.post-link { color: #2563EB; font-weight: 700; text-decoration: underline; word-break: break-all; }
 
-  /* === v8.0 짱구 포털 === */
+  /* === v9.0 산리오 포털 === */
   .brand-mark { width: 30px; height: 30px; border-radius: 9px; display: block; flex-shrink: 0; }
   .fan-notice {
     background: #FFF8E1; border: 1px solid #FFE08A; color: #7A4B00;
@@ -698,6 +705,22 @@
   .prod-actions .btn { flex: 1; height: 44px; }
   .btn { min-height: 40px; }
   .pill { height: 38px; }
+
+  /* === v9.0 산리오 포털 === */
+  .ev-tag.신규 { background: linear-gradient(90deg, #F3EEFF, #E3F3FF); color: #6D28D9; }
+  .badge.new { background: linear-gradient(90deg, #F3EEFF, #E3F3FF); color: #6D28D9; }
+  .fan-notice {
+    background: #FFF2F8; border: 1px solid #FFD1E3; color: #9D2B5C;
+  }
+  .prod-fallback {
+    background: linear-gradient(135deg, #FFEAF2 0%, #E8F4FE 55%, #F3EEFF 100%);
+    color: #7A3B64;
+  }
+  .pill.active { box-shadow: inset 0 0 0 1px #FFC2D8; }
+  .cday:hover { background: #FFF7FB; }
+  .cday.today { background: #FFF3F8; }
+  .quick-tile:hover { border-color: var(--primary); background: var(--primary-bg); }
+  .post-badge.질문 { background: var(--sky-bg); color: #1C6FB8; }
 </style>
 </head>
 <body>
@@ -705,7 +728,7 @@
 <header class="topbar">
   <div class="topbar-inner">
     <button class="brand display" data-goto="home">
-      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FFD43B"/><path d="M9.5 22.5 L19 13 L22.5 16.5 L13 26 Z" fill="#E63946"/><path d="M19 13 L22.5 16.5 L24.4 14.6 C25.4 13.6 25.4 12.1 24.4 11.1 L23.4 10.1 C22.4 9.1 20.9 9.1 19.9 10.1 Z" fill="#1580CC"/><path d="M9.5 22.5 L7.5 27.5 L12.5 25.5 Z" fill="#1C1917"/><circle cx="24" cy="7.5" r="3" fill="#E63946"/></svg>짱구 포털
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#FFF5FA" stroke="#FFD1E3"/><circle cx="16" cy="12.5" r="5.6" fill="#FFD6E7"/><path d="M16 23.2c-3.6-3.2-7.8-5-7.8-8.9a4.6 4.6 0 0 1 7.8-3 4.6 4.6 0 0 1 7.8 3c0 3.9-4.2 5.7-7.8 8.9Z" fill="#FF6B9D"/><path d="M9.5 26.5c2.2-2.3 4.3-3.4 6.5-3.4s4.3 1.1 6.5 3.4" stroke="#9775FA" stroke-width="1.9" fill="none" stroke-linecap="round"/><circle cx="25.2" cy="8.3" r="2.7" fill="#4DABF7"/></svg>산리오 포털
     </button>
 
     <nav class="nav-links" aria-label="카테고리">
@@ -717,7 +740,7 @@
     </nav>
 
     <div class="search-wrap">
-      <input id="globalSearch" type="search" placeholder="짱구 굿즈·일정·게시글 검색" />
+      <input id="globalSearch" type="search" placeholder="산리오 굿즈·일정·게시글 검색" />
       <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     </div>
 
@@ -732,7 +755,7 @@
 </header>
 
 <main class="container">
-  <div class="fan-notice">짱구 포털은 팬이 운영하는 비공식 정보 사이트로, 원작자 및 권리사와 관련이 없습니다. 작품과 캐릭터의 모든 권리는 원작자와 권리사에 있으며, 권리자 요청 시 즉시 수정·삭제합니다.</div>
+  <div class="fan-notice">산리오 포털은 팬이 운영하는 비공식 정보 사이트로, 원작자 및 권리사와 관련이 없습니다. 작품과 캐릭터의 모든 권리는 원작자와 권리사에 있으며, 권리자 요청 시 즉시 수정·삭제합니다.</div>
   <!-- HOME VIEW -->
   <section class="view-section active" id="view-home">
     <!-- Hero Upcoming Banner Carousel -->
@@ -746,6 +769,7 @@
     <!-- Quick Category Tiles -->
     <div class="tile-row">
       <button class="quick-tile" data-goto="cal"><span class="ico-box">📅</span>전체 캘린더</button>
+      <button class="quick-tile" data-newchar-jump><span class="ico-box">✨</span>신규 캐릭터</button>
       <button class="quick-tile" data-country-jump="KR"><span class="ico-box">🇰🇷</span>한국 소식</button>
       <button class="quick-tile" data-country-jump="JP"><span class="ico-box">🎰</span>일본 가챠</button>
       <button class="quick-tile" data-country-jump="CN"><span class="ico-box">🇨🇳</span>중국 굿즈</button>
@@ -779,7 +803,7 @@
   <!-- PRODUCTS VIEW -->
   <section class="view-section" id="view-items">
     <div class="sec-head">
-      <h2 class="sec-title">🛍️ 짱구 신상품</h2>
+      <h2 class="sec-title">🛍️ 산리오 신상품</h2>
       <div class="pill-bar" style="margin:0;" id="prodCountryBar"></div>
     </div>
     <div class="pill-bar" id="charFilterBar"></div>
@@ -806,7 +830,7 @@
         <div class="form-grid" style="margin-bottom:10px;">
           <div class="field full">
             <label>상품 검색 · 전체 선택 (신상품 탭 자동 연동)</label>
-            <input id="presetSearch" type="search" placeholder="예: 타마유라, 토페마, 선풍기, 코스튬, 리멘트..." style="margin-bottom:6px; background:#fff;" />
+            <input id="presetSearch" type="search" placeholder="예: 마이멜로디, 키키&라라, 쿠지, 퓨로랜드, 가챠..." style="margin-bottom:6px; background:#fff;" />
             <select id="presetSelect" style="background:#fff; font-weight:700;"></select>
           </div>
         </div>
@@ -854,8 +878,8 @@
   </section>
 
   <div class="footer">
-    <div class="disclaimer">짱구 포털은 팬이 운영하는 비공식 정보 사이트로, 원작자 및 권리사와 관련이 없습니다. 작품과 캐릭터의 모든 권리는 원작자와 권리사에 있으며, 권리자 요청 시 즉시 수정·삭제합니다.</div>
-    짱구 포털 (크레용 신짱 / 짱구는 못말려 비공식 팬 정보 사이트 v8.0)<br />
+    <div class="disclaimer">산리오 포털은 팬이 운영하는 비공식 정보 사이트로, 원작자 및 권리사와 관련이 없습니다. 작품과 캐릭터의 모든 권리는 원작자와 권리사에 있으며, 권리자 요청 시 즉시 수정·삭제합니다.</div>
+    산리오 포털 (산리오 캐릭터즈 비공식 팬 정보 사이트 v9.0)<br />
     최근 판매가는 번개장터·메루카리 판매완료 및 공개 시세 기준 참고치이며, 예상 세액은 추정치입니다. 실제 일정·재고·금액은 각 공식 채널과 관세청을 확인하세요.
   </div>
 </main>
@@ -864,7 +888,7 @@
 <template id="calTemplate">
   <div class="cal-section">
     <div class="cal-toolbar">
-      <h2 class="sec-title">📅 짱구는 못말려 굿즈 캘린더</h2>
+      <h2 class="sec-title">📅 산리오 캐릭터즈 굿즈 캘린더</h2>
       <div class="cal-toggle">
         <button class="active" data-cmode="grid">캘린더</button>
         <button data-cmode="list">리스트</button>
@@ -926,7 +950,7 @@
       <div class="field"><label>분류</label>
         <select id="wCat"><option>후기</option><option>질문</option><option>인기</option></select>
       </div>
-      <div class="field"><label>닉네임</label><input id="wNick" placeholder="예: 우사기덕후" required /></div>
+      <div class="field"><label>닉네임</label><input id="wNick" placeholder="예: 키티덕후" required /></div>
       <div class="field full"><label>제목</label><input id="wTitle" placeholder="제목을 입력하세요" required /></div>
       <div class="field full"><label>내용</label><textarea id="wContent" rows="5" placeholder="정보, 후기, 질문을 자유롭게 남겨 보세요!" required></textarea></div>
       <div class="field full" style="display:flex; justify-content:flex-end; gap:8px;">
@@ -943,32 +967,442 @@
 (() => {
   // === DATA ===
   const BANNERS = [
-    { theme: 'theme-red', country: '한국', tag: '오늘 마감', ddayTarget: '2026-12-22T23:59:00+09:00', bigDate: '12.22', subDate: '오늘 마감', title: '롯데시네마 「기기괴괴! 나의 요괴 바캉스」 3주차 현장 증정', desc: '관람 후 당일 티켓 인증 시 흰둥이 요괴 솜사탕 마우스 패드 선착순 증정 · 오늘(12/22)까지!', cta: '오늘 일정 보기', action: () => openDay(2026, 11, 22) },
-    { theme: 'theme-sky', country: '일본', tag: '발매 예정', ddayTarget: '2026-12-25T11:00:00+09:00', bigDate: '12.25', subDate: '가챠 4종 발매', title: '반다이 가챠 12월 4주차 신상 4종', desc: '굴리굴리 얼굴 마스코트 ¥600 · 북마크 액세서리 ¥300 · 헨더랜드의 대모험 ¥300 · 컬러풀 멀티 참 ¥300', cta: '신상품 보기', action: () => { prodCountry = 'JP'; goto('items'); } },
-    { theme: 'theme-orange', country: '한국', tag: '팝업 진행중', ddayTarget: '2026-12-31T21:00:00+09:00', bigDate: '~12.31', subDate: '용산 · 송도', title: '52TOYS 짱구 팝업 & 크레용신짱x꾸미버스 특별전 2', desc: '용산 아이파크몰 리빙파크 6F · 현대프리미엄아울렛 송도점 B1 가든스퀘어 — 둘 다 12/31(목)까지!', cta: '12/31 일정 보기', action: () => openDay(2026, 11, 31) },
-    { theme: 'theme-teal', country: '한국', tag: '전시 진행중', ddayTarget: '2027-01-24T20:00:00+09:00', bigDate: '~01.24', subDate: '스테이지 비밀 성수', title: '짱구는 못말려 놀자! 시공간 대모험 인터랙티브 체험전', desc: '성수 스테이지 비밀 · 매일 11:00~20:00 (입장 마감 19:00) · 성인 23,000원 / 어린이 20,000원', cta: '체험전 정보', action: () => { prodCountry = 'KR'; goto('items'); } },
+  {
+    "theme": "theme-pink",
+    "country": "한국·일본",
+    "tag": "12/24 생일",
+    "ddayTarget": "2026-12-24T23:59:00+09:00",
+    "bigDate": "12.24",
+    "subDate": "키키&라라 생일",
+    "title": "리틀트윈스타즈 버스데이 라이브 & 「별꽃밭」 시리즈",
+    "desc": "12월 24일은 키키&라라 생일! 퓨로랜드 버스데이 라이브(12/20·12/24) · 산리오 숍 별꽃밭 시리즈 봉제인형 세트 ¥6,996",
+    "cta": "12/24 일정 보기",
+    "action": "openDay(2026, 11, 24)"
+  },
+  {
+    "theme": "theme-lavender",
+    "country": "한국",
+    "tag": "D-5 마감",
+    "ddayTarget": "2026-12-27T23:59:00+09:00",
+    "bigDate": "~12.27",
+    "subDate": "용산 리빙파크 6F",
+    "title": "산리오캐릭터즈 물음표 상점: 크리스마스 기프트 숍 마지막 날",
+    "desc": "11.25~12.27 · 일~목 10:30~20:30 / 금·토·공휴일 10:30~21:00 · 금·토·일·공휴일은 네이버 사전예약 병행 · 입장 선착순 크리스마스 머리띠",
+    "cta": "12/27 일정 보기",
+    "action": "openDay(2026, 11, 27)"
+  },
+  {
+    "theme": "theme-sky",
+    "country": "일본",
+    "tag": "발매 D-3",
+    "ddayTarget": "2026-12-24T10:00:00+09:00",
+    "bigDate": "12.24",
+    "subDate": "산리오 숍 신상",
+    "title": "산리오 숍 12월 4주차 신상 — 마네키네코·치빗토모·사쿠란보 루즈",
+    "desc": "12/24(목) 10:00 발매 · 마네키네코 마스코트 홀더 각 ¥2,497 · 시크릿 치빗토모 ¥946 · 사쿠란보 루즈 마스코트 각 ¥2,497",
+    "cta": "신상품 보기",
+    "action": "prodCountry='JP';goto('items')"
+  },
+  {
+    "theme": "theme-mint",
+    "country": "일본",
+    "tag": "2027.1.8 개막",
+    "ddayTarget": "2027-01-08T10:00:00+09:00",
+    "bigDate": "01.08",
+    "subDate": "시나모롤 25주년",
+    "title": "CINNAMOROLL 25TH ANNIVERSARY — 시나모롤 데뷔 25주년",
+    "desc": "2027.1.8~12.31 · 퓨로랜드 'Cinnamoroll Fluffy Cafe' 리뉴얼 & 신규 그리팅 쇼 · 하모니랜드 동시 개최",
+    "cta": "1/8 일정 보기",
+    "action": "openDay(2027, 0, 8)"
+  },
+  {
+    "theme": "theme-orange",
+    "country": "일본",
+    "tag": "전시 2027.1.14",
+    "ddayTarget": "2027-01-14T11:00:00+09:00",
+    "bigDate": "01.14",
+    "subDate": "긴자 소니파크",
+    "title": "「好きにすなおに生きている展 WITH MY MELODY」",
+    "desc": "2027.1.14~1.24 · Ginza Sony Park 3F · 입장 무료 · 마이멜로디 생일(1/18) 전후 · 오리지널 굿즈 선행 판매",
+    "cta": "1/14 일정 보기",
+    "action": "openDay(2027, 0, 14)"
+  },
+  {
+    "theme": "theme-lavender",
+    "country": "신규 캐릭터",
+    "tag": "2027 데뷔 확정",
+    "ddayTarget": "2027-01-01T00:00:00+09:00",
+    "bigDate": "2027+",
+    "subDate": "굿즈 발매 예정",
+    "title": "신규 캐릭터 — 쵸코치라(ちょこちら) & 그란피니비(グランピーニビー)",
+    "desc": "하피리나 프렌즈에서 데뷔 확정 · 2026 산리오 캐릭터 대상 3관왕 쵸코치라 · 전용 굿즈는 2027년 이후 발매 예정",
+    "cta": "신규 캐릭터 일정 전체 보기",
+    "action": "calCat='신규 캐릭터';goto('cal')"
+  }
+];
+
+  const BANNER_ACTIONS = [
+    () => openDay(2026, 11, 24),
+    () => openDay(2026, 11, 27),
+    () => { prodCountry = 'JP'; goto('items'); },
+    () => openDay(2027, 0, 8),
+    () => openDay(2027, 0, 14),
+    () => { calCat = '신규 캐릭터'; goto('cal'); },
   ];
 
   const EVENTS = [
-    { y: 2026, m: 11, d: 7, cat: '발매', country: 'KR', title: '롯데시네마 짱구 굿즈 2종 런칭 시작', desc: '12/7~2027/1/31 · 짱구 킥보드 키링 6종(일부 극장 매점) + 액션가면 도어 스토퍼(스마트 스토어 한정)', gStart: '20261207T020000Z', gEnd: '20261207T030000Z', url: 'https://www.lottecinema.co.kr/NLCHS/Event/EventTemplateInfo?eventId=201010050526072', urlLabel: '롯데시네마 공식 ↗' },
-    { y: 2026, m: 11, d: 17, cat: '특전', country: 'KR', title: '롯데시네마 3주차 현장 증정 시작', desc: '12/17~12/22 · 흰둥이 요괴 솜사탕 마우스 패드 · 관람 후 당일 티켓 인증(1좌석 1매, 최대 4매)', gStart: '20261217T020000Z', gEnd: '20261217T030000Z', url: 'https://www.lottecinema.co.kr/NLCHS/Event/EventTemplateInfo?eventId=201010016926915', urlLabel: '롯데시네마 공식 ↗' },
-    { y: 2026, m: 11, d: 17, cat: '특전', country: 'KR', title: '메가박스 3주차 주중 현장 증정', desc: '12/17~12/23 · 흰둥이 요괴 솜사탕 마우스 패드 · 일부 지점 선착순', gStart: '20261217T040000Z', gEnd: '20261217T050000Z', url: 'https://www.megabox.co.kr/event/detail?eventNo=21877', urlLabel: '메가박스 공식 ↗' },
-    { y: 2026, m: 11, d: 22, cat: '특전', country: 'KR', title: '롯데시네마 3주차 현장 증정 마감 (오늘)', desc: '12/17~12/22 · 오늘 관람분까지 · 흰둥이 요괴 솜사탕 마우스 패드', gStart: '20261222T020000Z', gEnd: '20261222T030000Z', url: 'https://www.lottecinema.co.kr/NLCHS/Event/EventTemplateInfo?eventId=201010016926915', urlLabel: '롯데시네마 공식 ↗' },
-    { y: 2026, m: 11, d: 24, cat: '특전', country: 'KR', title: '메가박스 미리 크리스마스 상영회', desc: '12/24 한정 · 대전중앙로·목동·수원스타필드·코엑스 · 캔뱃지 세트 + 짱구 아크릴 키링 + 초코비 전원 증정', gStart: '20261224T020000Z', gEnd: '20261224T030000Z', url: 'https://www.megabox.co.kr/event/detail?eventNo=21887', urlLabel: '메가박스 공식 ↗' },
-    { y: 2026, m: 11, d: 25, cat: '발매', country: 'JP', title: '반다이 가챠 「굴리굴리 얼굴 마스코트」', desc: '1회 ¥600 · 전 3종 (짱구·짱아·부리부리자에몽) · 12월 4주차 발매 예정', gStart: '20261225T020000Z', gEnd: '20261225T030000Z', url: 'https://gashapon.jp/products/detail.php?jan_code=4582769995125000', urlLabel: 'ガシャポン 공식 ↗' },
-    { y: 2026, m: 11, d: 25, cat: '발매', country: 'JP', title: '반다이 가챠 「めじるし 액세서리」', desc: '1회 ¥300 · 전 6종 (ちびまる子ちゃん & クレヨンしんちゃん 콜라보)', gStart: '20261225T020000Z', gEnd: '20261225T030000Z', url: 'https://gashapon.jp/products/detail.php?jan_code=4582770140132000', urlLabel: 'ガシャポン 공식 ↗' },
-    { y: 2026, m: 11, d: 25, cat: '발매', country: 'JP', title: '반다이 가챠 「헨더랜드의 대모험」', desc: '1회 ¥300 · 전 10종 (つまんでつなげてますこっと)', gStart: '20261225T020000Z', gEnd: '20261225T030000Z', url: 'https://gashapon.jp/products/detail.php?jan_code=4582770071009000', urlLabel: 'ガシャポン 공식 ↗' },
-    { y: 2026, m: 11, d: 26, cat: '특전', country: 'KR', title: 'CGV 「아가아가 흰둥이 굿즈 패키지」', desc: '12/26 한정 · 용산아이파크몰·홍대·천안터미널·왕십리·영등포타임스퀘어·청주(서문) · 아기 흰둥이 인형 키링 전원 증정', gStart: '20261226T020000Z', gEnd: '20261226T030000Z', url: 'https://cgv.co.kr/evt/eventDetail?evntNo=202612182744', urlLabel: 'CGV 공식 이벤트 ↗' },
-    { y: 2026, m: 11, d: 31, cat: '팝업', country: 'KR', title: '52TOYS 짱구 팝업 용산 마지막 날', desc: '10/9~12/31 · 아이파크몰 용산점 리빙파크 6F · 월~목·일 10:30~20:30 / 금·토 10:30~21:00 · SNS 인증 시 미니블럭 증정', gStart: '20261231T020000Z', gEnd: '20261231T030000Z', url: 'https://www.instagram.com/52toys_kr/', urlLabel: '52TOYS 공식 인스타 ↗' },
-    { y: 2026, m: 11, d: 31, cat: '팝업', country: 'KR', title: '크레용신짱x꾸미버스 특별전 2 송도 마지막 날', desc: '12/18~12/31 · 현대프리미엄아울렛 송도점 지하 1층 가든스퀘어 · 액션가면 알람시계 24,800원 등', gStart: '20261231T020000Z', gEnd: '20261231T030000Z', url: 'https://www.ehyundai.com/newPortal/SN/SN_0201000.do?branchCd=B00174000&category=event&evntCrdCd=E7402612521149', urlLabel: '현대백화점 공식 ↗' },
-    { y: 2027, m: 0, d: 24, cat: '전시', country: 'KR', title: '성수 시공간 대모험 체험전 마지막 날', desc: '10/17~2027/1/24 · 스테이지 비밀 성수 · 매일 11:00~20:00(입장 마감 19:00) · 성인 23,000원 / 어린이 20,000원', gStart: '20270124T020000Z', gEnd: '20270124T030000Z', url: 'https://be-mill.com/products/view/AK9G084N1H', urlLabel: '비밀(bemill) 예매 ↗' },
-    { y: 2027, m: 0, d: 31, cat: '콜라보', country: 'KR', title: '포토이즘 짱구는 못말려 한정 프레임 마지막 날', desc: '12/1~2027/1/31 · 일반 포토이즘 박스·컬러드 매장에서 촬영 가능 (팝업 매장 제외)', gStart: '20270131T020000Z', gEnd: '20270131T030000Z', url: 'https://x.com/photoism_kr/status/2127281497430458761', urlLabel: '포토이즘 공식 X ↗' },
-    { y: 2027, m: 0, d: 31, cat: '발매', country: 'KR', title: '롯데시네마 짱구 굿즈 판매 종료', desc: '킥보드 키링 6종 · 액션가면 도어 스토퍼 · 한정 수량 소진 시 조기 종료', gStart: '20270131T020000Z', gEnd: '20270131T030000Z', url: 'https://www.lottecinema.co.kr/NLCHS/Event/EventTemplateInfo?eventId=201010050526072', urlLabel: '롯데시네마 공식 ↗' },
-    { y: 2026, m: 10, d: 9, cat: '팝업', country: 'KR', title: '52TOYS 짱구 팝업 용산 개막', desc: '10/9~12/31 · 아이파크몰 용산점 리빙파크 6F · 입장 무료·예약 없이 입장', gStart: '20261009T020000Z', gEnd: '20261009T030000Z', url: 'https://www.instagram.com/52toys_kr/', urlLabel: '52TOYS 공식 인스타 ↗' },
-    { y: 2026, m: 9, d: 17, cat: '전시', country: 'KR', title: '성수 시공간 대모험 체험전 개막', desc: '10/17~2027/1/24 · 스테이지 비밀 성수 · 비밀(bemill) 사전 예매', gStart: '20261017T020000Z', gEnd: '20261017T030000Z', url: 'https://be-mill.com/products/view/AK9G084N1H', urlLabel: '비밀(bemill) 예매 ↗' },
-    { y: 2026, m: 11, d: 18, cat: '팝업', country: 'KR', title: '크레용신짱x꾸미버스 특별전 2 송도 개막', desc: '12/18~12/31 · 현대프리미엄아울렛 송도점 지하 1층 가든스퀘어', gStart: '20261218T020000Z', gEnd: '20261218T030000Z', url: 'https://www.ehyundai.com/newPortal/SN/SN_0201000.do?branchCd=B00174000&category=event&evntCrdCd=E7402612521149', urlLabel: '현대백화점 공식 ↗' },
-    { y: 2026, m: 10, d: 30, cat: '발매', country: 'KR', title: '메가박스 짱구 랜덤 레트로 워터볼 키링 출시', desc: '11/30~소진 시까지 · 일부 메가박스 매점·메가굿즈샵 온라인 · 한정 수량', gStart: '20261130T020000Z', gEnd: '20261130T030000Z', url: 'https://www.megabox.co.kr/event/detail?eventNo=21761', urlLabel: '메가박스 공식 ↗' },
-  ];
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 27,
+    "cat": "팝업",
+    "country": "KR",
+    "title": "산리오캐릭터즈 물음표 상점: 크리스마스 기프트 숍 마지막 날",
+    "desc": "2026.11.25(수)~12.27(일) · 용산 아이파크몰 리빙파크 6F · 일~목 10:30~20:30 / 금·토·공휴일 10:30~21:00 · 월~목 현장 웨이팅, 금·토·일·공휴일 네이버 사전예약 병행 · 매일 선착순 1,000명 크리스마스 머리띠 · 3만원 이상 행잉 카드 · 5만원 이상 캔뱃지 · 현금 없는 매장",
+    "gStart": "20261227T020000Z",
+    "gEnd": "20261227T030000Z",
+    "url": "https://www.instagram.com/p/Dflyc_LkkZ5/",
+    "urlLabel": "산리오코리아 공식 인스타 ↗"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 27,
+    "cat": "팝업",
+    "country": "KR",
+    "title": "우사하나 팝업 마지막 날 (용산 아이파크몰 산리오Q)",
+    "desc": "2026.10.01(목)~12.27(일) 연장 운영 · 용산 아이파크몰 리빙파크 6F 산리오Q · 일~목 10:30~20:30 / 금·토·공휴일 10:30~21:00 · 우사하나 첫 단독 팝업 · 문구·헤어핀·인형·키링·파자마 선행 판매",
+    "gStart": "20261227T020000Z",
+    "gEnd": "20261227T030000Z",
+    "url": "https://www.instagram.com/sanrio_q_official/",
+    "urlLabel": "산리오Q 공식 인스타 ↗"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 31,
+    "cat": "콜라보",
+    "country": "KR",
+    "title": "스타벅스 × 헬로키티 크리스마스 프로모션 마지막 날",
+    "desc": "2026.11.19~12.31 · 전국 스타벅스 매장·앱·온라인 스토어 · 1차 10종(11/19) + 2차 12종(12/2) 총 22종 굿즈 · 헬로키티 토피 초콜릿·헬로키티 마카롱·애플시나몬 쿠키 틴 세트 · 그린리본 헬로키티 인형 47,000원",
+    "gStart": "20261231T020000Z",
+    "gEnd": "20261231T030000Z",
+    "url": "https://www.starbucks.co.kr/whats_new/campaign_view.do?pro_seq=3626",
+    "urlLabel": "스타벅스 코리아 공식 ↗"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 31,
+    "cat": "팝업",
+    "country": "KR",
+    "title": "압소바 × 산리오 캐릭터즈 팝업 (현대백화점 미아점) 마지막 날",
+    "desc": "2026.12.09(수)~12.31(목) · 현대백화점 미아점 6층 행사장 · 평일 10:30~20:00 / 금~일·공휴일 10:30~20:30 · 프리미엄 유아동 브랜드 압소바의 산리오 캐릭터즈 컬렉션 · 26 F/W 컬렉션 일부 20% 할인",
+    "gStart": "20261231T020000Z",
+    "gEnd": "20261231T030000Z",
+    "url": "https://www.ehyundai.com/newPortal/SN/SN_0201000.do?branchCd=B00141000&evntCrdCd=E4102612519990",
+    "urlLabel": "현대백화점 공식 ↗"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 31,
+    "cat": "콜라보",
+    "country": "KR",
+    "title": "베리시 × 헬로키티 성수 팝업 마지막 날",
+    "desc": "2026.12.01(화)~12.31(목) · 베리시 성수 플래그십 스토어 서연무장(연무장길 36) 1~2층 · 매일 11:00~22:00 · 예약 없이 입장 · 헬로키티 패턴 언더웨어·슬립웨어·수영복·파우치 · 컬래버 구매 시 웰컴 패키징, 6만원 이상 시 프리미엄 패키징·럭키 운세 카드 추첨",
+    "gStart": "20261231T020000Z",
+    "gEnd": "20261231T030000Z",
+    "url": "https://www.instagram.com/p/DgKRDMhkci_/",
+    "urlLabel": "베리시 공식 인스타 ↗"
+  },
+  {
+    "y": 2027,
+    "m": 0,
+    "d": 3,
+    "cat": "팝업",
+    "country": "KR",
+    "title": "TOP TOY 롯데월드몰 팝업 마지막 날 (국내 첫 공식 팝업)",
+    "desc": "2026.12.18(금)~2027.01.03(일) · 롯데월드몰 1층 아트리움 · 10:30~22:00 · 헬로키티&디어다니엘 '센추리 웨딩' 8종 등 산리오·디즈니·에반게리온 약 170종 · 팝업 한정 '헬로키티 화이트 골드 빌딩 브릭' 등 회차 추첨(12/18~20, 12/24~27) · 럭키 스크래치",
+    "gStart": "20270103T020000Z",
+    "gEnd": "20270103T030000Z",
+    "url": "https://www.newswire.co.kr/newsRead.php?no=1049704",
+    "urlLabel": "TOP TOY 코리아 보도자료 ↗"
+  },
+  {
+    "y": 2027,
+    "m": 0,
+    "d": 7,
+    "cat": "콜라보",
+    "country": "KR",
+    "title": "케이스티파이 × 헬로키티 Y2K 2차 컬렉션 마지막 날",
+    "desc": "2026.12.08(화)~2027.01.07(목) · 케이스티파이 공식몰·Co-Lab 앱·국내 15개 오프라인 매장 · 헬로키티 리플 케이스 88,000원 · 라인스톤 케이스 149,000원 · 커스텀 케이스 95,000원~ · 3D 리본 그립·클립 온 참 등",
+    "gStart": "20270107T020000Z",
+    "gEnd": "20270107T030000Z",
+    "url": "https://www.casetify.com/co-lab/hello-kitty-d4",
+    "urlLabel": "CASETiFY 공식 ↗"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 10,
+    "cat": "발매",
+    "country": "JP",
+    "title": "리틀트윈스타즈 「별꽃밭(星のお花畑)」 디자인 시리즈 발매",
+    "desc": "12월 24일 키키&라라 생일 기념 시리즈 · 산리오 숍·백화점 산리오 코너·산리오 온라인 숍 · 봉제인형 세트 ¥6,996 · 마스코트 홀더 각 ¥2,497 · 토트백 ¥2,794 · 시크릿 마스코트 ¥990(전 8종) 등 전 13종 · 온라인 각 2개 제한(12/10~16)",
+    "gStart": "20261210T010000Z",
+    "gEnd": "20261210T020000Z",
+    "url": "https://www.sanrio.co.jp/news/goods/ts-starry-flower-field-202612/",
+    "urlLabel": "산리오 공식 뉴스 ↗"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 18,
+    "cat": "발매",
+    "country": "JP",
+    "title": "시나모롤 당리쿠지 발매 — 전 11종 + 라스트 스페셜상 트랜크",
+    "desc": "1회 ¥1,320(세금 포함) · 하즈레 없음 · 유니콘 코르네를 탄 포롱과 시나모롤 · 전국 산리오 숍·편의점 등에서 순차 발매",
+    "gStart": "20261218T010000Z",
+    "gEnd": "20261218T020000Z",
+    "url": "https://www.sanrio.co.jp/news/goods/cn-atarikuji-20261210/",
+    "urlLabel": "산리오 공식 뉴스 ↗"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 24,
+    "cat": "발매",
+    "country": "JP",
+    "title": "산리오 숍 12월 4주차 신상 — 마네키네코·치빗토모·사쿠란보 루즈",
+    "desc": "12/24(목) 10:00 발매 · 마네키네코 디자인 시리즈(마스코트 홀더 각 ¥2,497, 봉제인형 ¥3,696 등) · 시크릿 치빗토모 시리즈(각 ¥946) · 사쿠란보 루즈 디자인 시리즈(마스코트 각 ¥2,497) · 직영점·온라인 숍",
+    "gStart": "20261224T010000Z",
+    "gEnd": "20261224T020000Z",
+    "url": "https://www.sanrio.co.jp/news/goods/goods-release-202612-week4/",
+    "urlLabel": "산리오 공식 뉴스 ↗"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 24,
+    "cat": "특전",
+    "country": "JP",
+    "title": "리틀트윈스타즈 버스데이 라이브 (산리오 퓨로랜드)",
+    "desc": "2026.12.20(일)·12.24(목) · 1F 메르헨シアター · 개장 17:20 / 개연 17:50 · 스페셜 티켓 7,000엔(오리지널 머플러 타월+포스트카드 2종) · 별도 파크 패스포트 필요 · 게스트 마루마루·모프",
+    "gStart": "20261224T090000Z",
+    "gEnd": "20261224T100000Z",
+    "url": "https://www.puroland.jp/event-campaign/2026_ts_birthday_live/",
+    "urlLabel": "퓨로랜드 공식 ↗"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 25,
+    "cat": "콜라보",
+    "country": "JP",
+    "title": "스즈미야 하루히의 우울 100판 돌파 기념 POP UP STORE × 산리오 캐릭터즈",
+    "desc": "有楽町マルイ 2026.12.25~2027.01.10 (12/31~1/3 휴관) · なんばマルイ 2027.01.16~01.24 · 11:00~19:00 · F*Kaori 콜라보 일러스트 아크릴 스탠드 각 2,200엔(하루히×헬로키티, 쿄온×쿠로미 등) · 키캡 키홀더 1,650엔",
+    "gStart": "20261225T020000Z",
+    "gEnd": "20261225T030000Z",
+    "url": "https://www.0101.co.jp/405/info/index.html?contents_id=1214",
+    "urlLabel": "마루이노아니메 공식 ↗"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 25,
+    "cat": "콜라보",
+    "country": "JP",
+    "title": "에스더버니 × 마이멜로디 POP UP STORE ~After School Wonderland~ (오사카)",
+    "desc": "2026.12.25(금)~2027.01.07(목) · 루쿠아 이레 2F 이세탄 어반 마켓(루쿠아 오사카) · 1/1 휴관 · 입장 무료 · 현장 한정 16종(봉제 마스코트 3,278엔, 패스케이스 1,320엔 등) · 3,000엔 이상 구매 시 노벨티 카드",
+    "gStart": "20261225T020000Z",
+    "gEnd": "20261225T030000Z",
+    "url": "https://www.characters-collab.net/estherbunny_mymelody",
+    "urlLabel": "에스더버니×마이멜로디 공식 ↗"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 26,
+    "cat": "특전",
+    "country": "JP",
+    "title": "NEW YEAR PUROLAND 2027 (산리오 퓨로랜드)",
+    "desc": "2026.12.26(토)~2027.01.12(화) · 개운! 하이터치 그리팅(1F 페어리랜드シアター, 사전예약 불필요) · 마이스위트피아노 신년 '카가미모치' 코스튬 · NEW YEAR 한정 아크릴 참 ¥1,650 등 · 1/1부터 신년 한정 메뉴",
+    "gStart": "20261226T010000Z",
+    "gEnd": "20261226T020000Z",
+    "url": "https://www.puroland.jp/event-campaign/2027_newyear/",
+    "urlLabel": "퓨로랜드 공식 ↗"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 26,
+    "cat": "발매",
+    "country": "JP",
+    "title": "산리오숍 2027 후쿠부쿠로(복주머니) 매장 수령 시작",
+    "desc": "예약 2026.12.01~12.13 · 각 ¥4,990(세금 포함) · 전 7캐릭터(헬로키티·마이멜로디·폼폼푸린·시나모롤·쿠로미·포차코·마이스위트피아노) · 온라인 숍은 12/25부터 순차 발송, 매장 수령은 12/26부터 · 캐릭터당 1인 1개 예약",
+    "gStart": "20261226T010000Z",
+    "gEnd": "20261226T020000Z",
+    "url": "https://www.sanrio.co.jp/news/goods/mx-happybag-20261120/",
+    "urlLabel": "산리오 공식 뉴스 ↗"
+  },
+  {
+    "y": 2027,
+    "m": 0,
+    "d": 8,
+    "cat": "특전",
+    "country": "JP",
+    "title": "CINNAMOROLL 25TH ANNIVERSARY 개막 (퓨로랜드)",
+    "desc": "2027.01.08(금)~12.31(금) · 퓨로랜드 4F '시나모롤 드림 카페'가 「Cinnamoroll Fluffy Cafe」로 리뉴얼 · 신규 그리팅 쇼 「시나모롤의 후와후와 Fluffy Time」(1/8~7/6) · 25주년 신규 코스튬·굿즈·한정 메뉴 · 하모니랜드 동시 개최",
+    "gStart": "20270108T010000Z",
+    "gEnd": "20270108T020000Z",
+    "url": "https://www.puroland.jp/event-campaign/cinnamoroll25th/",
+    "urlLabel": "퓨로랜드 공식 ↗"
+  },
+  {
+    "y": 2027,
+    "m": 0,
+    "d": 14,
+    "cat": "전시",
+    "country": "JP",
+    "title": "「好きにすなおに生きている展 WITH MY MELODY」 (긴자 소니파크)",
+    "desc": "2027.01.14(목)~01.24(일) · Ginza Sony Park 3F (도쿄 주오구 긴자 5-3-1) · 11:00~20:00(최종입장 19:30) · 입장 무료 · 사전 신청 불필요(혼잡 시 정리권) · 오리지널 굿즈 선행 판매 · 3,000엔↑ 홀로그램 스티커, 7,000엔↑ 클리어 파우치",
+    "gStart": "20270114T020000Z",
+    "gEnd": "20270114T030000Z",
+    "url": "https://mymelody.sanrio.co.jp/",
+    "urlLabel": "이벤트 공식 사이트 ↗"
+  },
+  {
+    "y": 2027,
+    "m": 0,
+    "d": 14,
+    "cat": "팝업",
+    "country": "JP",
+    "title": "시나모롤 POP-UP STORE × 무뉴구루미 파티오 (도쿄 소라마치)",
+    "desc": "2027.01.14(목)~01.29(금) · 도쿄 소라마치 4F 12번지 특설회장 · 10:00~21:00 · 굿즈 라인업·가격·입장 방법은 추후 공식 발표",
+    "gStart": "20270114T010000Z",
+    "gEnd": "20270114T020000Z",
+    "url": "https://munyugurumi.jp/news/detail/671",
+    "urlLabel": "무뉴구루미 파티오 공식 ↗"
+  },
+  {
+    "y": 2027,
+    "m": 0,
+    "d": 17,
+    "cat": "발매",
+    "country": "JP",
+    "title": "마이멜로디 버스데이 굿즈 발매 (퓨로랜드·하모니랜드)",
+    "desc": "2027.01.17(일)~ · 1/17·1/18 일할 판매 · 아크릴 스탠드 ¥1,760 · 아크릴 키홀더 세트 ¥2,200 · 라메 아크릴 배지 ¥990 · 홀로그램 캔뱃지 ¥715 · 스티커 세트 ¥770 · 우치와 ¥880 · 1회계 2점 제한",
+    "gStart": "20270117T010000Z",
+    "gEnd": "20270117T020000Z",
+    "url": "https://www.puroland.jp/goods-feature/character_bd_goods_mm_2027/",
+    "urlLabel": "퓨로랜드 공식 ↗"
+  },
+  {
+    "y": 2023,
+    "m": 2,
+    "d": 1,
+    "cat": "신규 캐릭터",
+    "country": "JP",
+    "title": "「하나마루오바케」 NEXT KAWAII PROJECT 1위로 데뷔 결정",
+    "desc": "산리오 신캐릭터 오디션 NEXT KAWAII PROJECT 최종 결과 · 120여 신캐릭터 중 1위 · 봉제인형 등 굿즈 발매·캐릭터 카페·라이브 캐릭터화 결정",
+    "gStart": "20230301T060000Z",
+    "gEnd": "20230301T070000Z",
+    "url": "https://corporate.sanrio.co.jp/news/20230301.html",
+    "urlLabel": "산리오 공식 뉴스 ↗"
+  },
+  {
+    "y": 2025,
+    "m": 6,
+    "d": 31,
+    "cat": "신규 캐릭터",
+    "country": "JP",
+    "title": "시나모롤의 새 브랜드 「I.CINNAMOROLL」 전시회 공개",
+    "desc": "2025.08.27(수) 오픈 예정 전시 · '만약 그날 카페 시나몬의 언니를 만나지 않았다면?'이라는 또 다른 세계의 성숙한 시나모롤 브랜드 · 공식 HP i-cinnamoroll.sanrio.co.jp",
+    "gStart": "20250731T010000Z",
+    "gEnd": "20250731T020000Z",
+    "url": "https://corporate.sanrio.co.jp/news/20250731.html",
+    "urlLabel": "산리오 공식 뉴스 ↗"
+  },
+  {
+    "y": 2026,
+    "m": 2,
+    "d": 25,
+    "cat": "신규 캐릭터",
+    "country": "JP",
+    "title": "신캐릭터 프로젝트 「하피리나 프렌즈」 시작 — 10캐릭터 첫 공개",
+    "desc": "2026.03.25~06.30 시즌1 · 초등학교 저학년 대상 10캐릭터(쵸코치라·그란피니비·오네가이마슈·카와이 스프링클즈·슈슈마지루주·네무리테일·포와포와포와리·냐무냐무뉴·루나&올리버·루카룬데코르) · 2026 캐릭터 대상 '하피리나 프렌즈 부문' 신설",
+    "gStart": "20260325T010000Z",
+    "gEnd": "20260325T020000Z",
+    "url": "https://corporate.sanrio.co.jp/news/20260325_1.html",
+    "urlLabel": "산리오 공식 뉴스 ↗"
+  },
+  {
+    "y": 2026,
+    "m": 3,
+    "d": 15,
+    "cat": "신규 캐릭터",
+    "country": "JP",
+    "title": "하피리나 프렌즈 10캐릭터 첫 굿즈 발매",
+    "desc": "2026.04.15(수) 발매 · 스티커 세트 각 ¥297 · 메모 각 ¥396 · 파우치 각 ¥495 · 키홀더 각 ¥594 (전 4종류 × 각 10캐릭터) · 산리오 직영점·백화점·온라인 숍",
+    "gStart": "20260414T150000Z",
+    "gEnd": "20260414T160000Z",
+    "url": "https://www.sanrio.co.jp/news/goods/hf-happilinafriends-202604/",
+    "urlLabel": "산리오 공식 뉴스 ↗"
+  },
+  {
+    "y": 2026,
+    "m": 5,
+    "d": 9,
+    "cat": "신규 캐릭터",
+    "country": "JP",
+    "title": "신규 유닛 「치어리스테일즈(チアリステイルズ)」 결성",
+    "desc": "2026.06.09(화) 시작 · 마로크림·우사하나·위시미멜·봉봉리본 4인의 토끼 캐릭터 유닛 · 컨셉 '4개의 꼬리와 함께 한 걸음' · 공식 X 개설·테마송·산리오 페스 2026 특설 부스·가을 첫 굿즈 예고",
+    "gStart": "20260609T030000Z",
+    "gEnd": "20260609T040000Z",
+    "url": "https://www.sanrio.co.jp/news/etc/ct-cheeristails-debut-20260609/",
+    "urlLabel": "산리오 공식 뉴스 ↗"
+  },
+  {
+    "y": 2026,
+    "m": 5,
+    "d": 28,
+    "cat": "신규 캐릭터",
+    "country": "JP",
+    "title": "2026 산리오 캐릭터 대상 — 쵸코치라, 하피리나 프렌즈 부문 3관왕",
+    "desc": "결과 발표 2026.06.28(일) · 신설 '하피리나 프렌즈 부문'에서 「함께 있고 싶은 상」「많이 모으고 싶은 상」「이야기를 보고 싶은 상」 모두 1위 · 딸기를 좋아하는 친칠라 소녀 쵸코치라",
+    "gStart": "20260628T040000Z",
+    "gEnd": "20260628T050000Z",
+    "url": "https://corporate.sanrio.co.jp/news/20260629.html",
+    "urlLabel": "산리오 공식 뉴스 ↗"
+  },
+  {
+    "y": 2026,
+    "m": 8,
+    "d": 16,
+    "cat": "신규 캐릭터",
+    "country": "JP",
+    "title": "치어리스테일즈 첫 굿즈 「みんなを応援！チアリステイルズシリーズ」 발매",
+    "desc": "2026.09.16(수) 발매 · 전 21종 · 봉제인형 각 ¥3,498 · 마스코트 홀더 각 ¥2,497 · 키홀더 각 ¥1,496 · 미러 각 ¥1,650 · 토트백 ¥2,497 · 시크릿 마스코트 ¥990(전 8종)",
+    "gStart": "20260916T010000Z",
+    "gEnd": "20260916T020000Z",
+    "url": "https://www.sanrio.co.jp/news/goods/ct-debut-series-202609/",
+    "urlLabel": "산리오 공식 뉴스 ↗"
+  },
+  {
+    "y": 2026,
+    "m": 10,
+    "d": 10,
+    "cat": "신규 캐릭터",
+    "country": "JP",
+    "title": "「쵸코치라」「그란피니비」 데뷔 확정 — 전용 굿즈 2027년 이후 예정",
+    "desc": "2026.11.10(화) 하피리나 프렌즈 공식 X(@happilina_x) 발표 · 쵸코치라(딸기를 좋아하는 친칠라 소녀, 꿈은 파티시에) · 그란피니비(수줍음이 많은 토끼, 꿈은 라비코레 디자이너) · 전용 굿즈는 2027년 이후 발매 예정(날짜·가격 미정)",
+    "gStart": "20261110T010000Z",
+    "gEnd": "20261110T020000Z",
+    "url": "https://www.sanrio.co.jp/characters/chokochilla/",
+    "urlLabel": "쵸코치라 공식 프로필 ↗"
+  }
+];
 
   function formatPostBody(raw) {
     const esc = String(raw || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -987,66 +1421,828 @@
   }
 
   const DEFAULT_POSTS = [
-    { id: 1, cat: '베스트', title: '[한국] 오늘(12/22) 마감! 롯데시네마 「기기괴괴! 나의 요괴 바캉스」 3주차 현장 증정', author: '포털 소식', board: '한국 소식', date: '26.12.22', views: 0, likes: 0, content: '> **핵심:** ==오늘(12/22) 마감== · 관람 후 당일 티켓 인증 시 **흰둥이 요괴 솜사탕 마우스 패드** 선착순 증정\n\n### 🎁 특전 내용\n• **3주차 현장 증정:** 12/17(목) ~ 12/22(화) · 롯데시네마 진행 지점\n• 관람 후 관람 지점 매표소에서 당일 티켓(실물/바로티켓) 인증\n• **1좌석당 1매 · 1인 1회 회차당 최대 4매**\n• 선착순 조기 소진 가능 · 관람 당일에만 수령\n\n### 🏢 진행 지점\n• 전국 롯데시네마 진행 지점 (공식 안내 참고)\n\n⚠️ **티켓 환불 시 증정품도 함께 반납해야 하며, 대관·단체·무료 시사회 티켓은 제외됩니다.**\n\n### 🔗 공식 안내\nhttps://www.lottecinema.co.kr/NLCHS/Event/EventTemplateInfo?eventId=201010016926915', comments: [] },
-    { id: 2, cat: '베스트', title: '[한국] 12월 말 짱구 팝업·전시 총정리 — 용산 52TOYS · 송도 꾸미버스 · 성수 시공간 대모험', author: '포털 소식', board: '한국 소식', date: '26.12.22', views: 0, likes: 0, content: '> **핵심:** ==연말·신정 연휴까지== 열리는 짱구 팝업·체험전 3곳 정리\n\n### 🧸 1) 용산 아이파크몰 52TOYS 짱구 팝업 (~12/31)\n• 장소: 아이파크몰 용산점 리빙파크 **6F**\n• 시간: 월~목·일 **10:30~20:30** / 금·토 **10:30~21:00**\n• 입장 무료·예약 없이 입장 · SNS 인증 시 미니블럭 증정(1인 1회, 소진 시 종료)\n\n### 🛍️ 2) 현대프리미엄아울렛 송도점 크레용신짱x꾸미버스 특별전 2 (~12/31)\n• 장소: 지하 1층 가든스퀘어\n• 주요 굿즈: 액션가면 알람시계 **24,800원**(정가 29,000원) · 책상 정리함 **9,800원** · 파우치 **12,000원**\n\n### 🎨 3) 성수 「놀자! 시공간 대모험」 인터랙티브 체험전 (~2027/01/24)\n• 장소: 스테이지 비밀 성수 (성동구 연무장5길 9-13)\n• 시간: 매일 **11:00~20:00**(입장 마감 19:00) · 성인 23,000원 / 어린이 20,000원\n• 예매: 비밀(bemill) 단독 · 운영 기간 내 상시권\nhttps://be-mill.com/products/view/AK9G084N1H', comments: [] },
-    { id: 3, cat: '인기', title: '[일본] 12/25 반다이 가챠 4종 발매 — 굴리굴리 얼굴·북마크·헨더랜드·멀티 참', author: '포털 소식', board: '일본 마켓', date: '26.12.22', views: 0, likes: 0, content: '> **핵심:** ==12월 25일(금)== 반다이 가챠 12월 4주차 신상 4종 발매 예정\n\n### 🎰 이번 주 라인업\n• **굴리굴리 얼굴 마스코트:** 1회 **¥600** · 전 3종\n• **ちびまる子ちゃん＆クレヨンしんちゃん めじるし 액세서리:** 1회 **¥300** · 전 6종\n• **つまんでつなげてますこっと「영화 크레용신짱 헨더랜드의 대모험」:** 1회 **¥300** · 전 10종\n• **컬러풀 멀티 참** (재판): 1회 **¥300** · 전 6종\n\n### 📌 참고\n• 가챠는 지역·매장별 진열일이 다를 수 있어요.\n• 국내 정발 가챠(¥300→약 2,470원) 대비 국내 매장 가격은 브랜드·매장별로 다릅니다.\nhttps://gashapon.jp/products/detail.php?jan_code=4582769995125000', comments: [] },
-    { id: 4, cat: '인기', title: '[한국] 12/24 메가박스 미리 크리스마스 상영회 & 12/26 CGV 아가아가 흰둥이 굿즈 패키지', author: '포털 소식', board: '한국 소식', date: '26.12.22', views: 0, likes: 0, content: '> **핵심:** ==12/24(목) 메가박스== · ==12/26(토) CGV== — 극장판 특전 2개 일정\n\n### 🎄 메가박스 미리 크리스마스 상영회 (12/24)\n• 지점: 대전중앙로·목동·수원스타필드·코엑스\n• 특전: 여름 방학 캔뱃지 세트 + 짱구 아크릴 키링 + 초코비 **전원 증정**\n• 대상: 「[굿즈증정] 미리 크리스마스 상영회」 회차 관람객\n\n### 🍼 CGV 아가아가 흰둥이 굿즈 패키지 (12/26)\n• 지점: 용산아이파크몰·홍대·천안터미널·왕십리·영등포타임스퀘어·청주(서문)\n• 특전: **아기 흰둥이 인형 키링** 전원 증정\n• 패키지 관람권 예매 시 적용\n\n⚠️ **특전은 관람 당일 매표소에서 당일 티켓 인증 후 수령하며, 지점별 조기 소진될 수 있습니다.**\nhttps://www.megabox.co.kr/event/detail?eventNo=21887', comments: [] },
-    { id: 5, cat: '베스트', title: '[한국/일본] 1월 31일까지 이어지는 짱구 굿즈 — 롯데시네마 킥보드 키링 & 포토이즘 한정 프레임', author: '포털 소식', board: '한국 소식', date: '26.12.22', views: 0, likes: 0, content: '> **핵심:** ==2027년 1월 31일까지== 이어지는 굿즈 2종\n\n### 🛴 롯데시네마 짱구 굿즈 2종 (12/7~2027/01/31)\n• **짱구 킥보드 키링 6종** — 일부 영화관 매점 (서울 7곳·수원·평촌·부산본점)\n• **액션가면 도어 스토퍼** — 롯데시네마 스마트 스토어 한정\n• 영화관별 한정 수량 · 할인 쿠폰 사용 불가\n\n### 📸 포토이즘 짱구는 못말려 캐릭터 프레임 (12/1~2027/01/31)\n• 일반 포토이즘 박스·컬러드 매장에서 촬영 가능 (팝업 매장 제외)\n\n⚠️ **킥보드 키링은 판매 극장이 10곳으로 한정되니 방문 전 해당 극장에 확인하세요.**\nhttps://www.lottecinema.co.kr/NLCHS/Event/EventTemplateInfo?eventId=201010050526072', comments: [] },
-    { id: 6, cat: '질문', title: '[FAQ] 짱구 굿즈 해외 직구 — 관부가세 면세 한도 $150과 합산과세 주의', author: '포털 안내', board: '직구 FAQ', date: '26.12.22', views: 0, likes: 0, content: '> **한 줄 결론:** 물품가 총액 ==USD $150 이하==면 보통 **관부가세 면세**\n\n### ⚠️ 꼭 주의할 점\n⚠️ **서로 다른 주문이 같은 날 입항하면 합산과세**로 세금이 붙을 수 있어요.\n• 가챠·쿠지를 여러 박스로 나눠 주문할 때도 합배송·분할배송 여부를 확인하세요.\n• 해외몰 결제 화면에 **세금 포함/별도** 표시가 있는지 확인하세요.\n\n### 🧮 바로 계산하기\n• **[최근 판매가]** 탭에서 수량을 넣으면 $150 초과 여부와 예상 세액을 계산해 줍니다.', comments: [] },
-    { id: 7, cat: '질문', title: '[FAQ] 반다이 가챠·이치방쿠지, 국내 구매 vs 일본 직구 뭐가 저렴한가요?', author: '포털 안내', board: '구매 FAQ', date: '26.12.22', views: 0, likes: 0, content: '> **한 줄 결론:** ==낱개 가챠는 국내 매장이 편하고, 쿠지 인기상은 국내 시세가 더 비쌉니다.==\n\n### 🎰 가챠 (1회 기준)\n• 일본 정가: **¥300~¥600** (원화 약 2,500~5,000원)\n• 국내 매장·직구는 이용료·배송비·대행비에 따라 달라집니다. 여러 개 모을 땐 합배송이 유리해요.\n\n### 🎁 이치방쿠지\n• 일본 1회 정가 **¥780** (약 6,500원) · 국내 오프라인 1회 **11,900~15,000원** (가챠맵 기준)\n• B상·라스트원상 인기 경품은 국내 시세가 **5만~6만원대**까지 형성됩니다.\n\n⚠️ **실거래가는 매일 달라지니 [최근 판매가] 탭과 번개장터·메루카리 SOLD에서 확인하세요.**', comments: [] },
-    { id: 8, cat: '질문', title: '[FAQ] 짱구 팝업스토어·체험전 웨이팅, 예약 없이 가도 되나요?', author: '포털 안내', board: '방문 FAQ', date: '26.12.22', views: 0, likes: 0, content: '> **한 줄 결론:** ==성수 체험전은 예매 필수, 용산 52TOYS 팝업은 예약 없이 입장==입니다.\n\n### 🎪 장소별 정리\n• **성수 「놀자! 시공간 대모험」:** 비밀(bemill) 사전 예매 후 현장 매표소에서 확인 · 운영 기간 내 상시권 · 재입장 불가\n• **용산 52TOYS 팝업 (리빙파크 6F):** 입장 무료·현장 입장 · 월~목·일 10:30~20:30 / 금·토 10:30~21:00\n• **송도 크레용신짱x꾸미버스 특별전 2 (현대프리미엄아울렛 B1):** 12/18~12/31 · 매장 운영시간에 맞춰 방문\n\n⚠️ **팝업·체험전 굿즈는 한정 수량이라 오전 방문이 유리합니다. 방문 전 공식 인스타그램에서 재고·운영 변경을 확인하세요.**', comments: [] },
-    { id: 9, cat: '질문', title: '[FAQ] 짱구 굿즈 정품 구별 팁 — 가챠·쿠지·정발·직구 구분법', author: '포털 안내', board: '구매 FAQ', date: '26.12.22', views: 0, likes: 0, content: '> **한 줄 결론:** ==정가·정품 표기·공식 발매처 확인== 3가지를 보면 대부분 걸러낼 수 있어요.\n\n### ✅ 체크리스트\n• **가챠:** 봉투·캡슐의 정식 라인업과 JAN 코드(공식 가샤폰 사이트) 확인\n• **이치방쿠지:** 박스·봉투의 BANDAI SPIRITS 로고와 등급 표기 확인\n• **한국 정발·직구:** 공식 인스타그램(@shinchan_kr) 공지의 가격·구성과 대조\n• **중고·리셀:** 미개봉 여부, 구성품 누락·교환 불가 조건을 미리 확인\n\n⚠️ **정가는 상품마다 다르며, 지나치게 낮은 가격이나 비공식 이미지 도용 상품은 주의하세요.**', comments: [] },
-    { id: 10, cat: '질문', title: '[예시] 짱구 가챠 6종 합배송하면 관부가세 기준이 궁금해요', author: '포털 안내', board: '질문 예시', date: '26.12.22', views: 0, likes: 0, content: '> 이 글은 게시판 이용 안내용 **예시 글**입니다.\n\n궁금한 굿즈 정보, 직구/관세 질문, 팝업·체험전 재고 문의를 자유롭게 남겨 보세요!\n(예: "가챠 1회 ¥300짜리 6종 세트를 한 번에 주문하면 USD $150을 넘나요?")', comments: [] },
-    { id: 11, cat: '후기', title: '[예시] 짱구 팝업스토어·체험전 방문 후기를 이렇게 공유해 보세요', author: '포털 안내', board: '후기 예시', date: '26.12.22', views: 0, likes: 0, content: '> 이 글은 게시판 이용 안내용 **예시 글**입니다.\n\n방문하신 팝업·체험전의 **입장 대기 시간 · 구매 후기 · 품절 정보**를 함께 나눠 주세요!\n(예: 방문 일자 / 지점 / 대기 시간 / 체감 재고)', comments: [] },
-  ];
+  {
+    "id": 1,
+    "cat": "베스트",
+    "title": "[한·일] 12/24 리틀트윈스타즈 생일 & 연말 산리오 일정 총정리",
+    "author": "포털 소식",
+    "board": "한국 소식",
+    "date": "26.12.22",
+    "views": 0,
+    "likes": 0,
+    "content": "> **핵심:** ==12월 24일(목)은 키키&라라 생일== · 리틀트윈스타즈 버스데이 라이브 + 「별꽃밭」 시리즈 + 12/24 산리오 숍 신상\n\n### 🎂 리틀트윈스타즈 버스데이 라이브 (산리오 퓨로랜드)\n• 일정: 2026년 12월 20일(일)·**12월 24일(목)** · 1F 메르헨シアター · 개장 17:20 / 개연 17:50\n• 티켓: 스페셜 티켓 **7,000엔**(오리지널 머플러 타월 + 포스트카드 2종 포함) · 별도 파크 패스포트 필요\n• 게스트: 키키&라라, 마루마루, 모프\n\n### 🌸 리틀트윈스타즈 「별꽃밭(星のお花畑)」 디자인 시리즈 (12/10 발매)\n• 봉제인형 세트 **¥6,996** · 마스코트 홀더 각 **¥2,497** · 마스코트 브로치 세트 ¥2,200\n• 토트백 ¥2,794 · 티슈 파우치 ¥1,650 · 시크릿 마스코트 ¥990(전 8종) 등 전 13종\n• 산리오 숍·백화점 산리오 코너·산리오 온라인 숍\n\n### 🎀 산리오 숍 12월 4주차 신상 (12/24 10:00)\n• 마네키네코 디자인 시리즈 · 시크릿 치빗토모 시리즈 · 사쿠란보 루즈 디자인 시리즈\n\n⚠️ **버스데이 라이브는 별도 티켓이며, 파크 입장에는 패스포트가 필요해요. 상품은 소진 시 조기 종료될 수 있어요.**\nhttps://www.puroland.jp/event-campaign/2026_ts_birthday_live/",
+    "comments": []
+  },
+  {
+    "id": 2,
+    "cat": "인기",
+    "title": "[한국] 12월 국내 산리오 팝업·콜라보 5곳 — 용산 물음표 상점·TOP TOY·스타벅스",
+    "author": "포털 소식",
+    "board": "한국 소식",
+    "date": "26.12.22",
+    "views": 0,
+    "likes": 0,
+    "content": "> **핵심:** ==12월 27일·31일·1월 3일== 마감이 몰려 있어요 — 남은 주말에 챙길 국내 일정 5곳\n\n### 🎄 1) 산리오캐릭터즈 물음표 상점: 크리스마스 기프트 숍 (~12/27)\n• 용산 아이파크몰 리빙파크 **6F** · 일~목 10:30~20:30 / 금·토·공휴일 10:30~21:00\n• 월~목 현장 웨이팅(매일 09:30 접수), 금·토·일·공휴일은 네이버 사전예약 병행\n• 매일 입장 선착순 1,000명 크리스마스 머리띠 · 3만 원↑ 행잉 메시지 카드 · 5만 원↑ 캔뱃지 · 현금 없는 매장\n• 12/17 기준 누적 구매 고객 약 3만 명\n\n### 🍓 2) 우사하나 팝업 (~12/27)\n• 용산 아이파크몰 리빙파크 6F 산리오Q · 10:30~20:30(금·토·공휴일 21:00) · 문구·헤어핀·인형·키링·파자마 선행 판매\n\n### 📱 3) 케이스티파이 × 헬로키티 Y2K 2차 (~1/7)\n• 리플 케이스 88,000원 · 라인스톤 케이스 149,000원 · 공식몰·Co-Lab 앱·국내 15개 매장\n\n### 🧸 4) TOP TOY 롯데월드몰 팝업 (12/18~1/3)\n• 롯데월드몰 1층 아트리움 · 헬로키티&디어다니엘 '센추리 웨딩' 8종 등 약 170종 · 한정 추첨 2회차\n\n### ☕ 5) 스타벅스 × 헬로키티 프로모션 (~12/31)\n• 굿즈 총 22종(1차 10종·2차 12종) · 헬로키티 토피 초콜릿·마카롱 · 그린리본 인형 47,000원\n\n⚠️ **팝업별 재고·운영 시간은 바뀔 수 있으니 방문 전 공식 계정 공지를 확인하세요.**\nhttps://www.instagram.com/p/Dflyc_LkkZ5/",
+    "comments": []
+  },
+  {
+    "id": 3,
+    "cat": "인기",
+    "title": "[일본] 12/18 시나모롤 당리쿠지 · 12/24 산리오 숍 신상 · 12/26 NEW YEAR PUROLAND 2027",
+    "author": "포털 소식",
+    "board": "일본 마켓",
+    "date": "26.12.22",
+    "views": 0,
+    "likes": 0,
+    "content": "> **핵심:** ==12/18 시나모롤 당리쿠지== · ==12/24 산리오 숍 신상== · ==12/26 NEW YEAR PUROLAND 2027==\n\n### 🎁 시나모롤 당리쿠지 (12/18 발매)\n• 1회 **¥1,320** · 전 11종 + 라스트 스페셜상 **트랜크**\n• 유니콘 코르네를 탄 포롱과 시나모롤 · 전국 산리오 숍·편의점 등에서 순차 발매\n\n### 🧧 2027 후쿠부쿠로(복주머니)\n• 예약 12/1~13 · 온라인 숍 12/25~ 순차 발송 / 매장 수령 12/26~\n• 각 **¥4,990** · 7캐릭터(헬로키티·마이멜로디·폼폼푸린·시나모롤·쿠로미·포차코·마이스위트피아노)\n\n### 🎍 NEW YEAR PUROLAND 2027 (12/26~1/12)\n• 개운! 하이터치 그리팅(1F 페어리랜드シアター, 사전예약 불필요) · 마이스위트피아노 신년 '카가미모치' 코스튬\n• NEW YEAR 한정 아크릴 참 ¥1,650 등 · 1/1부터 신년 한정 메뉴\n\nhttps://www.sanrio.co.jp/news/goods/cn-atarikuji-20261210/",
+    "comments": []
+  },
+  {
+    "id": 4,
+    "cat": "베스트",
+    "title": "[신규 캐릭터] 하피리나 프렌즈발 '쵸코치라'·'그란피니비' 2027 데뷔 확정 + 치어리스테일즈",
+    "author": "포털 소식",
+    "board": "신규 캐릭터",
+    "date": "26.12.22",
+    "views": 0,
+    "likes": 0,
+    "content": "> **핵심:** ==하피리나 프렌즈에서 데뷔 캐릭터 확정== — 2026 산리오 캐릭터 대상 3관왕 **쵸코치라(ちょこちら)** + **그란피니비(グランピーニビー)**\n\n### 🍓 쵸코치라 (ちょこちら)\n• 푹신푹신한 털과 말랑한 볼이 매력인 친칠라 소녀. 좋아하는 딸기를 너무 많이 먹어 귀와 꼬리가 분홍색!\n• 2026 산리오 캐릭터 대상 신설 '하피리나 프렌즈 부문'에서 **3관왕**(함께 있고 싶은 상·많이 모으고 싶은 상·이야기를 보고 싶은 상)\n• 공식 프로필: 데뷔년 2026 · 꿈은 파티시에\n\n### 🥕 그란피니비 (グランピーニビー)\n• 찡그린 얼굴이 매력 포인트인 토끼. 사실은 너무 수줍어서 찡그린 얼굴을 하고 있을 뿐!\n• 공식 프로필: 데뷔년 2026 · 꿈은 라비코레 디자이너\n\n### 🐰 신규 유닛 치어리스테일즈 (チアリステイルズ)\n• 마로크림·우사하나·위시미멜·봉봉리본 4인조 유닛 · 2026-06-09 결성\n• 첫 굿즈 「みんなを応援！チアリステイルズシリーズ」 2026-09-16 발매 · 봉제인형 각 ¥3,498 등\n\n⚠️ **쵸코치라·그란피니비 전용 굿즈는 2027년 이후 발매 예정이며 구체적 날짜·가격은 아직 공식 발표되지 않았어요.**\nhttps://www.sanrio.co.jp/characters/chokochilla/",
+    "comments": []
+  },
+  {
+    "id": 5,
+    "cat": "베스트",
+    "title": "[중국/직구] MINISO 名创优品 산리오 신상 & $150 관부가세 체크",
+    "author": "포털 소식",
+    "board": "중국·직구",
+    "date": "26.12.22",
+    "views": 0,
+    "likes": 0,
+    "content": "> **핵심:** ==MINISO(名创优品) 산리오 시리즈는 중국 공식 페이지에서 확인== · 한·일·중 합배송은 **$150** 체크 필수\n\n### 🇨🇳 MINISO 名创优品 산리오 최신 라인\n• **Sanrio characters 心意蝴蝶结(마음의 리본) 시리즈** — 헬로키티·포차코·쿠로미·시나모롤·마이멜로디·폼폼푸린 (공식 페이지 ip_18)\n• **Hello Kitty 复古格纹(레트로 체크) 시리즈** — 가방·머그·미러·슬리퍼·네일 등 (공식 페이지 index_14)\n• 2026-12-08 MINISO LAND 토론토 이튼센터에 **산리오 신상 100종+** 입점\n• 가격은 공식 페이지에 표시되지 않아 매장 확인이 필요해요\n\n### 📦 직구 $150 면세 계산\n• 물품가 **USD $150 이하** 면세 · 같은 날 입항하는 여러 주문은 **합산과세** 주의\n• [최근 판매가] 탭에서 수량을 넣으면 $150 초과 여부와 예상 세액을 계산해요\n\n⚠️ **중국 미니소는 병행수입·비공식 유통이 섞일 수 있어 공식 매장·공식 페이지 여부를 확인하세요.**\nhttps://www.miniso.cn/product/ip_18.html",
+    "comments": []
+  },
+  {
+    "id": 6,
+    "cat": "질문",
+    "title": "[FAQ] 산리오 공식 온라인샵 직구 — $150 면세 한도와 합산과세",
+    "author": "포털 안내",
+    "board": "직구 FAQ",
+    "date": "26.12.22",
+    "views": 0,
+    "likes": 0,
+    "content": "> **한 줄 결론:** 물품가 총액 ==USD $150 이하==면 보통 **관부가세 면세**\n\n### ⚠️ 꼭 주의할 점\n⚠️ **서로 다른 주문이 같은 날 입항하면 합산과세**로 세금이 붙을 수 있어요.\n• 산리오 온라인 숍 본점은 기본 일본 국내 배송이에요. 해외 배송은 배송대행지를 거쳐야 해요.\n• 쿠지·가챠를 여러 박스로 나눠 주문할 때도 합배송·분할배송 여부를 확인하세요.\n• 결제 화면의 세금 포함/별도 표시와 배송비 포함 기준을 확인하세요.\n\n### 🧮 바로 계산하기\n• **[최근 판매가]** 탭에서 수량을 넣으면 $150 초과 여부와 예상 세액을 계산해 줍니다.",
+    "comments": []
+  },
+  {
+    "id": 7,
+    "cat": "질문",
+    "title": "[FAQ] 한국 정발 vs 일본 직구 — 산리오 굿즈 어디서 사는 게 나을까?",
+    "author": "포털 안내",
+    "board": "구매 FAQ",
+    "date": "26.12.22",
+    "views": 0,
+    "likes": 0,
+    "content": "> **한 줄 결론:** ==정발 한정·팝업 MD는 한국, 산리오숍 한정·신상은 일본이 유리==할 때가 많아요.\n\n### 🇰🇷 한국에서 사기 좋은 것\n• 산리오코리아·산리오Q 팝업 한정 MD, 스타벅스·베리시·TOP TOY 등 국내 콜라보\n• 국내 배송·교환·환불이 쉬움 · 정발가는 팝업·상품마다 다름\n\n### 🇯🇵 일본에서 사기 좋은 것\n• 산리오 숍·온라인 숍 신상(예: 별꽃밭 시리즈), 당리쿠지(1회 ¥880~¥1,320), 퓨로랜드 한정\n• 퓨로랜드·하모니랜드 한정은 국내에서 구하기 어려워요\n\n⚠️ **온라인 숍 신상은 판매 개수 제한(각 2개 등)이 걸리는 경우가 많고, 직구는 배송비·대행비를 더해 비교해야 해요.**",
+    "comments": []
+  },
+  {
+    "id": 8,
+    "cat": "질문",
+    "title": "[FAQ] 산리오 팝업·한정판 구매 팁 — 사전예약·웨이팅·조기 품절",
+    "author": "포털 안내",
+    "board": "방문 FAQ",
+    "date": "26.12.22",
+    "views": 0,
+    "likes": 0,
+    "content": "> **한 줄 결론:** ==인기 팝업은 오전 입장이 유리하고, 금·토·일·공휴일은 사전예약을 먼저 확인==하세요.\n\n### 🎪 방문 전 체크리스트\n• **용산 물음표 상점:** 일~목 현장 웨이팅(09:30 접수), 금·토·일·공휴일은 네이버 사전예약 + 현장 웨이팅 · 현금 없는 매장\n• **TOP TOY 롯데월드몰:** 10:30 오픈 전 대기는 12번 게이트 앞 · 붐비면 현장 웨이팅 등록\n• **산리오 숍 신상:** 발매일 10:00 오픈 · 개수 제한(각 2개 등)과 첫날 카운터 판매 여부 확인\n\n### 💰 구매 팁\n• 한정 굿즈는 \"수량 소진 시 종료\"인 경우가 대부분이라 오픈 첫 주 방문이 안전해요.\n• 3만·5만 원 등 금액대별 구매 특전은 **결제 금액 기준**이며, 환불 시 특전도 반납해야 해요.\n\n⚠️ **운영 시간·입장 방식·재고는 현장 상황에 따라 바뀌니 방문 전 공식 계정(@sanrio_kr / @sanrio_q_official) 공지를 확인하세요.**",
+    "comments": []
+  },
+  {
+    "id": 9,
+    "cat": "질문",
+    "title": "[FAQ] 산리오 굿즈 정품 구별 팁 — 정가·정품 라벨·공식 발매처",
+    "author": "포털 안내",
+    "board": "구매 FAQ",
+    "date": "26.12.22",
+    "views": 0,
+    "likes": 0,
+    "content": "> **한 줄 결론:** ==정가·정품 표기·공식 발매처== 3가지만 확인하면 대부분 걸러낼 수 있어요.\n\n### ✅ 체크리스트\n• **정품 표기:** 태그·박스의 © SANRIO 및 라이선스 표기(한국 정발은 공식 라이선스사 표기) 확인\n• **가챠:** 가샤폰 공식 사이트의 라인업·JAN 코드와 대조\n• **당리쿠지:** 박스·봉투의 'サンリオ当りくじ' 표기와 등급 확인 — 산리오가 직접 기획·판매하는 쿠지(반다이의 '一番くじ'와 구분)\n• **중고·리셀:** 미개봉 여부·택 유무·교환 불가 조건을 미리 확인\n\n⚠️ **정가보다 지나치게 싼 가격, 비공식 이미지 도용, 봉인 없는 리셀은 주의하세요.**",
+    "comments": []
+  },
+  {
+    "id": 10,
+    "cat": "질문",
+    "title": "[예시] 산리오 가챠 6종 합배송 관부가세가 궁금해요",
+    "author": "포털 안내",
+    "board": "질문 예시",
+    "date": "26.12.22",
+    "views": 0,
+    "likes": 0,
+    "content": "> 이 글은 게시판 이용 안내용 **예시 글**입니다.\n\n궁금한 굿즈 정보, 직구·관세 질문, 팝업·한정판 재고 문의를 자유롭게 남겨 보세요!\n(예: \"가챠 1회 ¥300짜리 6종을 한 번에 주문하면 USD $150을 넘나요?\")",
+    "comments": []
+  },
+  {
+    "id": 11,
+    "cat": "후기",
+    "title": "[예시] 산리오 팝업·카페 방문 후기를 이렇게 공유해 보세요",
+    "author": "포털 안내",
+    "board": "후기 예시",
+    "date": "26.12.22",
+    "views": 0,
+    "likes": 0,
+    "content": "> 이 글은 게시판 이용 안내용 **예시 글**입니다.\n\n방문하신 팝업·카페·전시의 **입장 대기 시간 · 구매 후기 · 품절 정보**를 함께 나눠 주세요!\n(예: 방문 일자 / 장소 / 대기 시간 / 체감 재고)",
+    "comments": []
+  }
+];
 
   const PRODUCTS = [
-    { id: 'toy52_lazy', country: 'KR', tag: '팝업', title: '52TOYS 짱구는 못말려 미니미 Lazy Chill 블라인드', date: '2026-10-09 ~ 12-31 용산 팝업', price: '¥470 (52TOYS 공식) · 국내 판매가 미확인', status: 'open', statusLabel: '팝업 진행중', chars: ['짱구', '흰둥이', '철수', '유리', '맹구'], url: 'https://hi52toys.com/en-jp/products/crayon-shin-chan-minime-series-lazy-chill-series', img: 'https://cdn.shopify.com/s/files/1/0773/7874/8731/files/crayon-shin-chan-minime-series-lazy-chill-series.webp?v=1786116166', credit: '© 52TOYS' },
-    { id: 'hyundai_clock', country: 'KR', tag: '팝업 굿즈', title: '짱구 액션가면 알람시계 (크레용신짱x꾸미버스 특별전 2)', date: '2026-12-18 ~ 12-31 송도 현대프리미엄아울렛', price: '24,800원 (정가 29,000원)', status: 'open', statusLabel: '판매중', chars: ['짱구'], url: 'https://www.ehyundai.com/newPortal/SN/SN_0201000.do?branchCd=B00174000&category=event&evntCrdCd=E7402612521149', img: 'https://imgprism.ehyundai.com/img2ItemNmPrcTypeInf/imgPath2/202612/14/aaa9f736-ac70-4022-9ef7-a499eaf99f01.jpeg', credit: '© 현대백화점 / © USUI YOSHITO 1992-2026' },
-    { id: 'hyundai_desk', country: 'KR', tag: '팝업 굿즈', title: '짱구 책상 정리함 (크레용신짱x꾸미버스 특별전 2)', date: '2026-12-18 ~ 12-31 송도 현대프리미엄아울렛', price: '9,800원 (정가 12,000원)', status: 'open', statusLabel: '판매중', chars: ['짱구'], url: 'https://www.ehyundai.com/newPortal/SN/SN_0201000.do?branchCd=B00174000&category=event&evntCrdCd=E7402612521149', img: 'https://imgprism.ehyundai.com/img2ItemNmPrcTypeInf/imgPath1/202612/14/2b8391d2-7794-4bbb-9707-2e8e596e6d47.jpeg', credit: '© 현대백화점 / © USUI YOSHITO 1992-2026' },
-    { id: 'costume_keyring', country: 'KR', tag: '키링', title: '마린·수박·딸기 코스튬 인형 키링 (떡잎마을 주민 대축제)', date: '2026-10-30 선행발매 · 일반판매 예정', price: '각 9,900원 (실거래 미확인)', status: 'open', statusLabel: '정가 확인', chars: ['짱구', '흰둥이', '초코비'], url: 'https://www.instagram.com/shinchan_kr/', img: '', credit: '© 짱구는 못말려 한국 공식' },
-    { id: 'seongsu_ticket', country: 'KR', tag: '전시', title: '짱구는 못말려 놀자! 시공간 대모험 인터랙티브 체험전 입장권', date: '2026-10-17 ~ 2027-01-24 스테이지 비밀 성수', price: '성인 23,000원 · 어린이 20,000원', status: 'open', statusLabel: '예매중', chars: ['짱구', '흰둥이', '철수', '유리', '훈이', '맹구'], url: 'https://be-mill.com/products/view/AK9G084N1H', img: 'https://be-mill.com/uploads/20260922/NQabwLSU26pMnTR.jpg', credit: '© 닷밀 · INCUBASE Studio' },
-    { id: 'gasha_kuru', country: 'JP', tag: '가챠', title: '반다이 가챠 크레용 신짱 굴리굴리 얼굴 마스코트', date: '2026-12-25 발매 예정 (12월 4주차)', price: '¥600 (1회 · 전 3종)', status: 'soon', statusLabel: '발매예정', chars: ['짱구', '짱아', '부리부리자에몽'], url: 'https://gashapon.jp/products/detail.php?jan_code=4582769995125000', img: 'https://bandai-a.akamaihd.net/bc/img/model/xl/1000262129_1.jpg', credit: '© バンダイ / © 臼井儀人・双葉社・シンエイ・テレビ朝日・ADK' },
-    { id: 'gasha_mejirushi', country: 'JP', tag: '가챠', title: '반다이 가챠 ちびまる子ちゃん＆クレヨンしんちゃん めじるし 액세서리', date: '2026-12-25 발매 예정 (12월 4주차)', price: '¥300 (1회 · 전 6종)', status: 'soon', statusLabel: '발매예정', chars: ['짱구', '부리부리자에몽'], url: 'https://gashapon.jp/products/detail.php?jan_code=4582770140132000', img: 'https://bandai-a.akamaihd.net/bc/img/model/xl/1000262010_1.jpg', credit: '© バンダイ / © さくらももこ・臼井儀人' },
-    { id: 'gasha_hender', country: 'JP', tag: '가챠', title: '반다이 가챠 つまんでつなげてますこっと「영화 크레용신짱 헨더랜드의 대모험」', date: '2026-12-25 발매 예정 (12월 4주차)', price: '¥300 (1회 · 전 10종)', status: 'soon', statusLabel: '발매예정', chars: ['짱구', '흰둥이'], url: 'https://gashapon.jp/products/detail.php?jan_code=4582770071009000', img: 'https://bandai-a.akamaihd.net/bc/img/model/xl/1000262067_1.jpg', credit: '© バンダイ / © 臼井儀人・双葉社・シンエイ・テレビ朝日・ADK' },
-    { id: 'gasha_omocha', country: 'JP', tag: '가챠', title: '반다이 가챠 クレヨンしんちゃん おもちゃスイング', date: '2026-12-25 발매 예정 (12월 4주차)', price: '¥400 (1회)', status: 'soon', statusLabel: '발매예정', chars: ['짱구', '짱아', '흰둥이'], url: 'https://gashapon.jp/products/detail.php?jan_code=4582770027259000', img: 'https://bandai-a.akamaihd.net/bc/img/model/xl/1000262098_1.jpg', credit: '© バンダイ / © 臼井儀人・双葉社・シンエイ・テレビ朝日・ADK' },
-    { id: 'gasha_colorful', country: 'JP', tag: '가챠', title: '반다이 가챠 クレヨンしんちゃん カラフルマルチチャーム (재판)', date: '2026-12-25 발매 예정 (12월 4주차)', price: '¥300 (1회 · 전 6종)', status: 'soon', statusLabel: '발매예정', chars: ['짱구', '짱아', '흰둥이', '부리부리자에몽'], url: 'https://gashapon.jp/products/detail.php?jan_code=4582769917271000', img: 'https://bandai-a.akamaihd.net/bc/img/model/xl/1000239606_1.jpg', credit: '© バンダイ / © 臼井儀人・双葉社・シンエイ・テレビ朝日・ADK' },
-    { id: 'kuji_vol2', country: 'JP', tag: '이치방쿠지', title: '이치방쿠지 극장판 짱구는 못말려 vol.2 명작 시네마즈', date: '2026-05-15 발매 · 온라인 판매 종료', price: '1회 ¥780 (전 10종)', status: 'sold', statusLabel: '판매종료', chars: ['짱구', '흰둥이'], url: 'https://1kuji.com/products/shinchan12', img: 'https://assets.1kuji.com/uploads/product/top_banner/10707/d491de08-953b-445a-8dfa-466d3d4972ff.webp', credit: '© BANDAI SPIRITS / © 臼井儀人・双葉社・シンエイ・テレビ朝日・ADK' },
-    { id: 'kuji_summer', country: 'JP', tag: '이치방쿠지', title: '이치방쿠지 크레용 신짱 夏のバケーションだゾ (여름 바캉스다)', date: '2026-08-08 발매 · 온라인 판매 종료', price: '1회 ¥700 (전 8종)', status: 'sold', statusLabel: '판매종료', chars: ['짱구', '흰둥이', '짱아'], url: 'https://1kuji.com/products/shinchan13', img: 'https://assets.1kuji.com/uploads/product/top_banner/10724/f783eba1-4b68-4c67-975b-480e4fc348c1.webp', credit: '© BANDAI SPIRITS / © 臼井儀人・双葉社・シンエイ・テレビ朝日・ADK' },
-    { id: 'rement_work', country: 'JP', tag: '피규어', title: '리멘트 크레용 신짱 たのしい工作の時間だゾ！ (전 6종)', date: '2026-11-09 발매', price: '¥1,430 (1개) · BOX ¥8,580', status: 'open', statusLabel: '판매중', chars: ['짱구', '흰둥이'], url: 'https://syokugan-ohkoku.com/item.php?code=2607012', img: 'https://syokugan-ohkoku.com/shohin/2607012/s_2607012_1.png', credit: '© RE-MENT / © 臼井儀人・双葉社・シンエイ・テレビ朝日・ADK' },
-    { id: 'miniso_bear', country: 'CN', tag: '블라인드', title: '名创优品 蜡笔小新 惊喜小熊系列 搪胶毛绒盲盒', date: '중국 발매 · 한국 미정', price: '가격 미확인 (공식 페이지)', status: 'open', statusLabel: '판매중 (중국)', chars: ['짱구', '철수', '맹구', '짱아', '유리'], url: 'https://miniso.cn/product/ip_17.html', img: 'https://miniso.cn/vancheerfile/images/2026/6/20260612180837635.jpg', credit: '© 名创优品 (MINISO)' },
-    { id: 'toy52_wardrobe', country: 'CN', tag: '블라인드', title: '52TOYS 蜡笔小新 小新的衣橱系列 毛绒盲盒挂件', date: '중국 판매중 · 2026년 신상', price: '79위안 (天猫 52TOYS旗舰店)', status: 'open', statusLabel: '판매중 (중국)', chars: ['짱구', '흰둥이'], url: 'https://hi52toys.com/vi-vn/products/crayon-shinchan-wardrobe-series-plush-keychain-blind-box', img: 'https://cdn.shopify.com/s/files/1/0773/7874/8731/files/crayon-shinchan-wardrobe-series-plush-keychain-blind-box.webp?v=1786117300', credit: '© 52TOYS' },
-  ];
+  {
+    "id": "sbux_plush",
+    "country": "KR",
+    "tag": "콜라보",
+    "isNew": false,
+    "title": "스타벅스 × 헬로키티 그린리본 헬로키티 인형 (Holiday 2차)",
+    "date": "2026-12-02 출시 · 프로모션 11.19~12.31",
+    "price": "47,000원",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "헬로키티"
+    ],
+    "url": "https://www.starbucks.co.kr/whats_new/campaign_view.do?pro_seq=3626",
+    "img": "https://images.shinsegaegroupnewsroom.com/wp-content/uploads/2026/11/NR_Press_Details_07-12.png",
+    "credit": "© Starbucks Korea / © SANRIO"
+  },
+  {
+    "id": "sbux_mug",
+    "country": "KR",
+    "tag": "콜라보",
+    "isNew": false,
+    "title": "스타벅스 × 헬로키티 헬로키티 머그 355ml (레드 리본 1차)",
+    "date": "2026-11-19 출시 · 프로모션 11.19~12.31",
+    "price": "38,000원",
+    "status": "open",
+    "statusLabel": "판매중(재고 매장별)",
+    "chars": [
+      "헬로키티"
+    ],
+    "url": "https://www.starbucks.co.kr/whats_new/campaign_view.do?pro_seq=3626",
+    "img": "https://images.shinsegaegroupnewsroom.com/wp-content/uploads/2026/11/NR_Press_Details_08-2.png",
+    "credit": "© Starbucks Korea / © SANRIO"
+  },
+  {
+    "id": "toptoy_wedding",
+    "country": "KR",
+    "tag": "피규어",
+    "isNew": false,
+    "title": "TOP TOY 헬로키티 & 디어다니엘 '센추리 웨딩' 블라인드 박스 (전 8종)",
+    "date": "2026-12-18 ~ 2027-01-03 롯데월드몰 1층 아트리움 팝업",
+    "price": "US$19.99 (TOP TOY 글로벌 공식몰 기준 · 국내 현장가 미확인)",
+    "status": "open",
+    "statusLabel": "팝업 진행중",
+    "chars": [
+      "헬로키티",
+      "디어다니엘"
+    ],
+    "url": "https://www.newswire.co.kr/newsRead.php?no=1049704",
+    "img": "https://file.newswire.co.kr/data/datafile2/thumb_640/2026/12/3552616880_20261216185638_6313678066.jpg",
+    "credit": "© TOP TOY / © SANRIO"
+  },
+  {
+    "id": "sanrioq_xmas",
+    "country": "KR",
+    "tag": "팝업 한정 MD",
+    "isNew": false,
+    "title": "산리오캐릭터즈 물음표 상점: 크리스마스 기프트 숍 한정 MD (키링·생활용품·문구·의류)",
+    "date": "2026-11-25 ~ 12-27 아이파크몰 용산점 리빙파크 6F",
+    "price": "가격 미확인 (공식 MD 리스트에 가격 미표기 · 현장 가격표 확인)",
+    "status": "open",
+    "statusLabel": "품절 임박",
+    "chars": [
+      "헬로키티",
+      "마이멜로디",
+      "쿠로미",
+      "시나모롤",
+      "폼폼푸린",
+      "포차코",
+      "한교동",
+      "우사하나"
+    ],
+    "url": "https://www.instagram.com/p/Dflyc_LkkZ5/",
+    "img": "https://image.inews24.com/v1/ff910717d75521.jpg",
+    "credit": "© 아이파크몰 / © SANRIO"
+  },
+  {
+    "id": "casetify_kitty",
+    "country": "KR",
+    "tag": "콜라보",
+    "isNew": false,
+    "title": "CASETiFY × 헬로키티 Y2K 2차 — 헬로키티 리플 케이스",
+    "date": "2026-12-08 출시 ~ 2027-01-07",
+    "price": "88,000원 (라인스톤 케이스 149,000원 · 커스텀 95,000원~)",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "헬로키티"
+    ],
+    "url": "https://www.casetify.com/co-lab/hello-kitty-d4",
+    "img": "https://cdn-stamplib.casetify.com/cms/image/a39c84ceae456a2777374594c28990a4.png",
+    "credit": "© CASETiFY / © SANRIO"
+  },
+  {
+    "id": "lts_flower_plush",
+    "country": "JP",
+    "tag": "봉제인형",
+    "isNew": false,
+    "title": "리틀트윈스타즈 星のお花畑(별꽃밭) 디자인 시리즈 봉제인형 세트",
+    "date": "2026-12-10 발매 · 12/24 생일 기념",
+    "price": "¥6,996 (세금 포함)",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "리틀트윈스타",
+      "키키&라라"
+    ],
+    "url": "https://www.sanrio.co.jp/news/goods/ts-starry-flower-field-202612/",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/sub1-goods-ts-starry-flower-field-202612-1.jpg",
+    "credit": "© SANRIO"
+  },
+  {
+    "id": "lts_flower_mascot",
+    "country": "JP",
+    "tag": "마스코트",
+    "isNew": false,
+    "title": "리틀트윈스타즈 별꽃밭 마스코트 홀더 (전 2종)",
+    "date": "2026-12-10 발매",
+    "price": "각 ¥2,497 (세금 포함)",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "리틀트윈스타",
+      "키키&라라"
+    ],
+    "url": "https://www.sanrio.co.jp/news/goods/ts-starry-flower-field-202612/",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/sub2-goods-ts-starry-flower-field-202612.jpg",
+    "credit": "© SANRIO"
+  },
+  {
+    "id": "maneki_mascot",
+    "country": "JP",
+    "tag": "마스코트",
+    "isNew": false,
+    "title": "마네키네코 디자인 시리즈 마스코트 홀더 (전 6종)",
+    "date": "2026-12-24 발매 · 온라인 10:00",
+    "price": "각 ¥2,497 (세금 포함)",
+    "status": "soon",
+    "statusLabel": "발매예정",
+    "chars": [
+      "헬로키티",
+      "마이멜로디",
+      "쿠로미",
+      "시나모롤",
+      "폼폼푸린",
+      "포차코"
+    ],
+    "url": "https://www.sanrio.co.jp/news/goods/mx-maneki-neko-202612/",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/sub1-goods-mx-maneki-neko-202612.jpg",
+    "credit": "© SANRIO"
+  },
+  {
+    "id": "chibitomo",
+    "country": "JP",
+    "tag": "키링",
+    "isNew": false,
+    "title": "시크릿 치빗토모 시리즈 (기모노·엔기모노·마네키네코, 각 전 8종)",
+    "date": "2026-12-24 발매 · 온라인 10:00",
+    "price": "각 ¥946 (세금 포함)",
+    "status": "soon",
+    "statusLabel": "발매예정",
+    "chars": [
+      "헬로키티",
+      "마이멜로디",
+      "쿠로미",
+      "시나모롤",
+      "폼폼푸린",
+      "포차코"
+    ],
+    "url": "https://www.sanrio.co.jp/news/goods/goods-release-202612-week4/",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/kv-goods-mx-chibitomo-202612.jpg",
+    "credit": "© SANRIO"
+  },
+  {
+    "id": "cherry_rouge",
+    "country": "JP",
+    "tag": "마스코트",
+    "isNew": false,
+    "title": "사쿠란보 루즈(체리 루즈) 디자인 시리즈 마스코트 (전 6종)",
+    "date": "2026-12-24 발매 · 온라인 10:00",
+    "price": "각 ¥2,497 (세금 포함)",
+    "status": "soon",
+    "statusLabel": "발매예정",
+    "chars": [
+      "헬로키티",
+      "마이멜로디",
+      "쿠로미",
+      "시나모롤"
+    ],
+    "url": "https://www.sanrio.co.jp/news/goods/mx-cherry-rouge-202612/",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/sub1-goods-mx-cherry-rouge-202612.jpg",
+    "credit": "© SANRIO"
+  },
+  {
+    "id": "cinnamoroll_kuji",
+    "country": "JP",
+    "tag": "당리쿠지",
+    "isNew": false,
+    "title": "시나모롤 당리쿠지 — 전 11종 + 라스트 스페셜상 트랜크",
+    "date": "2026-12-18 발매 · 산리오 숍·편의점 등",
+    "price": "1회 ¥1,320 (세금 포함)",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "시나모롤"
+    ],
+    "url": "https://www.sanrio.co.jp/news/goods/cn-atarikuji-20261210/",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/11/cn-atarikuji-20261210-main.png",
+    "credit": "© SANRIO"
+  },
+  {
+    "id": "mm_bd_stand",
+    "country": "JP",
+    "tag": "생일 굿즈",
+    "isNew": false,
+    "title": "마이멜로디 버스데이 굿즈 아크릴 스탠드",
+    "date": "2027-01-17~ · 퓨로랜드·하모니랜드 (1/17·1/18 일할 판매)",
+    "price": "¥1,760 (세금 포함)",
+    "status": "soon",
+    "statusLabel": "발매예정",
+    "chars": [
+      "마이멜로디"
+    ],
+    "url": "https://www.puroland.jp/goods-feature/character_bd_goods_mm_2027/",
+    "img": "https://www.puroland.jp/wp-content/uploads/2026/12/character_bd_goods_mm_2027_001_img1-960x960.jpg",
+    "credit": "© SANRIO / © SANRIO ENTERTAINMENT"
+  },
+  {
+    "id": "happybag",
+    "country": "JP",
+    "tag": "복주머니",
+    "isNew": false,
+    "title": "산리오숍 2027 후쿠부쿠로 (전 7캐릭터)",
+    "date": "예약 12/1~13 · 온라인 12/25~ 발송 · 매장 12/26~ 수령",
+    "price": "각 ¥4,990 (세금 포함)",
+    "status": "open",
+    "statusLabel": "예약 종료·수령중",
+    "chars": [
+      "헬로키티",
+      "마이멜로디",
+      "폼폼푸린",
+      "시나모롤",
+      "쿠로미",
+      "포차코",
+      "마이스위트피아노"
+    ],
+    "url": "https://www.sanrio.co.jp/news/goods/mx-happybag-20261120/",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/11/mx-happybag-20261120-main.jpg",
+    "credit": "© SANRIO"
+  },
+  {
+    "id": "ny_puro_charm",
+    "country": "JP",
+    "tag": "한정 굿즈",
+    "isNew": false,
+    "title": "NEW YEAR PUROLAND 2027 아크릴 참 (헬로키티)",
+    "date": "2026-12-26~2027-01-12 · 퓨로랜드",
+    "price": "¥1,650 (세금 포함)",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "헬로키티"
+    ],
+    "url": "https://www.puroland.jp/goods-feature/2027_newyear/",
+    "img": "https://www.puroland.jp/wp-content/uploads/2026/12/goods_2027_newyear_001_a_img1-960x960.jpg",
+    "credit": "© SANRIO / © SANRIO ENTERTAINMENT"
+  },
+  {
+    "id": "gasha_emokawa",
+    "country": "JP",
+    "tag": "가챠",
+    "isNew": false,
+    "title": "산리오 캐릭터즈 에모카와 컬러풀 멀티 참 (전 5종)",
+    "date": "2026-12월 4주차 · 반다이 가샤폰",
+    "price": "각 ¥300 (세금 포함)",
+    "status": "soon",
+    "statusLabel": "발매예정",
+    "chars": [
+      "헬로키티",
+      "마이멜로디",
+      "쿠로미",
+      "시나모롤",
+      "폼폼푸린"
+    ],
+    "url": "https://gashapon.jp/products/detail.php?jan_code=4582770070811000",
+    "img": "https://gashapon.jp/sanrio-characters/_assets/images/item/item135/img_01.jpg",
+    "credit": "© BANDAI / © SANRIO"
+  },
+  {
+    "id": "gasha_loop",
+    "country": "JP",
+    "tag": "가챠",
+    "isNew": false,
+    "title": "산리오 캐릭터즈 후와후와 루프 참 ~래빗~ (전 4종)",
+    "date": "2026-12월 4주차 · 반다이 가샤폰",
+    "price": "각 ¥500 (세금 포함)",
+    "status": "soon",
+    "statusLabel": "발매예정",
+    "chars": [
+      "마이멜로디",
+      "쿠로미",
+      "시나모롤",
+      "폼폼푸린"
+    ],
+    "url": "https://gashapon.jp/products/detail.php?jan_code=4582770054781000",
+    "img": "https://gashapon.jp/sanrio-characters/_assets/images/item/item132/img_01.jpg",
+    "credit": "© BANDAI / © SANRIO"
+  },
+  {
+    "id": "hf_keyring",
+    "country": "JP",
+    "tag": "신규 캐릭터",
+    "isNew": true,
+    "title": "하피리나 프렌즈 10캐릭터 첫 굿즈 키홀더 (전 10종)",
+    "date": "2026-04-15 발매",
+    "price": "각 ¥594 (세금 포함)",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "쵸코치라",
+      "그란피니비",
+      "하피리나 프렌즈"
+    ],
+    "url": "https://www.sanrio.co.jp/news/goods/hf-happilinafriends-202604/",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/03/sub1-goods-hf-happilinafriends-202604-1.jpg",
+    "credit": "© SANRIO"
+  },
+  {
+    "id": "ct_mascot",
+    "country": "JP",
+    "tag": "신규 캐릭터",
+    "isNew": true,
+    "title": "치어리스테일즈 시리즈 마스코트 홀더 (전 4종)",
+    "date": "2026-09-16 발매",
+    "price": "각 ¥2,497 (세금 포함)",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "치어리스테일즈",
+      "마로크림",
+      "우사하나",
+      "위시미멜"
+    ],
+    "url": "https://www.sanrio.co.jp/news/goods/ct-debut-series-202609/",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/09/sub2-goods-ct-debut-series-202609.jpg",
+    "credit": "© SANRIO"
+  },
+  {
+    "id": "chokochilla_profile",
+    "country": "JP",
+    "tag": "신규 캐릭터",
+    "isNew": true,
+    "title": "쵸코치라 (ちょこちら) — 하피리나 프렌즈 출신 신규 캐릭터",
+    "date": "2026-11-10 데뷔 결정 · 전용 굿즈 2027년 이후 예정",
+    "price": "프로필 공개 · 가격 미정",
+    "status": "soon",
+    "statusLabel": "데뷔 확정",
+    "chars": [
+      "쵸코치라",
+      "하피리나 프렌즈"
+    ],
+    "url": "https://www.sanrio.co.jp/characters/chokochilla/",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2027/11/mv-chokochilla.png",
+    "credit": "© SANRIO"
+  },
+  {
+    "id": "grumpynivee_profile",
+    "country": "JP",
+    "tag": "신규 캐릭터",
+    "isNew": true,
+    "title": "그란피니비 (グランピーニビー) — 하피리나 프렌즈 출신 신규 캐릭터",
+    "date": "2026-11-10 데뷔 결정 · 전용 굿즈 2027년 이후 예정",
+    "price": "프로필 공개 · 가격 미정",
+    "status": "soon",
+    "statusLabel": "데뷔 확정",
+    "chars": [
+      "그란피니비",
+      "하피리나 프렌즈"
+    ],
+    "url": "https://www.sanrio.co.jp/characters/grumpynivee/",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/11/mv-grumpynivee.png",
+    "credit": "© SANRIO"
+  },
+  {
+    "id": "miniso_bow",
+    "country": "CN",
+    "tag": "신상 시리즈",
+    "isNew": false,
+    "title": "MINISO(名创优品) Sanrio characters 心意蝴蝶结(마음의 리본) 시리즈",
+    "date": "2026-08 공개 · 중국 매장 판매",
+    "price": "가격 미확인 (공식 페이지)",
+    "status": "open",
+    "statusLabel": "판매중 (중국)",
+    "chars": [
+      "헬로키티",
+      "포차코",
+      "쿠로미",
+      "시나모롤",
+      "마이멜로디",
+      "폼폼푸린"
+    ],
+    "url": "https://www.miniso.cn/product/ip_18.html",
+    "img": "https://www.miniso.cn/vancheerfile/images/2026/8/2026081909556230.jpg",
+    "credit": "© MINISO 名创优品 / © SANRIO"
+  },
+  {
+    "id": "miniso_plaid",
+    "country": "CN",
+    "tag": "신상 시리즈",
+    "isNew": false,
+    "title": "MINISO(名创优品) Hello Kitty 复古格纹(레트로 체크) 시리즈",
+    "date": "중국 매장 판매 · 공식 페이지 index_14",
+    "price": "가격 미확인 (공식 페이지)",
+    "status": "open",
+    "statusLabel": "판매중 (중국)",
+    "chars": [
+      "헬로키티"
+    ],
+    "url": "https://www.miniso.cn/product/index_14.html",
+    "img": "https://www.miniso.cn/vancheerfile/images/2025/10/20251010174652716.jpg",
+    "credit": "© MINISO 名创优品 / © SANRIO"
+  }
+];
 
   const PRESETS = [
-    { id: 'kuji_vol2', label: '[일본] 이치방쿠지 극장판 vol.2 명작 시네마즈 B상 타마유라 브라더스', short: '타마유라 브라더스', currency: 'JPY', retail: 780, fx: 8.31, fee: 0, market: 64000, sample: [{ d: '12/22', p: 64000 }], note: '온쿠 국내 시세 64,000원 (12/22 기준 · 30일 거래 44건 · 일본 실거래 6,280엔)' },
-    { id: 'kuji_vol2_last', label: '[일본] 이치방쿠지 vol.2 명작 시네마즈 라스트원 토페마 마페트', short: '토페마 마페트', currency: 'JPY', retail: 780, fx: 8.31, fee: 0, market: 51000, sample: [{ d: '12/22', p: 51000 }], note: '온쿠 국내 시세 51,000원 (12/22 기준 · 30일 거래 9건 · 일본 실거래 4,900엔)' },
-    { id: 'kuji_summer', label: '[일본] 이치방쿠지 여름 바캉스다 A상 선풍기에 "아~" 디오라마 피규어', short: '선풍기 디오라마', currency: 'JPY', retail: 700, fx: 8.31, fee: 0, market: 27000, sample: [{ d: '12/22', p: 27000 }], note: '온쿠 국내 시세 27,000원 (12/22 기준 · 30일 거래 12건 · 일본 실거래 2,100엔)' },
-    { id: 'kuji_summer_last', label: '[일본] 이치방쿠지 여름 바캉스다 라스트원 펭귄 짱구 인형', short: '펭귄 짱구 인형', currency: 'JPY', retail: 700, fx: 8.31, fee: 0, market: 45000, sample: [{ d: '12/22', p: 45000 }], note: '온쿠 국내 시세 45,000원 (12/22 기준 · 30일 거래 6건)' },
-    { id: 'kuji_scene_a', label: '[일본] 이치방쿠지 장면 셀렉션이야 A상 「개미의 노래」 피규어', short: '개미의 노래 피규어', currency: 'JPY', retail: 790, fx: 8.31, fee: 0, market: 50000, sample: [{ d: '12/22', p: 50000 }], note: '온쿠 국내 시세 50,000원 (12/22 기준 · 30일 거래 9건)' },
-    { id: 'kuji_scene_last', label: '[일본] 이치방쿠지 장면 셀렉션이야 라스트원 시리마루다시 짱구 인형', short: '시리마루다시 인형', currency: 'JPY', retail: 790, fx: 8.31, fee: 0, market: 40000, sample: [{ d: '12/22', p: 40000 }], note: '온쿠 국내 시세 40,000원 (12/22 기준)' },
-    { id: 'gasha_colorful', label: '[일본] 반다이 가챠 컬러풀 멀티 참 (일본 판매완료 평균 ¥470 기준)', short: '컬러풀 멀티 참', currency: 'JPY', retail: 300, fx: 8.31, fee: 0, market: 3906, sample: [{ d: '12/10', p: 3906 }], note: '더쿠모 일본 판매완료 평균 ¥470 (84건 · 12/10 기준) → 약 3,906원' },
-    { id: 'costume_keyring', label: '[한국] 마린·수박·딸기 코스튬 인형 키링 (판매완료 미확인)', short: '코스튬 키링', currency: 'KRW', retail: 9900, fx: 1, fee: 0, market: null, sample: [], note: '정가 9,900원 확인 · 판매완료 실거래가는 아직 확인되지 않았어요.' },
-    { id: 'rement_work', label: '[일본] 리멘트 공작 시간 BOX (판매완료 미확인)', short: '리멘트 공작 BOX', currency: 'JPY', retail: 8580, fx: 8.31, fee: 0, market: null, sample: [], note: 'BOX 정가 ¥8,580 확인 · 판매완료 실거래가는 아직 확인되지 않았어요.' },
-    { id: 'custom', label: '✏️ 직접 입력 (목록에 없는 상품)', short: '직접 입력', currency: 'JPY', retail: 2000, fx: 8.31, fee: 0, market: 30000, sample: [], note: '' },
-  ];
+  {
+    "id": "puro_colorful_kitty",
+    "label": "[일본] 퓨로랜드 한정 컬러풀 퓨로랜드 마스코트 헬로키티",
+    "short": "컬러풀 퓨로랜드 키티",
+    "currency": "JPY",
+    "retail": 2750,
+    "fx": 8.31,
+    "fee": 0,
+    "market": 3950,
+    "sample": [
+      {
+        "d": "12/22",
+        "p": 3950
+      }
+    ],
+    "note": "메루카리 판매완료 ¥3,950(송금 포함) 확인 · 정가 ¥2,750 · 2026-01-16 발매 퓨로랜드 한정"
+  },
+  {
+    "id": "kikirara_kuji_cushion",
+    "label": "[일본] 키키＆라라 당리쿠지 라스트 스페셜상 쿠션",
+    "short": "키키&라라 라스트 쿠션",
+    "currency": "JPY",
+    "retail": 880,
+    "fx": 8.31,
+    "fee": 0,
+    "market": 3980,
+    "sample": [
+      {
+        "d": "12/22",
+        "p": 3980
+      }
+    ],
+    "note": "메루카리 판매완료 ¥3,980(송금 포함, 12/10 확인) · 1회 ¥880 당리쿠지 라스트 스페셜상"
+  },
+  {
+    "id": "kitty_kuji_stall",
+    "label": "[일본] 헬로키티 당리쿠지(Hello Kitty Red) 라스트 스페셜상 스톨",
+    "short": "키티 레드 라스트 스톨",
+    "currency": "JPY",
+    "retail": 990,
+    "fx": 8.31,
+    "fee": 0,
+    "market": 2999,
+    "sample": [
+      {
+        "d": "12/22",
+        "p": 2999
+      }
+    ],
+    "note": "메루카리 판매완료 ¥2,999(송금 포함, 12/14 확인) · 1회 ¥990 당리쿠지 라스트 스페셜상"
+  },
+  {
+    "id": "kikirara_kuji_set",
+    "label": "[일본] 키키＆라라 당리쿠지 라스트 스페셜상+누이 세트",
+    "short": "키키&라라 라스트 세트",
+    "currency": "JPY",
+    "retail": 880,
+    "fx": 8.31,
+    "fee": 0,
+    "market": 6800,
+    "sample": [
+      {
+        "d": "12/22",
+        "p": 6800
+      }
+    ],
+    "note": "메루카리 판매완료 ¥6,800(송금 포함, 12/21 확인) · 쿠션+누이 세트+메라민 플레이트·미러 등 구성"
+  },
+  {
+    "id": "mm_patissier_holder",
+    "label": "[일본] 마이멜로디 파티시에 시리즈 마스코트 홀더 (해외 한정)",
+    "short": "마멜 파티시에 홀더",
+    "currency": "JPY",
+    "retail": 0,
+    "fx": 8.31,
+    "fee": 0,
+    "market": 5300,
+    "sample": [
+      {
+        "d": "12/22",
+        "p": 5300
+      }
+    ],
+    "note": "메루카리 판매완료 ¥5,300(송금 포함, 11/26 확인) · 해외 한정 상품으로 일본 정가 미확인"
+  },
+  {
+    "id": "mm_omekashi_holder",
+    "label": "[일본] 마이멜로디 오메카시 시리즈 마스코트 키홀더 (해외 한정 2026 재판)",
+    "short": "마멜 오메카시 키홀더",
+    "currency": "JPY",
+    "retail": 0,
+    "fx": 8.31,
+    "fee": 0,
+    "market": 5555,
+    "sample": [
+      {
+        "d": "12/22",
+        "p": 5555
+      }
+    ],
+    "note": "메루카리 판매완료 ¥5,555(송금 포함, 12/19 확인) · 해외 한정 상품으로 일본 정가 미확인"
+  },
+  {
+    "id": "cinnamoroll_kuji_trunk",
+    "label": "[일본] 시나모롤 당리쿠지 라스트 스페셜상 트랜크",
+    "short": "시나모롤 라스트 트랜크",
+    "currency": "JPY",
+    "retail": 1320,
+    "fx": 8.31,
+    "fee": 0,
+    "market": null,
+    "sample": [],
+    "note": "판매완료 실거래 미확인 · 메루카리·라쿠마에 호가(¥1,000~7,800, 구성 세트 포함)만 확인됨"
+  },
+  {
+    "id": "mm_bd_stand",
+    "label": "[일본] 마이멜로디 버스데이 굿즈 아크릴 스탠드 (2027/1/17 발매)",
+    "short": "마멜 생일 아크릴 스탠드",
+    "currency": "JPY",
+    "retail": 1760,
+    "fx": 8.31,
+    "fee": 0,
+    "market": null,
+    "sample": [],
+    "note": "정가 ¥1,760 확인 · 2027-01-17 발매 전이라 판매완료 실거래 미확인"
+  },
+  {
+    "id": "sbux_plush",
+    "label": "[한국] 스타벅스 × 헬로키티 그린리본 헬로키티 인형 (판매완료 미확인)",
+    "short": "스타벅스 키티 인형",
+    "currency": "KRW",
+    "retail": 47000,
+    "fx": 1,
+    "fee": 0,
+    "market": null,
+    "sample": [],
+    "note": "정가 47,000원 확인 · 한정 수량으로 판매완료 실거래가는 미확인"
+  },
+  {
+    "id": "sanrioq_christmas_md",
+    "label": "[한국] 산리오 물음표 상점 한정 MD (가격·시세 미확인)",
+    "short": "물음표 상점 한정 MD",
+    "currency": "KRW",
+    "retail": 0,
+    "fx": 1,
+    "fee": 0,
+    "market": null,
+    "sample": [],
+    "note": "공식 MD 리스트에 가격 미표기 · 번개장터·메루카리 판매완료 실거래 미확인"
+  },
+  {
+    "id": "custom",
+    "label": "✏️ 직접 입력 (목록에 없는 상품)",
+    "short": "직접 입력",
+    "currency": "JPY",
+    "retail": 2000,
+    "fx": 8.31,
+    "fee": 0,
+    "market": 30000,
+    "sample": [],
+    "note": ""
+  }
+];
 
   const CAT_LIST = [
-    { id: 'ALL', ico: '⊞', label: '전체' },
-    { id: '팝업', ico: '🎪', label: '팝업' },
-    { id: '전시', ico: '🎨', label: '전시' },
-    { id: '발매', ico: '🚀', label: '발매' },
-    { id: '특전', ico: '🎁', label: '특전' },
-    { id: '콜라보', ico: '⭐', label: '콜라보' },
-  ];
+  {
+    "id": "ALL",
+    "ico": "⊞",
+    "label": "전체"
+  },
+  {
+    "id": "신규 캐릭터",
+    "ico": "✨",
+    "label": "신규 캐릭터"
+  },
+  {
+    "id": "팝업",
+    "ico": "🎪",
+    "label": "팝업"
+  },
+  {
+    "id": "전시",
+    "ico": "🎨",
+    "label": "전시"
+  },
+  {
+    "id": "발매",
+    "ico": "🚀",
+    "label": "발매"
+  },
+  {
+    "id": "특전",
+    "ico": "🎁",
+    "label": "특전"
+  },
+  {
+    "id": "콜라보",
+    "ico": "⭐",
+    "label": "콜라보"
+  }
+];
   const COUNTRY_LIST = [
-    { id: 'KR', ico: '🇰🇷', label: '한국' },
-    { id: 'JP', ico: '🇯🇵', label: '일본' },
-    { id: 'CN', ico: '🇨🇳', label: '중국' },
-  ];
-  const BOARD_CATS = ['전체', '베스트', '인기', '질문', '후기'];
-  const CHARS = ['전체', '짱구', '흰둥이', '철수', '유리', '훈이', '맹구', '짱아', '초코비'];
-  const FAN_FALLBACK_SVG = `<svg viewBox="0 0 80 80" width="54" height="54" aria-hidden="true"><rect x="4" y="4" width="72" height="72" rx="20" fill="#FFF3C4"/><path d="M22 52 L48 26 L56 34 L30 60 Z" fill="#E63946"/><path d="M48 26 L56 34 L61 29 C63 27 63 24 61 22 L58 19 C56 17 53 17 51 19 Z" fill="#1580CC"/><path d="M22 52 L18 64 L30 60 Z" fill="#F59E0B"/></svg>`;
+  {
+    "id": "KR",
+    "ico": "🇰🇷",
+    "label": "한국"
+  },
+  {
+    "id": "JP",
+    "ico": "🇯🇵",
+    "label": "일본"
+  },
+  {
+    "id": "CN",
+    "ico": "🇨🇳",
+    "label": "중국"
+  }
+];
+  const BOARD_CATS = [
+  "전체",
+  "베스트",
+  "인기",
+  "질문",
+  "후기"
+];
+  const CHARS = [
+  "전체",
+  "신규 캐릭터",
+  "헬로키티",
+  "마이멜로디",
+  "쿠로미",
+  "시나모롤",
+  "폼폼푸린",
+  "포차코",
+  "한교동",
+  "리틀트윈스타",
+  "키키&라라",
+  "배드바츠마루",
+  "케로케로케로피",
+  "턱시도샘",
+  "코기뮹",
+  "우사하나",
+  "마로크림",
+  "위시미멜",
+  "아히루노페클",
+  "구데타마",
+  "어그레츠코",
+  "쇼바이락",
+  "고로피카돈",
+  "하피단부이",
+  "쵸코치라",
+  "그란피니비",
+  "하피리나 프렌즈",
+  "치어리스테일즈",
+  "아이시나모롤",
+  "아도로자토루마리",
+  "하나마루오바케",
+  "쿠마미렌",
+  "디어다니엘",
+  "마이스위트피아노"
+];
+  const FAN_FALLBACK_SVG = "<svg viewBox=\"0 0 80 80\" width=\"54\" height=\"54\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"72\" height=\"72\" rx=\"22\" fill=\"#FFF0F6\"/><circle cx=\"40\" cy=\"34\" r=\"15\" fill=\"#FFD6E7\"/><path d=\"M40 49c-6-5.5-13-8.5-13-15a7.5 7.5 0 0 1 13-5 7.5 7.5 0 0 1 13 5c0 6.5-7 9.5-13 15Z\" fill=\"#FF6B9D\"/><path d=\"M22 62c6-6 12-8 18-8s12 2 18 8\" stroke=\"#9775FA\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"62\" cy=\"18\" r=\"5\" fill=\"#4DABF7\"/></svg>";
 
   // === STATE ===
   let currentView = 'home';
@@ -1068,15 +2264,15 @@
     clearTimeout(toast._id); toast._id = setTimeout(() => t.classList.remove('show'), 2200);
   }
   function loadPosts() {
-    try { const r = localStorage.getItem('shinchan_v8_posts'); return r ? JSON.parse(r) : DEFAULT_POSTS; } catch { return DEFAULT_POSTS; }
+    try { const r = localStorage.getItem('sanrio_v9_posts'); return r ? JSON.parse(r) : DEFAULT_POSTS; } catch { return DEFAULT_POSTS; }
   }
   function savePosts(arr) {
-    try { localStorage.setItem('shinchan_v8_posts', JSON.stringify(arr)); } catch {}
+    try { localStorage.setItem('sanrio_v9_posts', JSON.stringify(arr)); } catch {}
   }
   let posts = loadPosts();
 
-  function loadDex() { try { const r = localStorage.getItem('shinchan_dex_state'); return r ? JSON.parse(r) : {}; } catch { return {}; } }
-  function saveDex(o) { try { localStorage.setItem('shinchan_dex_state', JSON.stringify(o)); } catch {} }
+  function loadDex() { try { const r = localStorage.getItem('sanrio_v9_dex'); return r ? JSON.parse(r) : {}; } catch { return {}; } }
+  function saveDex(o) { try { localStorage.setItem('sanrio_v9_dex', JSON.stringify(o)); } catch {} }
   let dexState = loadDex();
   function dexStateOf(id) { const v = dexState[id]; return v === 'owned' || v === 'wish' ? v : 'none'; }
 
@@ -1095,6 +2291,9 @@
   document.querySelectorAll('[data-goto]').forEach(el => el.addEventListener('click', () => goto(el.dataset.goto)));
   document.querySelectorAll('[data-country-jump]').forEach(el => el.addEventListener('click', () => {
     prodCountry = el.dataset.countryJump; goto('items');
+  }));
+  document.querySelectorAll('[data-newchar-jump]').forEach(el => el.addEventListener('click', () => {
+    calCat = '신규 캐릭터'; goto('cal');
   }));
 
   document.getElementById('globalSearch').addEventListener('input', (e) => {
@@ -1132,7 +2331,7 @@
         </div>
       </div>`).join('');
     dots.innerHTML = BANNERS.map((_, i) => `<button class="banner-dot ${i===0?'active':''}" data-dot="${i}"></button>`).join('');
-    track.querySelectorAll('[data-bidx]').forEach(btn => btn.addEventListener('click', () => BANNERS[Number(btn.dataset.bidx)].action()));
+    track.querySelectorAll('[data-bidx]').forEach(btn => btn.addEventListener('click', () => BANNER_ACTIONS[Number(btn.dataset.bidx)]()));
     const slides = () => track.querySelectorAll('.banner-slide');
     let idx = 0;
     const go = (n) => {
@@ -1212,46 +2411,211 @@
 
 
   const POST_TR = {
-    en: {
-      1: { title: '[KR] TODAY (Dec 22) LAST DAY — Lotte Cinema “Ghostly Vacation” Week 3 Bonus', board: 'Korea News', author: 'Portal News', content: '> **Key:** ==Ends today (Dec 22)== · Show your same-day ticket after the movie for a **Shiro ghost cotton-candy mouse pad** (while supplies last)\n\n### 🎁 Bonus Details\n• **Week 3 gift:** Dec 17 (Thu) – Dec 22 (Tue), participating Lotte Cinema theaters\n• Verify your same-day ticket (physical or mobile) at the box office after the screening\n• **1 per seat · up to 4 per person per screening**\n• First come, first served · Same-day pickup only\n\n### 🏢 Participating Theaters\n• Lotte Cinema theaters nationwide (see official notice)\n\n⚠️ **Return the gift if you refund your ticket. Group, rental, and free preview tickets are excluded.**\n\n### 🔗 Official Notice\nhttps://www.lottecinema.co.kr/NLCHS/Event/EventTemplateInfo?eventId=201010016926915' },
-      2: { title: '[KR] Year-End Shin-chan Pop-ups & Exhibitions — Yongsan 52TOYS, Songdo Kkumibus, Seongsu Time-Space Adventure', board: 'Korea News', author: 'Portal News', content: '> **Key:** ==3 Shin-chan pop-ups & exhibitions== open through the New Year holiday\n\n### 🧸 1) Yongsan I’Park Mall 52TOYS Pop-up (until Dec 31)\n• Location: I’Park Mall Yongsan Living Park **6F**\n• Hours: Mon–Thu & Sun **10:30–20:30** / Fri–Sat **10:30–21:00**\n• Free entry, no reservation · Mini-block gift with SNS check-in (1 per person, while supplies last)\n\n### 🛍️ 2) Hyundai Premium Outlet Songdo — Crayon Shin-chan × Kkumibus Special Exhibition 2 (until Dec 31)\n• Location: B1 Garden Square\n• Key goods: Action Mask alarm clock **₩24,800** (list ₩29,000) · desk organizer **₩9,800** · pouch **₩12,000**\n\n### 🎨 3) Seongsu “Play! Time-Space Adventure” Interactive Exhibition (until Jan 24, 2027)\n• Location: Stage Bimil Seongsu (9-13 Yeonmujang 5-gil)\n• Hours: Daily **11:00–20:00** (last entry 19:00) · Adult ₩23,000 / Child ₩20,000\n• Booking: bemill only · open-date ticket\nhttps://be-mill.com/products/view/AK9G084N1H' },
-      3: { title: '[JP] Dec 25 Bandai Gashapon Releases — Spinning Face, Bookmark Accessory, Henderland, Colorful Multi Charm', board: 'Japan Market', author: 'Portal News', content: '> **Key:** ==December 25 (Fri)== Bandai Gashapon 4th-week releases\n\n### 🎰 Lineup\n• **Spinning Face Mascot:** **¥600** per play · 3 types\n• **Chibi Maruko-chan & Crayon Shin-chan Mejirushi Accessory:** **¥300** · 6 types\n• **Tsumande Tsunagete Mascot “Henderland no Daiboken”:** **¥300** · 10 types\n• **Colorful Multi Charm** (reissue): **¥300** · 6 types\n\n### 📌 Note\n• Display dates vary by region and store.\n• Domestic Korean prices differ by brand and shop from the Japanese retail price.\nhttps://gashapon.jp/products/detail.php?jan_code=4582769995125000' },
-      4: { title: '[KR] Dec 24 Megabox Early Christmas Screening & Dec 26 CGV Baby Shiro Goods Package', board: 'Korea News', author: 'Portal News', content: '> **Key:** ==Dec 24 (Thu) Megabox== · ==Dec 26 (Sat) CGV== — two movie bonus events\n\n### 🎄 Megabox Early Christmas Screening (Dec 24)\n• Theaters: Daejeon Jungang-ro, Mokdong, Suwon Starfield, COEX\n• Bonus: Summer Vacation can badge set + Shin-chan acrylic keyring + Chocobi for all attendees\n• Eligibility: “[Goods Gift] Early Christmas Screening” sessions only\n\n### 🍼 CGV Baby Shiro Goods Package (Dec 26)\n• Theaters: Yongsan I’Park Mall, Hongdae, Cheonan Terminal, Wangsimni, Yeongdeungpo Times Square, Cheongju (Seomun)\n• Bonus: **Baby Shiro plush keyring** for all attendees\n• Applies to package screening tickets\n\n⚠️ **Pick up after the screening with your same-day ticket at the box office. While supplies last at each theater.**\nhttps://www.megabox.co.kr/event/detail?eventNo=21887' },
-      5: { title: '[KR/JP] Shin-chan Goods Through Jan 31 — Lotte Cinema Kickboard Keyring & Photoism Frame', board: 'Korea News', author: 'Portal News', content: '> **Key:** Shin-chan goods available ==through January 31, 2027==\n\n### 🛴 Lotte Cinema Goods (Dec 7 – Jan 31, 2027)\n• **Shin-chan Kickboard Keyring (6 types)** — select theater concession stands (7 in Seoul, Suwon, Pyeongchon, Busan)\n• **Action Mask Door Stopper** — Lotte Cinema Smart Store only\n• Limited stock per theater · coupons not accepted\n\n### 📸 Photoism Crayon Shin-chan Character Frame (Dec 1 – Jan 31, 2027)\n• Available at regular Photoism boxes and Color’d stores (not pop-up stores)\n\n⚠️ **Kickboard keyrings are sold at only 10 theaters — check with the theater before visiting.**\nhttps://www.lottecinema.co.kr/NLCHS/Event/EventTemplateInfo?eventId=201010050526072' },
-      6: { title: '[FAQ] Importing Shin-chan Goods — USD $150 Duty-Free Limit & Combined Tax', board: 'Import FAQ', author: 'Portal Guide', content: '> **TL;DR:** Usually duty-free when the goods value is ==USD $150 or less==\n\n### ⚠️ Watch Out\n⚠️ **Separate orders arriving on the same day can be combined for tax.**\n• Check combined/split shipping when ordering multiple gashapon or kuji boxes.\n• Check whether taxes are included or charged separately at checkout.\n\n### 🧮 Calculate It\n• Enter quantity in the **[Market Price]** tab to check the $150 limit and estimated tax.' },
-      7: { title: '[FAQ] Bandai Gashapon & Ichiban Kuji — Buy in Korea or Import from Japan?', board: 'Guide FAQ', author: 'Portal Guide', content: '> **TL;DR:** ==Single gashapon are easier locally; top kuji prizes cost more in Korea.==\n\n### 🎰 Gashapon (per play)\n• Japan retail: **¥300–¥600** (about ₩2,500–5,000)\n• Korean shop and import prices vary by fees and shipping. Combined shipping helps for multiple items.\n\n### 🎁 Ichiban Kuji\n• Japan retail **¥780** per play (about ₩6,500) · Korean offline **₩11,900–15,000** per play (Gachamap)\n• Popular B Prize and Last One prizes reach **₩50,000–60,000** in Korea.\n\n⚠️ **Prices change daily — check the [Market Price] tab and Bunjang/Mercari SOLD listings.**' },
-      8: { title: '[FAQ] Shin-chan Pop-up & Exhibition Queues — Do I Need a Reservation?', board: 'Visit FAQ', author: 'Portal Guide', content: '> **TL;DR:** ==Seongsu exhibition requires a ticket; Yongsan 52TOYS pop-up needs no reservation.==\n\n### 🎪 By Venue\n• **Seongsu “Play! Time-Space Adventure”:** Book on bemill, verify at the on-site ticket office · open-date ticket · no re-entry\n• **Yongsan 52TOYS pop-up (Living Park 6F):** Free entry, walk-in · Mon–Thu & Sun 10:30–20:30 / Fri–Sat 10:30–21:00\n• **Songdo Crayon Shin-chan × Kkumibus Exhibition 2 (Hyundai Outlet B1):** Dec 18–31 · visit during mall hours\n\n⚠️ **Pop-up and exhibition goods are limited. Mornings are better, and check official Instagram for stock updates.**' },
-      9: { title: '[FAQ] How to Spot Authentic Shin-chan Goods — Gashapon, Kuji, Official vs Import', board: 'Guide FAQ', author: 'Portal Guide', content: '> **TL;DR:** Check ==official price, authentic marks, and official release pages==.\n\n### ✅ Checklist\n• **Gashapon:** Match the lineup and JAN code on the official Gashapon site\n• **Ichiban Kuji:** Check the BANDAI SPIRITS logo and prize grade on the box or bag\n• **Korean official vs import:** Compare price and contents with the official Instagram (@shinchan_kr)\n• **Secondhand/resale:** Check sealed condition, missing parts, and no-return terms\n\n⚠️ **Retail prices vary by item. Beware of suspiciously low prices or stolen unofficial images.**' },
-      10: { title: '[Example] Question about combined shipping and customs for a 6-piece gashapon set', board: 'Q&A Example', author: 'Portal Guide', content: '> This is an **example post** showing how to ask questions.\n\nFeel free to ask about goods, shipping, customs, or pop-up stock!\n(Example: “Will a 6-type gashapon set at ¥300 per play exceed USD $150?”)' },
-      11: { title: '[Example] Share your Shin-chan pop-up or exhibition visit review here', board: 'Review Example', author: 'Portal Guide', content: '> This is an **example post** showing how to share visit reviews.\n\nShare the date, venue, wait time, purchase review, and stock notes!' }
+  "en": {
+    "1": {
+      "title": "[KR/JP] Dec 24 Little Twin Stars Birthday & Year-End Sanrio Calendar",
+      "board": "Korea News",
+      "author": "Portal News",
+      "content": "> **Key:** ==December 24 (Thu) is Kiki & Lala's birthday== — Birthday Live at Puroland, the Starry Flower Field series, and Dec 24 Sanrio Shop releases\n\n### 🎂 Little Twin Stars Birthday Live (Sanrio Puroland)\n• Dates: Dec 20 (Sun) & **Dec 24 (Thu)**, 2026 · 1F Maerchen Theater · Doors 17:20 / Show 17:50\n• Ticket: Special Ticket **¥7,000** (original muffler towel + 2 postcards) · Park passport required separately\n• Guests: Kiki & Lala, Marumaru, Mop\n\n### 🌸 Little Twin Stars \"Starry Flower Field\" series (Dec 10 release)\n• Plush set **¥6,996** · Mascot holders **¥2,497** each · Mascot brooch set ¥2,200\n• Tote bag ¥2,794 · Tissue pouch ¥1,650 · Secret mascot ¥990 (8 types) — 13 items total\n• Sanrio shops, department store corners, Sanrio Online Shop\n\n### 🎀 Sanrio Shop Week 4 releases (Dec 24, 10:00)\n• Maneki-neko design series · Secret Chibitomo series · Cherry Rouge design series\n\n⚠️ **The Birthday Live needs a separate ticket and a park passport. Items may sell out early.**\nhttps://www.puroland.jp/event-campaign/2026_ts_birthday_live/"
     },
-    ja: {
-      1: { title: '[韓国] 本日(12/22)まで！ロッテシネマ『クレヨンしんちゃん 妖怪バケーション』3週目来場特典', board: '韓国ニュース', author: 'ポータル公式', content: '> **要点:** ==本日(12/22)まで== · 鑑賞後に当日チケット提示で**シロの妖怪わたあめマウスパッド**を先着プレゼント\n\n### 🎁 特典内容\n• **3週目来場特典:** 12/17(木)〜12/22(火) · ロッテシネマ実施館\n• 鑑賞後、実施館のチケット売場で当日チケット(実物/モバイル)を提示\n• **1席につき1枚 · 1人1回上映につき最大4枚**\n• 先着・なくなり次第終了 · 観賞当日のみ受け取り可\n\n### 🏢 実施館\n• 全国のロッテシネマ実施館（公式案内参照）\n\n⚠️ **チケット払い戻し時は特典も返却が必要。団体・貸切・無料試写会は対象外。**\n\n### 🔗 公式案内\nhttps://www.lottecinema.co.kr/NLCHS/Event/EventTemplateInfo?eventId=201010016926915' },
-      2: { title: '[韓国] 年末のクレしんポップアップ・展示まとめ — 龍山52TOYS・松島クミバス・聖水時空大冒険', board: '韓国ニュース', author: 'ポータル公式', content: '> **要点:** ==年末年始休みまで==開催中のクレしんポップアップ・体験展3か所\n\n### 🧸 1) 龍山アイパークモール 52TOYS クレしんポップアップ（〜12/31）\n• 場所: アイパークモール龍山店 リビングパーク **6F**\n• 時間: 月〜木・日 **10:30〜20:30** / 金・土 **10:30〜21:00**\n• 入場無料・予約なし · SNS認証でミニブロックプレゼント（1人1回・なくなり次第終了）\n\n### 🛍️ 2) 現代プレミアムアウトレット松島店 クレヨンしんちゃん×クミバス特別展 2（〜12/31）\n• 場所: 地下1階 ガーデンスクエア\n• 主なグッズ: アクション仮面目覚まし時計 **24,800ウォン**（定価29,000ウォン）· デスク整理箱 **9,800ウォン** · ポーチ **12,000ウォン**\n\n### 🎨 3) 聖水「遊ぼう！時空大冒険」インタラクティブ体験展（〜2027/1/24）\n• 場所: ステージビミル聖水（城東区ヨンムジャン5ギル9-13）\n• 時間: 毎日 **11:00〜20:00**（最終入場19:00）· 大人23,000ウォン / 子ども20,000ウォン\n• 予約: ビミル(bemill)のみ · 期間内いつでも使えるチケット\nhttps://be-mill.com/products/view/AK9G084N1H' },
-      3: { title: '[日本] 12/25 バンダイガシャポン4種発売 — くるくるおかお・めじるし・ヘンダーランド・マルチチャーム', board: '日本マーケット', author: 'ポータル公式', content: '> **要点:** ==12月25日(金)== バンダイガシャポン12月第4週の新作4種\n\n### 🎰 ラインナップ\n• **くるくるおかおマスコット:** 1回 **¥600** · 全3種\n• **ちびまる子ちゃん＆クレヨンしんちゃん めじるしアクセサリー:** **¥300** · 全6種\n• **つまんでつなげてますこっと『映画クレヨンしんちゃん ヘンダーランドの大冒険』:** **¥300** · 全10種\n• **カラフルマルチチャーム**（再販）: **¥300** · 全6種\n\n### 📌 注意\n• 発売日は地域・店舗により異なります。\n• 韓国での価格はブランド・店舗により異なります。\nhttps://gashapon.jp/products/detail.php?jan_code=4582769995125000' },
-      4: { title: '[韓国] 12/24 メガボックス クリスマス先行上映会 & 12/26 CGV 赤ちゃんシロ グッズパッケージ', board: '韓国ニュース', author: 'ポータル公式', content: '> **要点:** ==12/24(木) メガボックス== · ==12/26(土) CGV== — 劇場特典2件\n\n### 🎄 メガボックス クリスマス先行上映会（12/24）\n• 実施館: 大田中앙路・木洞・水原スターフィールド・COEX\n• 特典: 夏休み缶バッジセット + しんちゃんアクリルキーホルダー + チョコビを全員にプレゼント\n• 対象: 「[グッズ贈呈] クリスマス先行上映会」回の観賞者\n\n### 🍼 CGV 赤ちゃんシロ グッズパッケージ（12/26）\n• 実施館: 龍山アイパークモール・弘大・天安ターミナル・往十里・永登浦タイムズスクエア・清州(西門)\n• 特典: **赤ちゃんシロのぬいぐるみキーホルダー**を全員にプレゼント\n• パッケージ鑑賞券の予約者が対象\n\n⚠️ **特典は観賞当日に売場で当日チケットを提示して受け取り。各館なくなり次第終了。**\nhttps://www.megabox.co.kr/event/detail?eventNo=21887' },
-      5: { title: '[韓国/日本] 1月31日まで続くクレしんグッズ — ロッテシネマ キックボードキーホルダー & フォトイズム', board: '韓国ニュース', author: 'ポータル公式', content: '> **要点:** ==2027年1月31日まで==購入できるグッズ2種\n\n### 🛴 ロッテシネマ クレしんグッズ（12/7〜2027/1/31）\n• **キックボードキーホルダー全6種** — 一部映画館の売店（ソウル7館・水原・坪村・釜山本店）\n• **アクション仮面ドアストッパー** — ロッテシネマ スマートストア限定\n• 映画館ごとの数量限定 · 割引クーポン不可\n\n### 📸 フォトイズム クレヨンしんちゃん キャラクターフレーム（12/1〜2027/1/31）\n• 一般フォトイズムボックス・カラード店舗で撮影可能（ポップアップ店舗を除く）\n\n⚠️ **キックボードキーホルダーは10館限定。訪問前に各館へ確認を。**\nhttps://www.lottecinema.co.kr/NLCHS/Event/EventTemplateInfo?eventId=201010050526072' },
-      6: { title: '[FAQ] クレしんグッズの個人輸入 — 免税枠USD $150と合算課税の注意', board: '輸入FAQ', author: 'ポータル案内', content: '> **結論:** 商品合計 ==USD $150以下==なら通常免税\n\n### ⚠️ 注意点\n⚠️ **別々の注文が同じ日に入港すると合算課税になる場合があります。**\n• ガシャポン・くじを複数BOXで注文する場合も同梱・分割発送を確認しましょう。\n• 決済画面の税込/税別表示を確認しましょう。\n\n### 🧮 計算する\n• **[最近相場]** タブで数量を入力すると$150超過と推定税額を計算できます。' },
-      7: { title: '[FAQ] バンダイガシャポン・一番くじ、韓国購入 vs 日本から個人輸入どっちが安い？', board: '購入FAQ', author: 'ポータル案内', content: '> **結論:** ==単品ガシャは韓国店舗が便利、くじの人気賞は韓国相場が高め。==\n\n### 🎰 ガシャポン（1回）\n• 日本定価: **¥300〜¥600**（約2,500〜5,000ウォン）\n• 韓国店舗・輸入価格は手数料・送料で変わります。まとめ買いは同梱が有利。\n\n### 🎁 一番くじ\n• 日本1回定価 **¥780**（約6,500ウォン）· 韓国オフライン1回 **11,900〜15,000ウォン**（ガチャマップ基準）\n• B賞・ラストワン賞は韓国相場が**5万〜6万ウォン台**まで形成されます。\n\n⚠️ **相場は毎日変わるので[最近相場]タブとバンジージャン・メルカリSOLDで確認してください。**' },
-      8: { title: '[FAQ] クレしんポップアップ・体験展の待ち時間、予約なしで入れる？', board: '訪問FAQ', author: 'ポータル案内', content: '> **結論:** ==聖水体験展は予約必須、龍山52TOYSポップアップは予約不要。==\n\n### 🎪 場所別まとめ\n• **聖水「遊ぼう！時空大冒険」:** ビミル(bemill)事前予約→当日売場で確認 · 期間内有効 · 再入場不可\n• **龍山52TOYSポップアップ（6F）:** 入場無料・当日入場 · 月〜木・日 10:30〜20:30 / 金・土 10:30〜21:00\n• **松島クレヨンしんちゃん×クミバス特別展2（アウトレットB1）:** 12/18〜12/31 · モール営業時間内\n\n⚠️ **グッズは数量限定のため午前訪問がおすすめ。公式Instagramで在庫・変更を確認してください。**' },
-      9: { title: '[FAQ] クレしんグッズの正規品の見分け方 — ガシャポン・くじ・韓国版・輸入版', board: '購入FAQ', author: 'ポータル案内', content: '> **結論:** ==定価・正規表記・公式発売元の3点確認==でほとんど見分けられます。\n\n### ✅ チェックリスト\n• **ガシャポン:** 公式ガシャポンサイトのラインナップとJANコードを確認\n• **一番くじ:** 箱・袋のBANDAI SPIRITSロゴと等級表記を確認\n• **韓国版・輸入版:** 公式Instagram(@shinchan_kr)の価格・構成と照合\n• **中古・転売:** 未開封か、部品欠落・交換不可の条件を事前確認\n\n⚠️ **定価は商品ごとに異なります。極端に安い価格や非公式画像の転用に注意。**' },
-      10: { title: '[例] ガシャポン6種を同梱した場合の関税の質問例', board: '質問例', author: 'ポータル案内', content: '> これは掲示板案内用の**例文投稿**です。\n\nグッズ情報・輸入/関税・ポップアップ在庫の質問を自由に投稿してください！\n(例: 「1回¥300のガシャポン6種セットをまとめて注文するとUSD $150を超えますか？」)' },
-      11: { title: '[例] ポップアップ・体験展の訪問レポの書き方例', board: 'レポ例', author: 'ポータル案内', content: '> これは掲示板案内用の**例文投稿**です。\n\n訪問したポップアップ・体験展の**待ち時間・購入レポ・在庫情報**を共有してください！' }
+    "2": {
+      "title": "[KR] 5 Sanrio Pop-ups & Collabs in Korea This December — Yongsan Question Shop, TOP TOY, Starbucks",
+      "board": "Korea News",
+      "author": "Portal News",
+      "content": "> **Key:** ==Dec 27, Dec 31, Jan 3== — five Korea events to catch before the year ends\n\n### 🎄 1) Sanrio Characters Question Shop: Christmas Gift Shop (through Dec 27)\n• Yongsan I'Park Mall Living Park **6F** · Sun–Thu 10:30–20:30 / Fri–Sat & holidays 10:30–21:00\n• Mon–Thu walk-in waiting (register from 09:30); Fri–Sun & holidays Naver advance booking + walk-in\n• First 1,000 visitors daily get a Christmas headband · ₩30,000+ hanging card · ₩50,000+ can badge · cashless store\n\n### 🍓 2) Usahana Pop-up (through Dec 27)\n• Sanrio Q, Yongsan I'Park Mall Living Park 6F · stationery, hair pins, plush, keyrings, pajamas\n\n### 📱 3) CASETiFY × Hello Kitty Y2K 2nd drop (through Jan 7)\n• Ripple case ₩88,000 · Rhinestone case ₩149,000 · official mall, Co-Lab app, 15 stores in Korea\n\n### 🧸 4) TOP TOY Lotte World Mall pop-up (Dec 18–Jan 3)\n• Lotte World Mall 1F Atrium · Hello Kitty & Dear Daniel \"Century Wedding\" and 170+ items\n\n### ☕ 5) Starbucks × Hello Kitty promo (through Dec 31)\n• 22 goods (10 first drop + 12 second) · Hello Kitty Toffee Chocolate & macaron · Green Ribbon plush ₩47,000\n\n⚠️ **Stock and hours can change — check official accounts before visiting.**\nhttps://www.instagram.com/p/Dflyc_LkkZ5/"
     },
-    zh: {
-      1: { title: '[韩国] 今天(12/22)截止！乐天影院《蜡笔小新：我的妖怪假期》第3周现场赠品', board: '韩国资讯', author: '门户公告', content: '> **重点:** ==今天(12/22)截止== · 观影后凭当日票根可获得**小白妖怪棉花糖鼠标垫**（先到先得）\n\n### 🎁 特典内容\n• **第3周现场赠品:** 12/17(周四)～12/22(周二) · 乐天影院指定影厅\n• 观影后在影院售票处出示当日票根（实体/移动票）\n• **每座1张 · 每人每场最多4张**\n• 先到先得，送完即止 · 仅限观影当日领取\n\n### 🏢 参与影厅\n• 全国乐天影院参与影厅（参考官方公告）\n\n⚠️ **退票时需归还赠品。包场、团体及免费试映会不在活动范围内。**\n\n### 🔗 官方公告\nhttps://www.lottecinema.co.kr/NLCHS/Event/EventTemplateInfo?eventId=201010016926915' },
-      2: { title: '[韩国] 年末蜡笔小新快闪·展览汇总 — 龙山52TOYS·松岛Kkumibus·圣水时空大冒险', board: '韩国资讯', author: '门户公告', content: '> **重点:** ==跨年假期期间==开放的小新快闪·体验展3处\n\n### 🧸 1) 龙山 I’Park Mall 52TOYS 蜡笔小新快闪（～12/31）\n• 地点: I’Park Mall龙山店 Living Park **6F**\n• 时间: 周一～周四、周日 **10:30～20:30** / 周五、周六 **10:30～21:00**\n• 免费入场、无需预约 · SNS认证赠迷你积木（每人1次，送完即止）\n\n### 🛍️ 2) 现代奥特莱斯松岛店 蜡笔小新×Kkumibus 特别展 2（～12/31）\n• 地点: 地下1层 Garden Square\n• 主要周边: 动感超人闹钟 **24,800韩元**（原价29,000韩元）· 桌面收纳盒 **9,800韩元** · 收纳包 **12,000韩元**\n\n### 🎨 3) 圣水“来玩吧！时空大冒险”互动体验展（～2027/1/24）\n• 地点: Stage Bimil 圣水（城东区练武场5街9-13）\n• 时间: 每天 **11:00～20:00**（最后入场19:00）· 成人23,000韩元 / 儿童20,000韩元\n• 预约: 仅限 bemil · 展期内任选日期使用\nhttps://be-mill.com/products/view/AK9G084N1H' },
-      3: { title: '[日本] 12/25 万代扭蛋4款发售 — 转转表情、书签挂件、Henderland、彩色挂件', board: '日本资讯', author: '门户公告', content: '> **重点:** ==12月25日(周五)== 万代扭蛋12月第4周新品4款\n\n### 🎰 本月阵容\n• **转转表情挂件:** 每次 **¥600** · 全3种\n• **樱桃小丸子＆蜡笔小新 标记挂件:** 每次 **¥300** · 全6种\n• **拼接挂件《电影版蜡笔小新 亨德兰大冒险》:** 每次 **¥300** · 全10种\n• **彩色多用途挂件**（再版）: 每次 **¥300** · 全6种\n\n### 📌 参考\n• 各地区、各店铺上架日期可能不同。\n• 韩国国内价格因品牌和店铺而异。\nhttps://gashapon.jp/products/detail.php?jan_code=4582769995125000' },
-      4: { title: '[韩国] 12/24 Megabox 圣诞提前观影会 & 12/26 CGV 小小白周边套餐', board: '韩国资讯', author: '门户公告', content: '> **重点:** ==12/24(周四) Megabox== · ==12/26(周六) CGV== — 两场电影特典\n\n### 🎄 Megabox 提前圣诞观影会（12/24）\n• 影厅: 大田中央路、木洞、水原Starfield、COEX\n• 特典: 暑假罐徽章套装 + 小新亚克力钥匙扣 + 巧克力饼干，全员赠送\n• 对象: 仅限“[周边赠送] 提前圣诞观影会”场次观众\n\n### 🍼 CGV 小小白周边套餐（12/26）\n• 影厅: 龙山I’Park Mall、弘大、天安客运站、往十里、永登浦时代广场、清州(西门)\n• 特典: **小小白毛绒玩偶钥匙扣**全员赠送\n• 适用于套餐观影票购买者\n\n⚠️ **观影当日在售票处凭当日票根领取，各影厅送完即止。**\nhttps://www.megabox.co.kr/event/detail?eventNo=21887' },
-      5: { title: '[韩国/日本] 持续到1月31日的小新周边 — 乐天影院滑板车钥匙扣 & Photoism限定相框', board: '韩国资讯', author: '门户公告', content: '> **重点:** 可购买到 ==2027年1月31日== 的周边2款\n\n### 🛴 乐天影院小新周边（12/7～2027/1/31）\n• **滑板车钥匙扣6款** — 部分影院卖品部（首尔7家、水原、坪村、釜山本店）\n• **动感超人门挡** — 仅限乐天影院智能商店\n• 各影院数量有限 · 不可使用优惠券\n\n### 📸 Photoism 蜡笔小新限定相框（12/1～2027/1/31）\n• 一般 Photoism 盒、Colored 门店可拍（快闪店除外）\n\n⚠️ **滑板车钥匙扣仅限10家影院，前往前请先确认。**\nhttps://www.lottecinema.co.kr/NLCHS/Event/EventTemplateInfo?eventId=201010050526072' },
-      6: { title: '[FAQ] 蜡笔小新周边海淘 — USD $150免税额度与合并征税注意', board: '海淘FAQ', author: '门户指南', content: '> **结论:** 商品总额 ==USD $150以下==通常免税\n\n### ⚠️ 注意事项\n⚠️ **不同订单同一天入境时可能合并征税。**\n• 订购多个扭蛋或抽奖盒时，请确认合并发货或分开发货。\n• 请确认结算页面的含税/不含税标识。\n\n### 🧮 立即计算\n• 在 **[近期成交价]** 标签中输入数量，即可计算是否超过 $150 及预估税额。' },
-      7: { title: '[FAQ] 万代扭蛋·一番赏，韩国购买 vs 日本海淘哪个更便宜？', board: '购买FAQ', author: '门户指南', content: '> **结论:** ==单个扭蛋在韩国购买方便，抽奖热门奖品在韩国价格更高。==\n\n### 🎰 扭蛋（每次）\n• 日本定价: **¥300～¥600**（约2,500～5,000韩元）\n• 韩国门店及海淘价格受手续费、运费影响。多个一起买时合并发货更划算。\n\n### 🎁 一番赏\n• 日本每次定价 **¥780**（约6,500韩元）· 韩国线下每次 **11,900～15,000韩元**（Gachamap基准）\n• B赏、Last One奖在韩国约 **5万～6万韩元**。\n\n⚠️ **价格每天变动，请在[近期成交价]和闪电市场·Mercari SOLD确认。**' },
-      8: { title: '[FAQ] 蜡笔小新快闪·体验展排队，不预约也能去吗？', board: '到店FAQ', author: '门户指南', content: '> **结论:** ==圣水体验展必须预约，龙山52TOYS快闪无需预约。==\n\n### 🎪 分地点整理\n• **圣水“来玩吧！时空大冒险”:** 需在 bemil 预约，到现场售票处核验 · 展期内任选日期使用 · 不可再次入场\n• **龙山52TOYS快闪（6F）:** 免费入场、现场进入 · 周一～周四、周日 10:30～20:30 / 周五、周六 10:30～21:00\n• **松岛蜡笔小新×Kkumibus特别展2（奥特莱斯B1）:** 12/18～12/31 · 奥特莱斯营业时间内\n\n⚠️ **周边数量有限，建议上午前往，并查看官方 Instagram 的库存及变更公告。**' },
-      9: { title: '[FAQ] 蜡笔小新周边正品辨别 — 扭蛋·抽奖·韩版·海淘', board: '购买FAQ', author: '门户指南', content: '> **结论:** 看 ==定价、正品标识、官方发售页面== 三项基本可以辨别。\n\n### ✅ 检查清单\n• **扭蛋:** 核对官方扭蛋网站的阵容与JAN条码\n• **一番赏:** 查看包装上的 BANDAI SPIRITS 标志与奖项级别\n• **韩版·海淘:** 与官方 Instagram(@shinchan_kr) 公告的价格·配置对照\n• **二手·转卖:** 确认是否未拆封、缺件与不可退换条件\n\n⚠️ **各商品定价不同，请警惕过低价格或盗用非官方图片的商品。**' },
-      10: { title: '[示例] 扭蛋6款合并发货的关税提问示例', board: '提问示例', author: '门户指南', content: '> 这是提问板块的**示例帖子**。\n\n欢迎咨询周边、海淘、关税及快闪库存问题！\n(例：“每次¥300的扭蛋6款一起下单会超过USD $150吗？”)' },
-      11: { title: '[示例] 蜡笔小新快闪·体验展到店后记示例', board: '后记示例', author: '门户指南', content: '> 这是后记板块的**示例帖子**。\n\n欢迎分享快闪·体验展的**排队时间·购买体验·缺货信息**！' }
+    "3": {
+      "title": "[JP] Dec 18 Cinnamoroll Atari Kuji · Dec 24 Sanrio Shop New Items · Dec 26 NEW YEAR PUROLAND 2027",
+      "board": "Japan Market",
+      "author": "Portal News",
+      "content": "> **Key:** ==Dec 18 Cinnamoroll Atari Kuji== · ==Dec 24 Sanrio Shop releases== · ==Dec 26 NEW YEAR PUROLAND 2027==\n\n### 🎁 Cinnamoroll Atari Kuji (Dec 18)\n• **¥1,320** per play · 11 prizes + Last Special Prize **trunk**\n• Featuring Poron riding unicorn Cornet with Cinnamoroll · Sanrio shops & convenience stores\n\n### 🧧 2027 Lucky Bag (Fukubukuro)\n• Booking Dec 1–13 · online shipping from Dec 25 / store pickup from Dec 26\n• **¥4,990** each · 7 characters (Hello Kitty, My Melody, Pompompurin, Cinnamoroll, Kuromi, Pochacco, My Sweet Piano)\n\n### 🎍 NEW YEAR PUROLAND 2027 (Dec 26–Jan 12)\n• Good-luck high-touch greeting (1F Fairy Land Theater, no booking) · My Sweet Piano New Year costume\n• Limited New Year acrylic charms ¥1,650 etc. · New Year menu from Jan 1\n\nhttps://www.sanrio.co.jp/news/goods/cn-atarikuji-20261210/"
+    },
+    "4": {
+      "title": "[NEW] Happilina Friends duo Chochilla & Grumpynivee confirmed for 2027 debut + Cheeristails",
+      "board": "New Characters",
+      "author": "Portal News",
+      "content": "> **Key:** ==New Sanrio characters chosen from Happilina Friends== — 2026 Character Ranking triple-crown **Chochilla (ちょこちら)** + **Grumpynivee (グランピーニビー)**\n\n### 🍓 Chochilla (ちょこちら)\n• A chinchilla girl with fluffy fur and squishy cheeks; she ate too many strawberries, so her ears and tail turned pink!\n• Swept all three **Happilina Friends** awards in the 2026 Sanrio Character Ranking (Always Together, Collector's Choice, Favorite Story)\n• Official profile: debut year 2026 · dream is to become a pastry chef\n\n### 🥕 Grumpynivee (グランピーニビー)\n• A rabbit whose grumpy face is her charm — she only frowns because she's shy\n• Official profile: debut year 2026 · dream is to be a Rabicole designer\n\n### 🐰 New unit Cheeristails (チアリステイルズ)\n• Marroncream, Usahana, Wish me mell, Bonbon Ribbon · formed June 9, 2026\n• First goods \"Minna wo Ouen! Cheeristails Series\" released Sept 16, 2026 · plush ¥3,498 each\n\n⚠️ **Dedicated Chochilla & Grumpynivee goods are planned for 2027 or later; no exact date or price announced yet.**\nhttps://www.sanrio.co.jp/characters/chokochilla/"
+    },
+    "5": {
+      "title": "[CN/Import] MINISO Sanrio new lines & USD $150 duty-free check",
+      "board": "China & Import",
+      "author": "Portal News",
+      "content": "> **Key:** ==MINISO Sanrio lines are listed on the China official site== · Always check the **$150** limit when combining orders\n\n### 🇨🇳 Latest MINISO Sanrio lines\n• **Sanrio characters Ribbon of Hearts series** — Hello Kitty, Pochacco, Kuromi, Cinnamoroll, My Melody, Pompompurin (official page ip_18)\n• **Hello Kitty Retro Plaid series** — bags, mugs, mirrors, slippers, nail stickers (official page index_14)\n• Dec 8, 2026: 100+ new Sanrio items at the new MINISO LAND in Toronto Eaton Centre\n• Prices are not listed on the official pages — check in store\n\n### 📦 $150 customs estimate\n• Usually duty-free at **USD $150 or less** · orders arriving the same day can be combined for tax\n• Enter quantity in the **[Market Price]** tab to check the limit and estimated tax\n\n⚠️ **Watch for unofficial sellers — buy from official stores and pages.**\nhttps://www.miniso.cn/product/ip_18.html"
+    },
+    "6": {
+      "title": "[FAQ] Sanrio Online Shop imports — USD $150 duty-free limit & combined tax",
+      "board": "Import FAQ",
+      "author": "Portal Guide",
+      "content": "> **TL;DR:** Usually duty-free when the total goods value is ==USD $150 or less==\n\n### ⚠️ Watch out\n⚠️ **Separate orders arriving on the same day can be combined for tax.**\n• Sanrio Online Shop main store ships within Japan by default; overseas shipping needs a forwarder.\n• Check combined/split shipping when ordering multiple kuji or gashapon boxes.\n• Check whether taxes and shipping are included at checkout.\n\n### 🧮 Calculate it\n• Enter quantity in the **[Market Price]** tab to check the $150 limit and estimated tax."
+    },
+    "7": {
+      "title": "[FAQ] Buy Sanrio in Korea or import from Japan?",
+      "board": "Buying FAQ",
+      "author": "Portal Guide",
+      "content": "> **TL;DR:** ==Korea is better for local limited & pop-up MD; Japan is better for Sanrio Shop exclusives and new releases.==\n\n### 🇰🇷 Good to buy in Korea\n• Sanrio Korea / Sanrio Q pop-up limited MD, local collabs (Starbucks, Verish, TOP TOY)\n• Easy local shipping, exchange and refunds; prices vary by event and item\n\n### 🇯🇵 Good to buy in Japan\n• Sanrio Shop & Online Shop new releases (e.g. Starry Flower Field), Atari Kuji (¥880–¥1,320), Puroland exclusives\n• Puroland and Harmonyland limited items are hard to find in Korea\n\n⚠️ **Online Shop releases often have purchase limits (2 per item, etc.) and imports need shipping/agent fees added.**"
+    },
+    "8": {
+      "title": "[FAQ] Sanrio pop-up & limited item tips — booking, queues, early sell-outs",
+      "board": "Visit FAQ",
+      "author": "Portal Guide",
+      "content": "> **TL;DR:** ==Arrive early for popular pop-ups, and check advance booking for Fri–Sun & holidays.==\n\n### 🎪 Before you go\n• **Yongsan Question Shop:** Sun–Thu walk-in waiting (tickets from 09:30), Fri–Sun & holidays Naver advance booking + walk-in · cashless\n• **TOP TOY Lotte World Mall:** pre-open queue at Gate 12 · register on-site waiting when crowded\n• **Sanrio Shop new releases:** 10:00 launch · check purchase limits and first-day counter sales\n\n### 💰 Buying tips\n• Most limited goods end when stock runs out — visiting launch week is safer.\n• Spend-threshold bonuses (₩30,000 / ₩50,000) are based on paid amount; returned items mean returning the gift.\n\n⚠️ **Hours, entry rules and stock change — check official accounts (@sanrio_kr / @sanrio_q_official) before visiting.**"
+    },
+    "9": {
+      "title": "[FAQ] How to spot authentic Sanrio goods — price, label, official release",
+      "board": "Buying FAQ",
+      "author": "Portal Guide",
+      "content": "> **TL;DR:** Check ==official price, authentic marks, and official release pages==.\n\n### ✅ Checklist\n• **Authentic marks:** © SANRIO and licensed marks on tags/boxes (Korean releases show the official licensee)\n• **Gashapon:** Compare lineup and JAN code on the official Gashapon site\n• **Atari Kuji:** Look for \"サンリオ当りくじ\" on box/bag — Sanrio's own no-lose lottery (not Bandai's Ichiban Kuji)\n• **Secondhand/resale:** Check sealed condition, tags, and no-return terms\n\n⚠️ **Beware of suspiciously low prices, stolen images, and unsealed resale.**"
+    },
+    "10": {
+      "title": "[Example] Question about combined shipping and customs for a 6-piece Sanrio gashapon set",
+      "board": "Q&A Example",
+      "author": "Portal Guide",
+      "content": "> This is an **example post** showing how to ask questions.\n\nFeel free to ask about goods, imports/customs, pop-up stock or new characters!\n(Example: \"Will 6 gashapon at ¥300 each in one order exceed USD $150?\")"
+    },
+    "11": {
+      "title": "[Example] Share your Sanrio pop-up or cafe visit review here",
+      "board": "Review Example",
+      "author": "Portal Guide",
+      "content": "> This is an **example post** showing how to share visit reviews.\n\nShare the date, venue, wait time, purchase review, and stock notes!"
     }
-  };
+  },
+  "ja": {
+    "1": {
+      "title": "[韓国・日本] 12/24 キキ＆ララ バースデー＆年末サンリオ日程まとめ",
+      "board": "韓国ニュース",
+      "author": "ポータル公式",
+      "content": "> **要点:** ==12月24日(木)はキキ＆ララのバースデー== — ピューロランド バースデーライブ、「星のお花畑」シリーズ、12/24 サンリオショップ新商品\n\n### 🎂 リトルツインスターズのバースデーライブ（サンリオピューロランド）\n• 日程: 2026年12月20日(日)・**12月24日(木)** · 1F メルヘンシアター · 開場17:20 / 開演17:50\n• チケット: スペシャルチケット **7,000円**（オリジナルマフラータオル＋ポストカード2種付き）· パスポート別途必要\n• 出演: キキ＆ララ、まるまる、モップ\n\n### 🌸 リトルツインスターズ「星のお花畑」デザインシリーズ（12/10発売）\n• ぬいぐるみセット **6,996円** · マスコットホルダー各 **2,497円** · マスコットブローチセット 2,200円\n• トートバッグ 2,794円 · ティッシュポーチ 1,650円 · シークレットマスコット 990円（全8種）ほか全13種\n\n### 🎀 サンリオショップ12月第4週新商品（12/24 10:00）\n• まねき猫デザインシリーズ · シークレットちびっともシリーズ · さくらんぼルージュデザインシリーズ\n\n⚠️ **バースデーライブは別チケット・別途パスポートが必要。商品はなくなり次第終了の場合があります。**\nhttps://www.puroland.jp/event-campaign/2026_ts_birthday_live/"
+    },
+    "2": {
+      "title": "[韓国] 12月ソウルのサンリオ ポップアップ・コラボ5選 — 龍山ハテナ商店・TOP TOY・スターバックス",
+      "board": "韓国ニュース",
+      "author": "ポータル公式",
+      "content": "> **要点:** ==12/27・12/31・1/3== に締切が集中 — 年末までに押さえたい韓国の予定5つ\n\n### 🎄 1) サンリオキャラクターズ ハテナ商店: クリスマスギフトショップ（〜12/27）\n• 龍山アイパークモール リビングパーク **6F** · 日〜木 10:30〜20:30 / 金・土・祝 10:30〜21:00\n• 月〜木 現地ウェイティング（09:30受付）、金・土・日・祝はNAVER事前予約併用\n• 毎日先着1,000名にクリスマスカチューシャ · 3万ウォン以上でハンギングカード · 5万ウォン以上で缶バッジ\n\n### 🍓 2) ウサハナ ポップアップ（〜12/27）— 龍山アイパークモール6F サンリオQ\n### 📱 3) CASETiFY × ハローキティ Y2K 第2弾（〜1/7）— リップル 88,000ウォン、ラインストーン 149,000ウォン\n### 🧸 4) TOP TOY ロッテワールドモール ポップアップ（12/18〜1/3）— キティ＆ディアダニエル「センチュリーウェディング」ほか約170種\n### ☕ 5) スターバックス × ハローキティ プロモーション（〜12/31）— グッズ22種、トフィーチョコレート・マカロン\n\n⚠️ **在庫・営業時間は変わる場合があります。訪問前に公式アカウントを確認してください。**\nhttps://www.instagram.com/p/Dflyc_LkkZ5/"
+    },
+    "3": {
+      "title": "[日本] 12/18 シナモロール当りくじ · 12/24 サンリオショップ新商品 · 12/26 NEW YEAR PUROLAND 2027",
+      "board": "日本マーケット",
+      "author": "ポータル公式",
+      "content": "> **要点:** ==12/18 シナモロール当りくじ== · ==12/24 サンリオショップ新商品== · ==12/26 NEW YEAR PUROLAND 2027==\n\n### 🎁 シナモロール当りくじ（12/18発売）\n• 1回 **1,320円** · 全11種＋ラストスペシャル賞 **トランク**\n• ユニコーンのコルネに乗ったポロンとシナモン · 全国のサンリオショップ・コンビニ等\n\n### 🧧 2027年福袋\n• 予約 12/1〜13 · オンライン 12/25〜順次発送 / 店頭受け取り 12/26〜\n• 各 **4,990円** · 全7キャラ（ハローキティ・マイメロディ・ポムポムプリン・シナモロール・クロミ・ポチャッコ・マイスウィートピアノ）\n\n### 🎍 NEW YEAR PUROLAND 2027（12/26〜1/12）\n• 開運！ハイタッチグリーティング（1F フェアリーランドシアター、予約不要）· マイスウィートピアノ お正月コスチューム\n• イベント限定アクリルチャーム 1,650円ほか\n\nhttps://www.sanrio.co.jp/news/goods/cn-atarikuji-20261210/"
+    },
+    "4": {
+      "title": "[新キャラ] ハッピリーナフレンズから「ちょこちら」「グランピーニビー」2027年デビュー決定＋チアリステイルズ",
+      "board": "新キャラクター",
+      "author": "ポータル公式",
+      "content": "> **要点:** ==ハッピリーナフレンズからデビューキャラクターが決定== — 2026年キャラクター大賞3冠 **ちょこちら** ＋ **グランピーニビー**\n\n### 🍓 ちょこちら\n• ふわふわの毛並みとぷにぷにのほっぺが自慢のチンチラの女のコ。イチゴを食べすぎて耳としっぽがピンク色！\n• 2026年サンリオキャラクター大賞の新設「ハッピリーナフレンズ部門」で **3冠**（いっしょにいたい賞・たくさんあつめたい賞・おはなしをみたい賞）\n• 公式プロフィール: デビュー年 2026 · 夢はパティシエ\n\n### 🥕 グランピーニビー\n• しかめっつらがチャームポイントのうさぎ。シャイだからしかめっつらをしているだけ\n• 公式プロフィール: デビュー年 2026 · 夢はラビコレデザイナー\n\n### 🐰 新ユニット チアリステイルズ\n• マロンクリーム・ウサハナ・ウィッシュミーメル・ぼんぼんりぼん · 2026年6月9日結成\n• 初グッズ「みんなを応援！チアリステイルズシリーズ」2026年9月16日発売 · ぬいぐるみ各3,498円ほか\n\n⚠️ **ちょこちら・グランピーニビーの専用グッズは2027年以降発売予定。具体的な日付・価格はまだ公式発表されていません。**\nhttps://www.sanrio.co.jp/characters/chokochilla/"
+    },
+    "5": {
+      "title": "[中国/輸入] MINISO 名創優品 サンリオ新作 ＆ $150 関税チェック",
+      "board": "中国・輸入",
+      "author": "ポータル公式",
+      "content": "> **要点:** ==MINISOのサンリオ新作は中国公式サイトで確認== · まとめ買いは **$150** のチェックを忘れずに\n\n### 🇨🇳 MINISO サンリオ最新ライン\n• **Sanrio characters 心意蝴蝶结（ハートのリボン）シリーズ** — ハローキティ・ポチャッコ・クロミ・シナモロール・マイメロディ・ポムポムプリン（公式ページ ip_18）\n• **Hello Kitty 复古格纹（レトロチェック）シリーズ** — バッグ・マグ・ミラー・スリッパ・ネイルなど（公式ページ index_14）\n• 2026年12月8日 MINISO LAND トロント・イートンセンターにサンリオ新作100種以上\n• 価格は公式ページに記載なし — 店頭で確認\n\n### 📦 $150 免税の計算\n• 商品価格 **USD $150以下** で通常免税 · 同日に入港する複数注文は **合算課税** に注意\n• [最近相場] タブで数量を入力すると $150 超過と推定税額を計算できます\n\n⚠️ **中国のMINISOは正規品と並行輸入が混在する場合があります。公式店舗・公式ページを確認してください。**\nhttps://www.miniso.cn/product/ip_18.html"
+    },
+    "6": {
+      "title": "[FAQ] サンリオ公式オンラインショップの個人輸入 — $150免税枠と合算課税",
+      "board": "輸入FAQ",
+      "author": "ポータル案内",
+      "content": "> **結論:** 商品合計 ==USD $150以下==なら通常免税\n\n### ⚠️ 注意点\n⚠️ **別々の注文が同じ日に入港すると合算課税になる場合があります。**\n• サンリオオンラインショップ本店は基本、日本国内発送のみ。海外発送は転送サービスが必要です。\n• くじ・ガシャポンを複数BOXで注文する場合も同梱・分割発送を確認しましょう。\n• 決済画面の税込/税別表示と送料込みの基準を確認しましょう。\n\n### 🧮 計算する\n• **[最近相場]** タブで数量を入力すると $150 超過と推定税額を計算できます。"
+    },
+    "7": {
+      "title": "[FAQ] 韓国正規品 vs 日本から個人輸入 — サンリオグッズはどっちが得？",
+      "board": "購入FAQ",
+      "author": "ポータル案内",
+      "content": "> **結論:** ==韓国限定・ポップアップMDは韓国、サンリオショップ限定・新作は日本==が有利なことが多いです。\n\n### 🇰🇷 韓国で買いやすいもの\n• サンリオコリア・サンリオQ ポップアップ限定MD、スターバックス・ベリッシュ・TOP TOYなど国内コラボ\n• 国内配送・交換・返金が簡単 · 価格はイベント・商品ごとに異なる\n\n### 🇯🇵 日本で買いやすいもの\n• サンリオショップ・オンラインショップ新作（例: 星のお花畑シリーズ）、当りくじ（1回880〜1,320円）、ピューロランド限定\n• ピューロランド・ハーモニーランド限定は韓国では入手しにくい\n\n⚠️ **オンラインショップ新作は購入個数制限（各2個など）がある場合が多く、輸入は送料・代行費を足して比較しましょう。**"
+    },
+    "8": {
+      "title": "[FAQ] サンリオ ポップアップ・限定品の購入のコツ — 事前予約・待ち・早期完売",
+      "board": "訪問FAQ",
+      "author": "ポータル案内",
+      "content": "> **結論:** ==人気ポップアップは午前入場が有利。金・土・日・祝は事前予約を先に確認==しましょう。\n\n### 🎪 訪問前チェックリスト\n• **龍山ハテナ商店:** 日〜木 現地ウェイティング（09:30受付）、金・土・日・祝はNAVER事前予約＋現地 · 現金不可\n• **TOP TOY ロッテワールドモール:** 10:30開場前は12番ゲート前 · 混雑時は現地ウェイティング登録\n• **サンリオショップ新商品:** 発売日10:00 · 個数制限と初日カウンター販売の有無を確認\n\n### 💰 購入のコツ\n• 限定グッズは「数量がなくなり次第終了」がほとんど。発売週の訪問が安全です。\n• 3万・5万ウォンなどの特典は **支払金額基準**。返金時は特典の返却が必要です。\n\n⚠️ **営業時間・入場方法・在庫は変わる場合があります。訪問前に公式アカウント（@sanrio_kr / @sanrio_q_official）を確認してください。**"
+    },
+    "9": {
+      "title": "[FAQ] サンリオグッズの正規品の見分け方 — 定価・正規ラベル・公式発売元",
+      "board": "購入FAQ",
+      "author": "ポータル案内",
+      "content": "> **結論:** ==定価・正規表記・公式発売元== の3点確認でほとんど見分けられます。\n\n### ✅ チェックリスト\n• **正規表記:** タグ・箱の © SANRIO とライセンス表記（韓国正規品は公式ライセンシー表記）を確認\n• **ガシャポン:** 公式ガシャポンサイトのラインナップとJANコードを照合\n• **当りくじ:** 箱・袋の「サンリオ当りくじ」表記と等級を確認 — サンリオ直営企画（バンダイの一番くじと区別）\n• **中古・転売:** 未開封か、タグの有無、交換不可の条件を事前に確認\n\n⚠️ **定価より極端に安い価格、非公式画像の転用、未封入の転売に注意してください。**"
+    },
+    "10": {
+      "title": "[例] サンリオ ガシャポン6種を同梱した場合の関税の質問例",
+      "board": "質問例",
+      "author": "ポータル案内",
+      "content": "> これは掲示板案内用の**例文投稿**です。\n\nグッズ情報・輸入/関税・ポップアップ在庫・新キャラの質問を自由に投稿してください！\n(例: 「1回¥300のガシャポン6種をまとめて注文するとUSD $150を超えますか？」)"
+    },
+    "11": {
+      "title": "[例] サンリオのポップアップ・カフェ訪問レポの書き方例",
+      "board": "レポ例",
+      "author": "ポータル案内",
+      "content": "> これは掲示板案内用の**例文投稿**です。\n\n訪問したポップアップ・カフェ・展示の**待ち時間・購入レポ・在庫情報**を共有してください！"
+    }
+  },
+  "zh": {
+    "1": {
+      "title": "[韩国·日本] 12/24 双子星生日 & 年末三丽鸥日程汇总",
+      "board": "韩国资讯",
+      "author": "门户公告",
+      "content": "> **重点:** ==12月24日(周四)是Kiki & Lala生日== — 三丽鸥彩虹乐园生日Live、「星之花田」系列与12/24三丽鸥商店新品\n\n### 🎂 双子星生日Live（三丽鸥彩虹乐园）\n• 日期: 2026年12月20日(周日)、**12月24日(周四)** · 1F 童话剧场 · 入场17:20 / 开演17:50\n• 门票: 特别票 **7,000日元**（原创围巾毛巾＋2款明信片）· 需另购乐园通票\n• 出演: Kiki & Lala、Marumaru、Mop\n\n### 🌸 双子星「星之花田」设计系列（12/10发售）\n• 毛绒套装 **6,996日元** · 挂件各 **2,497日元** · 胸针套装 2,200日元\n• 托特包 2,794日元 · 纸巾包 1,650日元 · 隐藏款挂件 990日元（全8种）等共13款\n• 三丽鸥商店、百货三丽鸥专柜、三丽鸥官方网店\n\n### 🎀 三丽鸥商店12月第4周新品（12/24 10:00）\n• 招财猫设计系列 · 隐藏款Chibitomo系列 · 樱桃Rouge设计系列\n\n⚠️ **生日Live需另购门票和乐园通票，商品售完即止。**\nhttps://www.puroland.jp/event-campaign/2026_ts_birthday_live/"
+    },
+    "2": {
+      "title": "[韩国] 12月韩国三丽鸥快闪·联名5处 — 龙山问号商店·TOP TOY·星巴克",
+      "board": "韩国资讯",
+      "author": "门户公告",
+      "content": "> **重点:** ==12/27、12/31、1/3== 截止日集中 — 年末前值得一去的韩国日程5处\n\n### 🎄 1) 三丽鸥角色 问号商店: 圣诞礼物商店（~12/27）\n• 龙山I'Park Mall Living Park **6F** · 周日至周四 10:30~20:30 / 周五、周六及节假日 10:30~21:00\n• 周一至周四现场排队（09:30开始登记），周五至周日及节假日并用Naver预约\n• 每天前1,000名赠圣诞发箍 · 3万韩元以上赠挂卡 · 5万韩元以上赠徽章 · 无现金门店\n\n### 🍓 2) 兔花兔（Usahana）快闪（~12/27）— 龙山I'Park Mall 6F 三丽鸥Q\n### 📱 3) CASETiFY × Hello Kitty Y2K 第2弹（~1/7）— Ripple壳88,000韩元、水钻壳149,000韩元\n### 🧸 4) TOP TOY 乐天世界购物中心快闪（12/18~1/3）— Hello Kitty & Dear Daniel「世纪婚礼」等约170款\n### ☕ 5) 星巴克 × Hello Kitty 活动（~12/31）— 22款周边、太妃巧克力·马卡龙\n\n⚠️ **库存与时间可能变动，到访前请确认官方账号公告。**\nhttps://www.instagram.com/p/Dflyc_LkkZ5/"
+    },
+    "3": {
+      "title": "[日本] 12/18 大耳狗当りくじ · 12/24 三丽鸥商店新品 · 12/26 NEW YEAR PUROLAND 2027",
+      "board": "日本资讯",
+      "author": "门户公告",
+      "content": "> **重点:** ==12/18 大耳狗当りくじ== · ==12/24 三丽鸥商店新品== · ==12/26 NEW YEAR PUROLAND 2027==\n\n### 🎁 大耳狗当りくじ（12/18发售）\n• 每次 **1,320日元** · 全11种＋Last Special赏 **行李箱**\n• 骑独角兽Cornet的Poron与大耳狗 · 全国三丽鸥商店及便利店\n\n### 🧧 2027年福袋\n• 预约12/1~13 · 网店12/25起发货 / 门店12/26起领取\n• 各 **4,990日元** · 7个角色（Hello Kitty、My Melody、布丁狗、大耳狗、酷洛米、帕恰狗、钢琴兔）\n\n### 🎍 NEW YEAR PUROLAND 2027（12/26~1/12）\n• 开运！击掌见面会（1F Fairy Land剧场，无需预约）· 钢琴兔新年镜饼造型\n• 活动限定亚克力挂件1,650日元等 · 1/1起新年限定菜单\n\nhttps://www.sanrio.co.jp/news/goods/cn-atarikuji-20261210/"
+    },
+    "4": {
+      "title": "[新角色] 哈皮莉娜朋友「Chochilla」「Grumpynivee」确定2027年出道 + Cheeristails",
+      "board": "新角色",
+      "author": "门户公告",
+      "content": "> **重点:** ==从哈皮莉娜朋友（Happilina Friends）中选出出道角色== — 2026三丽鸥角色大赏三冠王 **Chochilla（ちょこちら）** ＋ **Grumpynivee（グランピーニビー）**\n\n### 🍓 Chochilla（ちょこちら）\n• 毛茸茸的毛发与软糯脸蛋是魅力的龙猫女孩；因为太爱吃草莓，耳朵和尾巴变成了粉色！\n• 在2026三丽鸥角色大赏新设的「哈皮莉娜朋友部门」中获得 **三冠王**（想在一起赏·想收集赏·想看故事赏）\n• 官方资料：出道年 2026 · 梦想是成为甜点师\n\n### 🥕 Grumpynivee（グランピーニビー）\n• 皱着脸是魅力点的兔子，其实只是因为太害羞才皱着脸\n• 官方资料：出道年 2026 · 梦想是成为Rabicole设计师\n\n### 🐰 新组合 Cheeristails（チアリステイルズ）\n• 栗子奶油、兔花兔、Wish me mell、Bonbon Ribbon · 2026-06-09 结成\n• 首套周边「みんなを応援！チアリステイルズシリーズ」2026-09-16 发售 · 毛绒各3,498日元等\n\n⚠️ **Chochilla、Grumpynivee专属周边预计2027年以后发售，具体日期与价格尚未公布。**\nhttps://www.sanrio.co.jp/characters/chokochilla/"
+    },
+    "5": {
+      "title": "[中国/海淘] MINISO 名创优品 三丽鸥新品 & $150关税提醒",
+      "board": "中国·海淘",
+      "author": "门户公告",
+      "content": "> **重点:** ==MINISO三丽鸥系列可在中国官网查看== · 合并下单务必检查 **$150** 免税额度\n\n### 🇨🇳 MINISO 三丽鸥最新系列\n• **Sanrio characters 心意蝴蝶结系列** — Hello Kitty、帕恰狗、酷洛米、大耳狗、My Melody、布丁狗（官网 ip_18）\n• **Hello Kitty 复古格纹系列** — 包、马克杯、镜子、拖鞋、美甲贴等（官网 index_14）\n• 2026-12-08 MINISO LAND 多伦多伊顿中心店上架 **100+款三丽鸥新品**\n• 官网未显示价格，需到门店确认\n\n### 📦 $150免税计算\n• 商品价值 **USD $150以下** 通常免税 · 同一天入境的多笔订单可能 **合并征税**\n• 在[近期成交价]标签输入数量，即可计算是否超过$150及预估税额\n\n⚠️ **中国MINISO可能混杂平行进口，请确认官方门店与官方页面。**\nhttps://www.miniso.cn/product/ip_18.html"
+    },
+    "6": {
+      "title": "[FAQ] 三丽鸥官方网店海淘 — $150免税额度与合并征税",
+      "board": "海淘FAQ",
+      "author": "门户指南",
+      "content": "> **结论:** 商品总额 ==USD $150以下==通常免税\n\n### ⚠️ 注意事项\n⚠️ **不同订单同一天入境时可能合并征税。**\n• 三丽鸥官方网店本店默认仅日本国内配送，海外配送需转运。\n• 订购多盒抽奖或扭蛋时，请确认合并发货或分开发货。\n• 请确认结算页面的含税/不含税标识及运费标准。\n\n### 🧮 立即计算\n• 在 **[近期成交价]** 标签输入数量，即可计算是否超过 $150 及预估税额。"
+    },
+    "7": {
+      "title": "[FAQ] 韩国正版 vs 日本海淘 — 三丽鸥周边在哪买更划算？",
+      "board": "购买FAQ",
+      "author": "门户指南",
+      "content": "> **结论:** ==韩国限定·快闪周边在韩国买更划算；三丽鸥商店限定·新品更适合从日本买。==\n\n### 🇰🇷 适合在韩国购买\n• 三丽鸥韩国·三丽鸥Q快闪限定周边，星巴克·Verish·TOP TOY等本地联名\n• 本地配送、退换方便 · 价格因活动与商品而异\n\n### 🇯🇵 适合在日本购买\n• 三丽鸥商店·官方网店新品（如星之花田系列）、当りくじ（每次880~1,320日元）、彩虹乐园限定\n• 彩虹乐园·Harmonyland限定在韩国较难买到\n\n⚠️ **网店新品常有购买数量限制（每款2个等），海淘需把运费与代购费算进去比较。**"
+    },
+    "8": {
+      "title": "[FAQ] 三丽鸥快闪·限定品购买技巧 — 预约、排队、提前售罄",
+      "board": "到店FAQ",
+      "author": "门户指南",
+      "content": "> **结论:** ==热门快闪建议上午入场，周五至周日及节假日先看预约==。\n\n### 🎪 到访前清单\n• **龙山问号商店:** 周日至周四现场排队（09:30登记），周五至周日及节假日Naver预约＋现场 · 无现金\n• **TOP TOY 乐天世界购物中心:** 10:30开门前在12号门排队 · 人多时现场登记排队\n• **三丽鸥商店新品:** 发售日10:00 · 确认限购数量与首日柜台销售安排\n\n### 💰 购买技巧\n• 限定周边多为「卖完即止」，发售首周前往更稳妥。\n• 3万·5万韩元等满额赠品按 **实付金额** 计算，退款时需归还赠品。\n\n⚠️ **营业时间、入场方式与库存可能变动，到访前查看官方账号（@sanrio_kr / @sanrio_q_official）。**"
+    },
+    "9": {
+      "title": "[FAQ] 三丽鸥周边正品辨别 — 原价·正品标签·官方发售页面",
+      "board": "购买FAQ",
+      "author": "门户指南",
+      "content": "> **结论:** 看 ==原价、正品标识、官方发售页面== 三项基本可以辨别。\n\n### ✅ 检查清单\n• **正品标识:** 查看标签·包装上的 © SANRIO 与授权标识（韩国正版有官方授权商）\n• **扭蛋:** 与官方扭蛋网站的阵容及JAN条码核对\n• **当りくじ:** 查看包装上的「サンリオ当りくじ」标识与奖项 — 三丽鸥自营抽奖（区别于万代一番赏）\n• **二手·转卖:** 确认是否未拆封、有无标签及不可退换条件\n\n⚠️ **警惕远低于原价的价格、盗用非官方图片及无密封转卖。**"
+    },
+    "10": {
+      "title": "[示例] 三丽鸥扭蛋6款合并发货的关税提问示例",
+      "board": "提问示例",
+      "author": "门户指南",
+      "content": "> 这是提问板块的**示例帖子**。\n\n欢迎咨询周边、海淘、关税、快闪库存及新角色问题！\n(例：“每次¥300的扭蛋6款一起下单会超过USD $150吗？”)"
+    },
+    "11": {
+      "title": "[示例] 三丽鸥快闪·咖啡到店后记示例",
+      "board": "后记示例",
+      "author": "门户指南",
+      "content": "> 这是后记板块的**示例帖子**。\n\n欢迎分享快闪·咖啡·展览的**排队时间·购买体验·缺货信息**！"
+    }
+  }
+};
   let currentLang = 'ko';
   function localizePost(p) {
     if (!p || p.remote || currentLang === 'ko') return p;
@@ -1402,55 +2766,119 @@
 
   // === MULTI-LANGUAGE SWITCHER (KO / EN / JA / ZH) ===
   const I18N = {
-    ko: {
-      nav: ['홈','캘린더','신상품','커뮤니티','최근 판매가'],
-      searchPh: '짱구 굿즈·일정·게시글 검색',
-      write: '글쓰기', writeNew: '새 글 쓰기', writePlus: '+ 글쓰기',
-      quick: ['전체 캘린더','한국 소식','일본 가챠','중국 굿즈','커뮤니티','최근 판매가'],
-      secHot: '🔥 지금 핫한 게시판',
-      secCal: '📅 짱구는 못말려 굿즈 캘린더',
-      secProd: '🛍️ 짱구 신상품 모아보기',
-      secCalc: '🧮 최근 판매가 · 직구 관세',
-      secBoard: '💬 커뮤니티 · 지금 핫한',
-      moreBtn: '전체보기 →'
-    },
-    en: {
-      nav: ['Home','Calendar','New Items','Community','Market Price'],
-      searchPh: 'Search Shin-chan goods, events, posts',
-      write: 'Write', writeNew: 'New Post', writePlus: '+ Write',
-      quick: ['All Events','Korea News','Japan Gacha','China Goods','Community','Market Price'],
-      secHot: '🔥 Hot Community',
-      secCal: '📅 Crayon Shin-chan Goods Calendar',
-      secProd: '🛍️ New Shin-chan Releases',
-      secCalc: '🧮 Recent Sold Price & Duty',
-      secBoard: '💬 Community Board',
-      moreBtn: 'See all →'
-    },
-    ja: {
-      nav: ['ホーム','カレンダー','新商品','コミュニティ','最近相場'],
-      searchPh: 'クレしんグッズ・日程・投稿を検索',
-      write: '投稿', writeNew: '新規投稿', writePlus: '+ 投稿',
-      quick: ['全体予定','韓国ニュース','日本ガシャ','中国グッズ','コミュニティ','最近相場'],
-      secHot: '🔥 注目トピック',
-      secCal: '📅 クレヨンしんちゃん グッズ予定',
-      secProd: '🛍️ クレしん新商品まとめ',
-      secCalc: '🧮 最近の取引相場・関税',
-      secBoard: '💬 コミュニティ',
-      moreBtn: '一覧 →'
-    },
-    zh: {
-      nav: ['首页','日历','新品','社区','近期成交价'],
-      searchPh: '搜索蜡笔小新周边、日程、帖子',
-      write: '发帖', writeNew: '发布新帖', writePlus: '+ 发帖',
-      quick: ['全部日历','韩国资讯','日本扭蛋','中国周边','社区','近期成交价'],
-      secHot: '🔥 热门社区',
-      secCal: '📅 蜡笔小新周边日历',
-      secProd: '🛍️ 蜡笔小新新品汇总',
-      secCalc: '🧮 近期成交价与税费',
-      secBoard: '💬 交流社区',
-      moreBtn: '查看全部 →'
-    }
-  };
+  "ko": {
+    "nav": [
+      "홈",
+      "캘린더",
+      "신상품",
+      "커뮤니티",
+      "최근 판매가"
+    ],
+    "searchPh": "산리오 굿즈·일정·게시글 검색",
+    "write": "글쓰기",
+    "writeNew": "새 글 쓰기",
+    "writePlus": "+ 글쓰기",
+    "quick": [
+      "전체 캘린더",
+      "신규 캐릭터",
+      "한국 소식",
+      "일본 가챠",
+      "중국 굿즈",
+      "커뮤니티",
+      "최근 판매가"
+    ],
+    "secHot": "🔥 지금 핫한 게시판",
+    "secCal": "📅 산리오 캐릭터즈 굿즈 캘린더",
+    "secProd": "🛍️ 산리오 신상품 모아보기",
+    "secCalc": "🧮 최근 판매가 · 직구 관세",
+    "secBoard": "💬 커뮤니티 · 지금 핫한",
+    "moreBtn": "전체보기 →"
+  },
+  "en": {
+    "nav": [
+      "Home",
+      "Calendar",
+      "New Items",
+      "Community",
+      "Market Price"
+    ],
+    "searchPh": "Search Sanrio goods, events, posts",
+    "write": "Write",
+    "writeNew": "New Post",
+    "writePlus": "+ Write",
+    "quick": [
+      "All Events",
+      "New Characters",
+      "Korea News",
+      "Japan Gacha",
+      "China Goods",
+      "Community",
+      "Market Price"
+    ],
+    "secHot": "🔥 Hot Community",
+    "secCal": "📅 Sanrio Characters Goods Calendar",
+    "secProd": "🛍️ New Sanrio Releases",
+    "secCalc": "🧮 Recent Sold Price & Duty",
+    "secBoard": "💬 Community Board",
+    "moreBtn": "See all →"
+  },
+  "ja": {
+    "nav": [
+      "ホーム",
+      "カレンダー",
+      "新商品",
+      "コミュニティ",
+      "最近相場"
+    ],
+    "searchPh": "サンリオ グッズ・日程・投稿を検索",
+    "write": "投稿",
+    "writeNew": "新規投稿",
+    "writePlus": "+ 投稿",
+    "quick": [
+      "全体予定",
+      "新キャラ",
+      "韓国ニュース",
+      "日本ガシャ",
+      "中国グッズ",
+      "コミュニティ",
+      "最近相場"
+    ],
+    "secHot": "🔥 注目トピック",
+    "secCal": "📅 サンリオキャラクターズ グッズ予定",
+    "secProd": "🛍️ サンリオ新商品まとめ",
+    "secCalc": "🧮 最近の取引相場・関税",
+    "secBoard": "💬 コミュニティ",
+    "moreBtn": "一覧 →"
+  },
+  "zh": {
+    "nav": [
+      "首页",
+      "日历",
+      "新品",
+      "社区",
+      "近期成交价"
+    ],
+    "searchPh": "搜索三丽鸥周边、日程、帖子",
+    "write": "发帖",
+    "writeNew": "发布新帖",
+    "writePlus": "+ 发帖",
+    "quick": [
+      "全部日历",
+      "新角色",
+      "韩国资讯",
+      "日本扭蛋",
+      "中国周边",
+      "社区",
+      "近期成交价"
+    ],
+    "secHot": "🔥 热门社区",
+    "secCal": "📅 三丽鸥角色周边日历",
+    "secProd": "🛍️ 三丽鸥新品汇总",
+    "secCalc": "🧮 近期成交价与税费",
+    "secBoard": "💬 交流社区",
+    "moreBtn": "查看全部 →"
+  }
+};
   function applyLang(code) {
     const t = I18N[code] || I18N.ko;
     currentLang = code;
@@ -1477,13 +2905,13 @@
     setSec('#view-board .sec-title', t.secBoard);
     const sel = document.getElementById('langSel');
     if (sel && sel.value !== code) sel.value = code;
-    try { localStorage.setItem('shinchan_lang', code); } catch {}
+    try { localStorage.setItem('sanrio_v9_lang', code); } catch {}
     renderBoards();
   }
   const langEl = document.getElementById('langSel');
   if (langEl) {
     langEl.onchange = () => applyLang(langEl.value);
-    try { const savedL = localStorage.getItem('shinchan_lang'); if (savedL && I18N[savedL]) applyLang(savedL); } catch {}
+    try { const savedL = localStorage.getItem('sanrio_v9_lang'); if (savedL && I18N[savedL]) applyLang(savedL); } catch {}
   }
 
   // === FULL-GRID CALENDAR ===
@@ -1520,23 +2948,24 @@
     catStrip.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { calCat = b.dataset.cat; renderMountedCalendar(); });
     catStrip.querySelectorAll('[data-cty]').forEach(b => b.onclick = () => { calCountry = (calCountry===b.dataset.cty?'ALL':b.dataset.cty); renderMountedCalendar(); });
 
-    root.querySelector('[data-role="monthLabel"]').textContent = `${calYear}년 ${calMonth+1}월`;
+    const showAllNew = calCat === '신규 캐릭터';
+    root.querySelector('[data-role="monthLabel"]').textContent = showAllNew ? '✨ 신규 캐릭터 전체 일정' : `${calYear}년 ${calMonth+1}월`;
 
     const body = root.querySelector('[data-role="calBody"]');
     const evs = EVENTS.filter(ev =>
-      ev.y === calYear && ev.m === calMonth &&
+      (showAllNew || (ev.y === calYear && ev.m === calMonth)) &&
       (calCat === 'ALL' || ev.cat === calCat) &&
       (calCountry === 'ALL' || ev.country === calCountry) &&
       (!searchQuery || ev.title.toLowerCase().includes(searchQuery) || ev.desc.toLowerCase().includes(searchQuery))
     );
 
-    if (calMode === 'list') {
+    if (calMode === 'list' || showAllNew) {
       body.innerHTML = evs.length ? `<div class="cal-list">${evs.map(ev => `
         <div class="cal-list-row">
           <div>
             <span class="ev-tag ${ev.cat}">${ev.cat}</span>
             <span class="badge ${ev.country}" style="margin-left:4px;">${ev.country==='KR'?'한국':ev.country==='JP'?'일본':'중국'}</span>
-            <strong style="margin-left:6px;">${ev.m+1}/${ev.d} · ${ev.title}</strong>
+            <strong style="margin-left:6px;">${showAllNew ? `${ev.y}.${ev.m+1}.${ev.d}` : `${ev.m+1}/${ev.d}`} · ${ev.title}</strong>
             <div style="font-size:12.5px; color:var(--ink-sub); margin-top:2px;">${ev.desc}</div>
           </div>
           <div style="display:flex; gap:6px;">
@@ -1569,12 +2998,12 @@
   }
 
   function gCalUrl(ev) {
-    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('[짱구] '+ev.title)}&dates=${ev.gStart}/${ev.gEnd}&details=${encodeURIComponent(ev.desc)}`;
+    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('[산리오] '+ev.title)}&dates=${ev.gStart}/${ev.gEnd}&details=${encodeURIComponent(ev.desc + (ev.url ? ' ' + ev.url : ''))}`;
   }
   window._ics = (idx) => {
     const ev = EVENTS[idx]; if (!ev) return;
-    const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Shinchan Portal//KO','BEGIN:VEVENT',`DTSTART:${ev.gStart}`,`DTEND:${ev.gEnd}`,`SUMMARY:[짱구] ${ev.title}`,`DESCRIPTION:${ev.desc}`,'BEGIN:VALARM','TRIGGER:-PT10M','ACTION:DISPLAY','DESCRIPTION:10분 전 알림','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar'})); a.download = `shinchan-${ev.m+1}-${ev.d}.ics`; a.click();
+    const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sanrio Portal//KO','BEGIN:VEVENT',`DTSTART:${ev.gStart}`,`DTEND:${ev.gEnd}`,`SUMMARY:[산리오] ${ev.title}`,`DESCRIPTION:${ev.desc}${ev.url ? ' '+ev.url : ''}`,'BEGIN:VALARM','TRIGGER:-PT10M','ACTION:DISPLAY','DESCRIPTION:10분 전 알림','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar'})); a.download = `sanrio-${ev.y}-${String(ev.m+1).padStart(2,'0')}-${String(ev.d).padStart(2,'0')}.ics`; a.click();
     toast('10분 전 알림(.ics) 저장했어요!');
   };
   function openDay(y, m, d) {
@@ -1609,8 +3038,8 @@
 
     const arr = PRODUCTS.filter(p =>
       (prodCountry==='ALL' || p.country===prodCountry) &&
-      (prodChar==='전체' || (p.chars||[]).includes(prodChar)) &&
-      (!searchQuery || p.title.toLowerCase().includes(searchQuery) || (p.tag||'').toLowerCase().includes(searchQuery))
+      (prodChar==='전체' || (prodChar==='신규 캐릭터' ? !!p.isNew : (p.chars||[]).includes(prodChar))) &&
+      (!searchQuery || p.title.toLowerCase().includes(searchQuery) || (p.tag||'').toLowerCase().includes(searchQuery) || (p.chars||[]).join(' ').toLowerCase().includes(searchQuery))
     );
     const grid = document.getElementById('prodGrid');
     if (!arr.length) {
@@ -1629,6 +3058,7 @@
             <span class="badge ${p.country}">${p.country==='KR'?'한국':p.country==='JP'?'일본':'중국'}</span>
             <span class="badge ${p.status}">${escHtml(p.statusLabel)}</span>
             <span class="badge tag">${escHtml(p.tag)}</span>
+            ${p.isNew ? '<span class="badge new">✨ 신규 캐릭터</span>' : ''}
           </div>
           <div class="prod-title">${escHtml(p.title)}</div>
           <div class="prod-chars">${escHtml((p.chars||[]).join(' · '))}</div>
