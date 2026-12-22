@@ -446,7 +446,7 @@
     overflow: hidden;
   }
   .cal-wrow {
-    display: grid; grid-template-columns: repeat(7, 1fr);
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
     background: var(--bg-soft);
   }
   .cal-wrow div {
@@ -458,9 +458,10 @@
   .cal-wrow div:last-child { color: var(--primary); }
 
   .cal-days {
-    display: grid; grid-template-columns: repeat(7, 1fr);
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
   }
   .cday {
+    min-width: 0; overflow: hidden;
     min-height: 112px;
     padding: 7px 6px;
     border-right: 1px solid var(--line);
@@ -487,10 +488,14 @@
   }
   .ev-chip {
     display: flex; align-items: center; gap: 4px;
+    max-width: 100%; min-width: 0;
     font-size: 11px; font-weight: 600; color: var(--ink);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    padding: 2px 3px; border-radius: 5px;
+    padding: 2px 4px; border-radius: 5px;
     background: var(--bg-soft);
+  }
+  .ev-chip > span:last-child {
+    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
   .ev-tag {
     flex-shrink: 0; font-size: 10px; font-weight: 800;
@@ -1062,7 +1067,8 @@
     "gStart": "20261227T020000Z",
     "gEnd": "20261227T030000Z",
     "url": "https://www.instagram.com/p/Dflyc_LkkZ5/",
-    "urlLabel": "산리오코리아 공식 인스타 ↗"
+    "urlLabel": "산리오코리아 공식 인스타 ↗",
+    "short": "물음표 상점 마감"
   },
   {
     "y": 2026,
@@ -1075,7 +1081,8 @@
     "gStart": "20261227T020000Z",
     "gEnd": "20261227T030000Z",
     "url": "https://www.instagram.com/sanrio_q_official/",
-    "urlLabel": "산리오Q 공식 인스타 ↗"
+    "urlLabel": "산리오Q 공식 인스타 ↗",
+    "short": "우사하나 팝업 마감"
   },
   {
     "y": 2026,
@@ -1088,7 +1095,8 @@
     "gStart": "20261231T020000Z",
     "gEnd": "20261231T030000Z",
     "url": "https://www.starbucks.co.kr/whats_new/campaign_view.do?pro_seq=3626",
-    "urlLabel": "스타벅스 코리아 공식 ↗"
+    "urlLabel": "스타벅스 코리아 공식 ↗",
+    "short": "스타벅스×키티 마감"
   },
   {
     "y": 2026,
@@ -1101,7 +1109,8 @@
     "gStart": "20261231T020000Z",
     "gEnd": "20261231T030000Z",
     "url": "https://www.ehyundai.com/newPortal/SN/SN_0201000.do?branchCd=B00141000&evntCrdCd=E4102612519990",
-    "urlLabel": "현대백화점 공식 ↗"
+    "urlLabel": "현대백화점 공식 ↗",
+    "short": "압소바 팝업 마감"
   },
   {
     "y": 2026,
@@ -1114,7 +1123,8 @@
     "gStart": "20261231T020000Z",
     "gEnd": "20261231T030000Z",
     "url": "https://www.instagram.com/p/DgKRDMhkci_/",
-    "urlLabel": "베리시 공식 인스타 ↗"
+    "urlLabel": "베리시 공식 인스타 ↗",
+    "short": "베리시×키티 마감"
   },
   {
     "y": 2027,
@@ -1127,7 +1137,8 @@
     "gStart": "20270103T020000Z",
     "gEnd": "20270103T030000Z",
     "url": "https://www.newswire.co.kr/newsRead.php?no=1049704",
-    "urlLabel": "TOP TOY 코리아 보도자료 ↗"
+    "urlLabel": "TOP TOY 코리아 보도자료 ↗",
+    "short": "TOP TOY 팝업 마감"
   },
   {
     "y": 2027,
@@ -1140,7 +1151,8 @@
     "gStart": "20270107T020000Z",
     "gEnd": "20270107T030000Z",
     "url": "https://www.casetify.com/co-lab/hello-kitty-d4",
-    "urlLabel": "CASETiFY 공식 ↗"
+    "urlLabel": "CASETiFY 공식 ↗",
+    "short": "케이스티파이 마감"
   },
   {
     "y": 2026,
@@ -1153,7 +1165,8 @@
     "gStart": "20261210T010000Z",
     "gEnd": "20261210T020000Z",
     "url": "https://www.sanrio.co.jp/news/goods/ts-starry-flower-field-202612/",
-    "urlLabel": "산리오 공식 뉴스 ↗"
+    "urlLabel": "산리오 공식 뉴스 ↗",
+    "short": "LTS 별꽃밭 발매"
   },
   {
     "y": 2026,
@@ -1166,7 +1179,8 @@
     "gStart": "20261218T010000Z",
     "gEnd": "20261218T020000Z",
     "url": "https://www.sanrio.co.jp/news/goods/cn-atarikuji-20261210/",
-    "urlLabel": "산리오 공식 뉴스 ↗"
+    "urlLabel": "산리오 공식 뉴스 ↗",
+    "short": "시나모롤 당리쿠지"
   },
   {
     "y": 2026,
@@ -1179,7 +1193,8 @@
     "gStart": "20261224T010000Z",
     "gEnd": "20261224T020000Z",
     "url": "https://www.sanrio.co.jp/news/goods/goods-release-202612-week4/",
-    "urlLabel": "산리오 공식 뉴스 ↗"
+    "urlLabel": "산리오 공식 뉴스 ↗",
+    "short": "12월 4주차 신상"
   },
   {
     "y": 2026,
@@ -1192,7 +1207,8 @@
     "gStart": "20261224T090000Z",
     "gEnd": "20261224T100000Z",
     "url": "https://www.puroland.jp/event-campaign/2026_ts_birthday_live/",
-    "urlLabel": "퓨로랜드 공식 ↗"
+    "urlLabel": "퓨로랜드 공식 ↗",
+    "short": "LTS 생일 라이브"
   },
   {
     "y": 2026,
@@ -1205,7 +1221,8 @@
     "gStart": "20261225T020000Z",
     "gEnd": "20261225T030000Z",
     "url": "https://www.0101.co.jp/405/info/index.html?contents_id=1214",
-    "urlLabel": "마루이노아니메 공식 ↗"
+    "urlLabel": "마루이노아니메 공식 ↗",
+    "short": "하루히×산리오 팝업"
   },
   {
     "y": 2026,
@@ -1218,7 +1235,8 @@
     "gStart": "20261225T020000Z",
     "gEnd": "20261225T030000Z",
     "url": "https://www.characters-collab.net/estherbunny_mymelody",
-    "urlLabel": "에스더버니×마이멜로디 공식 ↗"
+    "urlLabel": "에스더버니×마이멜로디 공식 ↗",
+    "short": "에스더×마멜 팝업"
   },
   {
     "y": 2026,
@@ -1231,7 +1249,8 @@
     "gStart": "20261226T010000Z",
     "gEnd": "20261226T020000Z",
     "url": "https://www.puroland.jp/event-campaign/2027_newyear/",
-    "urlLabel": "퓨로랜드 공식 ↗"
+    "urlLabel": "퓨로랜드 공식 ↗",
+    "short": "퓨로랜드 신년"
   },
   {
     "y": 2026,
@@ -1244,7 +1263,8 @@
     "gStart": "20261226T010000Z",
     "gEnd": "20261226T020000Z",
     "url": "https://www.sanrio.co.jp/news/goods/mx-happybag-20261120/",
-    "urlLabel": "산리오 공식 뉴스 ↗"
+    "urlLabel": "산리오 공식 뉴스 ↗",
+    "short": "2027 후쿠부쿠로"
   },
   {
     "y": 2027,
@@ -1257,7 +1277,8 @@
     "gStart": "20270108T010000Z",
     "gEnd": "20270108T020000Z",
     "url": "https://www.puroland.jp/event-campaign/cinnamoroll25th/",
-    "urlLabel": "퓨로랜드 공식 ↗"
+    "urlLabel": "퓨로랜드 공식 ↗",
+    "short": "시나모롤 25주년"
   },
   {
     "y": 2027,
@@ -1270,7 +1291,8 @@
     "gStart": "20270114T020000Z",
     "gEnd": "20270114T030000Z",
     "url": "https://mymelody.sanrio.co.jp/",
-    "urlLabel": "이벤트 공식 사이트 ↗"
+    "urlLabel": "이벤트 공식 사이트 ↗",
+    "short": "마이멜로디 전시"
   },
   {
     "y": 2027,
@@ -1283,7 +1305,8 @@
     "gStart": "20270114T010000Z",
     "gEnd": "20270114T020000Z",
     "url": "https://munyugurumi.jp/news/detail/671",
-    "urlLabel": "무뉴구루미 파티오 공식 ↗"
+    "urlLabel": "무뉴구루미 파티오 공식 ↗",
+    "short": "시나모롤 팝업"
   },
   {
     "y": 2027,
@@ -1296,7 +1319,8 @@
     "gStart": "20270117T010000Z",
     "gEnd": "20270117T020000Z",
     "url": "https://www.puroland.jp/goods-feature/character_bd_goods_mm_2027/",
-    "urlLabel": "퓨로랜드 공식 ↗"
+    "urlLabel": "퓨로랜드 공식 ↗",
+    "short": "마멜 생일 굿즈"
   },
   {
     "y": 2023,
@@ -1309,7 +1333,8 @@
     "gStart": "20230301T060000Z",
     "gEnd": "20230301T070000Z",
     "url": "https://corporate.sanrio.co.jp/news/20230301.html",
-    "urlLabel": "산리오 공식 뉴스 ↗"
+    "urlLabel": "산리오 공식 뉴스 ↗",
+    "short": "하나마루오바케 데뷔"
   },
   {
     "y": 2025,
@@ -1322,7 +1347,8 @@
     "gStart": "20250731T010000Z",
     "gEnd": "20250731T020000Z",
     "url": "https://corporate.sanrio.co.jp/news/20250731.html",
-    "urlLabel": "산리오 공식 뉴스 ↗"
+    "urlLabel": "산리오 공식 뉴스 ↗",
+    "short": "I.CINNAMOROLL"
   },
   {
     "y": 2026,
@@ -1335,7 +1361,8 @@
     "gStart": "20260325T010000Z",
     "gEnd": "20260325T020000Z",
     "url": "https://corporate.sanrio.co.jp/news/20260325_1.html",
-    "urlLabel": "산리오 공식 뉴스 ↗"
+    "urlLabel": "산리오 공식 뉴스 ↗",
+    "short": "하피리나 공개"
   },
   {
     "y": 2026,
@@ -1348,7 +1375,8 @@
     "gStart": "20260414T150000Z",
     "gEnd": "20260414T160000Z",
     "url": "https://www.sanrio.co.jp/news/goods/hf-happilinafriends-202604/",
-    "urlLabel": "산리오 공식 뉴스 ↗"
+    "urlLabel": "산리오 공식 뉴스 ↗",
+    "short": "하피리나 첫 굿즈"
   },
   {
     "y": 2026,
@@ -1361,7 +1389,8 @@
     "gStart": "20260609T030000Z",
     "gEnd": "20260609T040000Z",
     "url": "https://www.sanrio.co.jp/news/etc/ct-cheeristails-debut-20260609/",
-    "urlLabel": "산리오 공식 뉴스 ↗"
+    "urlLabel": "산리오 공식 뉴스 ↗",
+    "short": "치어리스테일즈"
   },
   {
     "y": 2026,
@@ -1374,7 +1403,8 @@
     "gStart": "20260628T040000Z",
     "gEnd": "20260628T050000Z",
     "url": "https://corporate.sanrio.co.jp/news/20260629.html",
-    "urlLabel": "산리오 공식 뉴스 ↗"
+    "urlLabel": "산리오 공식 뉴스 ↗",
+    "short": "쵸코치라 3관왕"
   },
   {
     "y": 2026,
@@ -1387,7 +1417,8 @@
     "gStart": "20260916T010000Z",
     "gEnd": "20260916T020000Z",
     "url": "https://www.sanrio.co.jp/news/goods/ct-debut-series-202609/",
-    "urlLabel": "산리오 공식 뉴스 ↗"
+    "urlLabel": "산리오 공식 뉴스 ↗",
+    "short": "치어리스 첫 굿즈"
   },
   {
     "y": 2026,
@@ -1400,7 +1431,8 @@
     "gStart": "20261110T010000Z",
     "gEnd": "20261110T020000Z",
     "url": "https://www.sanrio.co.jp/characters/chokochilla/",
-    "urlLabel": "쵸코치라 공식 프로필 ↗"
+    "urlLabel": "쵸코치라 공식 프로필 ↗",
+    "short": "쵸코치라·그란피니비"
   }
 ];
 
@@ -2950,7 +2982,7 @@
       const dow = (firstDow + d - 1) % 7;
       const nowK = new Date(Date.now() + 9 * 3600 * 1000); const isToday = (calYear === nowK.getUTCFullYear() && calMonth === nowK.getUTCMonth() && d === nowK.getUTCDate());
       const dayEvs = evs.filter(e => e.d === d);
-      const shown = dayEvs.slice(0, 3).map(e => `<div class="ev-chip"><span class="ev-tag ${e.cat}">${e.cat}</span><span>${e.title}</span></div>`).join('');
+      const shown = dayEvs.slice(0, 3).map(e => `<div class="ev-chip" title="${e.title.replace(/"/g, "&quot;")}"><span class="ev-tag ${e.cat}">${e.cat}</span><span>${e.short || e.title}</span></div>`).join('');
       const more = dayEvs.length > 3 ? `<div class="ev-more">+${dayEvs.length - 3}</div>` : '';
       html += `<div class="cday ${dow===0?'sun':dow===6?'sat':''} ${isToday?'today':''}" data-day="${d}">
         <div class="cday-num"><span class="${isToday?'cday-badge':''}">${d}</span></div>${shown}${more}
