@@ -800,6 +800,16 @@
   .cday.today { background: #FFF3F8; }
   .quick-tile:hover { border-color: var(--primary); background: var(--primary-bg); }
   .post-badge.질문 { background: var(--sky-bg); color: #1C6FB8; }
+
+  /* === v9.2.0 편의점 태그 + 신상품 상세 모달 === */
+  .ev-tag.편의점 { background: #E4F7EE; color: #0B7A53; box-shadow: inset 0 0 0 1px #B8EAD3; }
+  .prod-card { cursor: pointer; }
+  .pm-top-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 10px; }
+  .pm-link { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 48px; border-radius: 12px; font-size: 15px; font-weight: 800; margin-bottom: 12px; text-decoration: none; }
+  .pm-media { position: relative; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+  .pm-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .pm-credit { position: absolute; right: 8px; bottom: 8px; font-size: 10.5px; color: var(--ink-muted); background: rgba(255,255,255,.85); padding: 2px 6px; border-radius: 6px; }
+  .pm-summary { margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -1030,6 +1040,22 @@
   </div>
 </div>
 
+
+<!-- Product Detail Modal -->
+<div class="modal-bg" id="productModal">
+  <div class="modal" id="productModalBox">
+    <div class="modal-head">
+      <span style="font-size:12.5px; font-weight:800; color:var(--ink-muted);">🛍️ 신상품 상세</span>
+      <button class="modal-close" data-close="productModal">×</button>
+    </div>
+    <h3 style="margin:0 0 8px; font-size:18px; line-height:1.4;" id="productModalTitle"></h3>
+    <div class="pm-top-tags" id="productModalTags"></div>
+    <a class="btn primary pm-link" id="productModalLink" href="#" target="_blank" rel="noopener">공식 페이지 바로가기 ↗</a>
+    <div class="pm-media" id="productModalMedia"></div>
+    <div class="post-body-wrap pm-summary" id="productModalSummary"></div>
+  </div>
+</div>
+
 <!-- Write Post Modal -->
 <div class="modal-bg" id="writeModal">
   <div class="modal">
@@ -1200,7 +1226,9 @@
     "gEnd": "20261231T030000Z",
     "url": "https://www.ehyundai.com/newPortal/SN/SN_0201000.do?branchCd=B00141000&evntCrdCd=E4102612519990",
     "urlLabel": "현대백화점 공식 ↗",
-    "short": "압소바 팝업 마감"
+    "short": "압소바 팝업 마감",
+    "img": "https://imgprism.ehyundai.com/derivedImage/fileValue/202609/29/43e3d034-ba6d-43c3-ae33-55855845bc4c_02.png",
+    "credit": "© 현대백화점 / © 압소바"
   },
   {
     "y": 2026,
@@ -1332,7 +1360,9 @@
     "gEnd": "20261225T030000Z",
     "url": "https://www.characters-collab.net/estherbunny_mymelody",
     "urlLabel": "에스더버니×마이멜로디 공식 ↗",
-    "short": "에스더×마멜 팝업"
+    "short": "에스더×마멜 팝업",
+    "img": "https://static.wixstatic.com/media/82e2a1_cb67c03d5bf447cb8d6822caa1e66fd9~mv2.jpg/v1/fill/w_1080,h_1193,al_c,q_85/82e2a1_cb67c03d5bf447cb8d6822caa1e66fd9~mv2.jpg",
+    "credit": "© KVISION / Esther Bunny × © SANRIO"
   },
   {
     "y": 2026,
@@ -1535,6 +1565,454 @@
     "url": "https://www.sanrio.co.jp/characters/chokochilla/",
     "urlLabel": "쵸코치라 공식 프로필 ↗",
     "short": "쵸코치라·그란피니비"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 22,
+    "cat": "편의점",
+    "country": "KR",
+    "title": "세븐일레븐 × 마이스위트피아노 '딸기 페어' 8종 출시",
+    "desc": "2026.12.22(화) 출시 · 전국 세븐일레븐 · 산리오캐릭터즈 '마이스위트피아노' 협업 겨울 딸기 상품 8종 · 디저트 4종(원조생딸기모찌·베리베리마카롱·딸기크루아상·딸기모찌롤) + 샌드위치 2종(딸기샌드위치·딸기롤샌드위치) + 초콜릿 2종(초코에빠진딸기·세븐셀렉트 딸기초코크런치바) · 개별 가격은 발표에 미공개(매장 확인)",
+    "gStart": "20261222T000000Z",
+    "gEnd": "20261223T000000Z",
+    "url": "https://www.newsis.com/view/NISX20261222_0003918554",
+    "urlLabel": "뉴시스 보도 ↗",
+    "short": "세븐 딸기페어 8종",
+    "img": "https://img1.newsis.com/2026/12/22/NISI20261222_0002326240_web.jpg",
+    "credit": "© 뉴시스 / © SANRIO"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 23,
+    "cat": "편의점",
+    "country": "KR",
+    "title": "세븐일레븐 헬로키티 다이어리 2차 물량 출시 (9,900원)",
+    "desc": "2026.12.23(수) 2차 물량 · 전국 세븐일레븐 · 9,900원 · A5(148×210mm) 96매(192p) 만년형 + 투명 PET 스티커 1장 · 11.28 1차 물량 6만 개가 일주일 만에 완판 · 1차 구매자 여성 80%·40대 33% · 점포별 재고는 세븐앱 재고찾기로 확인",
+    "gStart": "20261223T000000Z",
+    "gEnd": "20261224T000000Z",
+    "url": "https://www.mt.co.kr/living/2026/12/09/2026120910242347550",
+    "urlLabel": "머니투데이 보도 ↗",
+    "short": "키티 다이어리 2차",
+    "img": "https://thumb.mt.co.kr/cdn-cgi/image/w=1200,h=801,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/21/2026/12/2026120910242347550_1.jpg",
+    "credit": "© 머니투데이 / © 세븐일레븐"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 11,
+    "cat": "편의점",
+    "country": "KR",
+    "title": "세븐일레븐 '헬로키티 크리스마스 기획 굿즈' 4종 판매",
+    "desc": "2026.12.11(금) 리스·트리 판매 개시 · 산타·눈사람 키링은 12.8(화)부터 · 헬로키티 리스인형세트 54,900원(중앙 인형 자석 탈부착) · 헬로키티 트리쿠션세트 75,900원 · 산타·눈사람 봉제인형키링세트 각 19,900원 · 과자 동봉 · 전국 세븐일레븐",
+    "gStart": "20261211T000000Z",
+    "gEnd": "20261212T000000Z",
+    "url": "https://www.etnews.com/20261209000077",
+    "urlLabel": "전자신문 보도 ↗",
+    "short": "키티 크리스마스 굿즈",
+    "img": "https://img.etnews.com/news/article/2026/12/09/news-p.v1.20261209.04f793c828e8423b999842d384ce12e5_P1.jpeg",
+    "credit": "© 전자신문 / © 세븐일레븐"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 9,
+    "cat": "편의점",
+    "country": "KR",
+    "title": "세븐일레븐 '헬로키티 하트 티라미수' 2종 현장 판매",
+    "desc": "2026.12.9(수)부터 전국 점포 현장 판매 · 오리지널·딸기우유 2종 각 16,500원 (세븐앱 사전예약가 14,900원) · 예약 물량 2만 개 조기 완판 · 한정판 헬로키티 보냉백은 사전예약자 증정",
+    "gStart": "20261209T000000Z",
+    "gEnd": "20261210T000000Z",
+    "url": "https://www.newsis.com/view/NISX20261209_0003901182",
+    "urlLabel": "뉴시스 보도 ↗",
+    "short": "키티 하트티라미수",
+    "img": "https://img1.newsis.com/2026/12/09/NISI20261209_0002314346_web.jpg",
+    "credit": "© 뉴시스 / © 세븐일레븐"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 31,
+    "cat": "편의점",
+    "country": "KR",
+    "title": "산리오캐릭터즈 쉐이커키링 티머니 2종 수령 시작 (세븐일레븐)",
+    "desc": "2026.12.31(목)부터 예약 매장 수령 · 세븐일레븐 앱 단독 사전예약 12.7~12.16 · 헬로키티·한교동 2종 · 각 16,000원 · 투명 아크릴 키링 안에 스케이트보드·탄산음료·캐릭터 아이콘 등 파츠 5개 · 한정 수량",
+    "gStart": "20261231T000000Z",
+    "gEnd": "20270101T000000Z",
+    "url": "https://www.tmoney.co.kr/aeb/cmnctn/news/readNewsView.dev?bdSeqNo=4510",
+    "urlLabel": "티머니 공식 뉴스룸 ↗",
+    "short": "쉐이커키링 티머니",
+    "img": "https://www.tmoney.co.kr/aeb/common/common/readImgInfCmd.dev?seqNo=00000000000000011597",
+    "credit": "© 티머니 / © SANRIO"
+  },
+  {
+    "y": 2026,
+    "m": 10,
+    "d": 30,
+    "cat": "편의점",
+    "country": "KR",
+    "title": "GS25 산리오캐릭터즈 스테인드글라스 티머니카드 5종 출시",
+    "desc": "2026.11.30(월)부터 전국 GS25 · 헬로키티·쿠로미·시나모롤·폼폼푸린·포차코 5종 · 각 5,000원 · 스테인드글라스 디자인 + 뒷면 캐릭터 실루엣",
+    "gStart": "20261130T000000Z",
+    "gEnd": "20261201T000000Z",
+    "url": "https://www.tmoney.co.kr/aeb/cmnctn/news/readNewsView.dev;?bdSeqNo=4451",
+    "urlLabel": "티머니 공식 뉴스룸 ↗",
+    "short": "GS25 스테인드글라스",
+    "img": "https://www.tmoney.co.kr/aeb/common/common/readImgInfCmd.dev?seqNo=00000000000000011551",
+    "credit": "© 티머니 / © SANRIO"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 7,
+    "cat": "편의점",
+    "country": "KR",
+    "title": "CU 산리오랄랄라캔디 출시 (2,000원)",
+    "desc": "2026.12.7(월) 출시 · 전국 CU · 2,000원 · 산리오캐릭터즈 캐릭터 캔디 · 같은 날 포켓몬랄랄라캔디도 2,000원 출시",
+    "gStart": "20261207T000000Z",
+    "gEnd": "20261208T000000Z",
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28978",
+    "urlLabel": "CU 공식 상품 페이지 ↗",
+    "short": "CU 산리오캔디",
+    "img": "https://new.ssalmukstar.com/img/cu-28978.jpg",
+    "credit": "© BGF리테일(CU) / © SANRIO"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 31,
+    "cat": "편의점",
+    "country": "KR",
+    "title": "산리오 별빛젤리·달콤쌀과자 2+1 행사 마지막 날 (편의점 4사)",
+    "desc": "2026.12.1~12.31 · 서주 산리오별빛젤리 2,500원 (CU·GS25·세븐일레븐·이마트24 2+1, 개당 약 1,670원) · 야광 띠부씰 20종 + 시크릿 5종 · 미스티 산리오달콤쌀과자 2,800원 (CU 2+1, 6개입 70g·20개입 250g) · 10.29 출시 상품",
+    "gStart": "20261231T000000Z",
+    "gEnd": "20270101T000000Z",
+    "url": "https://pyeondogam.com/p/1485/",
+    "urlLabel": "편의점도감 상품 정보 ↗",
+    "short": "산리오 젤리 2+1 마감",
+    "img": "https://pyeondogam.com/og/p/1485.jpg",
+    "credit": "© 편의점도감 / © 서주·미스티"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 31,
+    "cat": "콜라보",
+    "country": "KR",
+    "title": "올리브영 × 산리오캐릭터즈 단독 콜라보 기획전 마지막 날",
+    "desc": "2026.10.1~12.31 · 올리브영 온·오프라인 · 81개 브랜드·321종 규모(9월 확대) · 3CE 쿠로미 에디션, 포맨트 헬로키티 솔리드 퍼퓸, 구달 폼폼푸린, 아누아 포차코, 롬앤 쿠로미/한교동 등 · 브랜드별 기획세트·증정품",
+    "gStart": "20261231T000000Z",
+    "gEnd": "20270101T000000Z",
+    "url": "https://www.oliveyoung.co.kr/store/planshop/getPlanShopDetail.do?dispCatNo=500000100019529",
+    "urlLabel": "올리브영 기획전 ↗",
+    "short": "올리브영×산리오 마감",
+    "img": "https://d10yximrhdxai4.cloudfront.net/news/d6343112415444c8812bf99ced5e377f.jpg",
+    "credit": "© CJ올리브영 / © SANRIO"
+  },
+  {
+    "y": 2027,
+    "m": 0,
+    "d": 3,
+    "cat": "콜라보",
+    "country": "KR",
+    "title": "나이스고스트클럽 × 이토 준지 × 산리오캐릭터즈 2차 컬렉션 마지막 날",
+    "desc": "2026.12.10~2027.1.3 · 나이스고스트클럽 성수 플래그십·공식 온라인 스토어·무신사 스토어 명동 · 한교동·배드바츠마루 새로 합류, 이토 준지 '토미에' 재해석 · 니트·비니·장갑·오마모리·엽서·담요 등 15종 · 7만원 이상 구매 시 선착순 기프트 · 전 품목 5% 할인",
+    "gStart": "20270103T000000Z",
+    "gEnd": "20270104T000000Z",
+    "url": "https://www.ktnews.com/news/articleView.html?idxno=150755",
+    "urlLabel": "한국섬유신문 보도 ↗",
+    "short": "이토준지×산리오 2차",
+    "img": "https://www.ktnews.com/news/thumbnail/202612/150755_134719_5511_v150.jpg",
+    "credit": "© 한국섬유신문 / © 나이스고스트클럽"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 19,
+    "cat": "편의점",
+    "country": "JP",
+    "title": "편의점 한정! 산리오캐릭터즈 오마모리풍 참 (전 8종)",
+    "desc": "2026.12.19(토)부터 순차 · 패밀리마트·로손·미니스톱·데일리야마자키 · 전 8종(헬로키티·크로미·시나모롤·폼폼푸린·우사하나·마이멜로디·포챠코·케로케로케로피) · 각 792엔 · 소원을 적는 미니 플레이트 포함 · [공식] @sanrio_news 2026.12.18 https://x.com/sanrio_news/status/2133834703346254281",
+    "gStart": "20261219T000000Z",
+    "gEnd": "20261220T000000Z",
+    "url": "https://www.sanrio.co.jp/news/goods/mx-cvs-charm-20261218/",
+    "urlLabel": "산리오 공식 뉴스 ↗",
+    "short": "편의점 오마모리 참",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/mx-cvs-charm-20261218-main-1120x630.jpg",
+    "credit": "© SANRIO"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 21,
+    "cat": "편의점",
+    "country": "JP",
+    "title": "로손 'HELLO KITTY 시트&아이론 와펜' 전 6종",
+    "desc": "2026.12.21(월)부터 순차 · 전국 로손 · 전 6종(우동·게·카레·크레페·도시락·교자) · 각 726엔 · 점원 모습 헬로키티 + 헬로키티 모티프 음식 · 아이론 접착·시트 겸용",
+    "gStart": "20261221T000000Z",
+    "gEnd": "20261222T000000Z",
+    "url": "https://www.lawson.co.jp/lab/entertainment/art/20261215_bookkitty.html",
+    "urlLabel": "로손 공식 ↗",
+    "short": "로손 키티 와펜",
+    "img": "https://www.lawson.co.jp/lab/entertainment/art/__icsFiles/afieldfile/2026/12/14/20261215_book_kitty_g_2.jpg",
+    "credit": "© LAWSON / © SANRIO"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 21,
+    "cat": "편의점",
+    "country": "JP",
+    "title": "패밀리마트 '산리오캐릭터즈 응원 포테토스틱' 전 26종",
+    "desc": "2026.12.21(월) 오후부터 순차 · 전국 패밀리마트 · 181엔(세금 포함) · 응원 스티커 전 26종 중 랜덤 1장 · 버터간장맛 포테토스틱 32g",
+    "gStart": "20261221T000000Z",
+    "gEnd": "20261222T000000Z",
+    "url": "https://www.family.co.jp/goods/charakuji/4754145.html",
+    "urlLabel": "패밀리마트 공식 ↗",
+    "short": "패밀리 응원 포테토",
+    "img": "https://www.family.co.jp/content/dam/family/goods/4754145.jpg",
+    "credit": "© FamilyMart / © SANRIO"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 17,
+    "cat": "편의점",
+    "country": "JP",
+    "title": "패밀리마트 '시나모롤 =LOVE 리스트밴드 키홀더' (랜덤 전 10종)",
+    "desc": "2026.12.17(목) 10:00부터 순차 · 전국 패밀리마트 · 1,210엔(세금 포함) · 랜덤 전 10종 · 약 H65×W160mm · 멤버 컬러 장식의 시나모롤 리스트밴드 키홀더 · 같은 날 아크릴 네임배지도 출시",
+    "gStart": "20261217T000000Z",
+    "gEnd": "20261218T000000Z",
+    "url": "https://www.family.co.jp/goods/charakuji/6391652.html",
+    "urlLabel": "패밀리마트 공식 ↗",
+    "short": "시나모롤 =LOVE 밴드",
+    "img": "https://www.family.co.jp/content/dam/family/goods/6391652.jpg",
+    "credit": "© FamilyMart / © SANRIO"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 11,
+    "cat": "편의점",
+    "country": "JP",
+    "title": "세븐일레븐(JP) 한정 '하로키티 간지 마스코트 未'",
+    "desc": "2026.12.11(금)부터 순차 · 세븐일레븐 한정 · 1,210엔(세금 포함) · 2027년 未(양) 모자를 쓴 헬로키티 · 볼체인 부착 · 2018년 술띠부터 이어지는 간지 시리즈",
+    "gStart": "20261211T000000Z",
+    "gEnd": "20261212T000000Z",
+    "url": "https://media.on-gacha.com/seven-eleven-hello-kitty-eto-mascot-hitsuji/",
+    "urlLabel": "온가챠 상품 정보 ↗",
+    "short": "키티 간지 마스코트 未",
+    "img": "https://media.on-gacha.com/wp-content/uploads/2026/12/seven-eleven-hello-kitty-eto-mascot-hitsuji-main-767x630.webp",
+    "credit": "© オンガチャ / © SEVEN-ELEVEN"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 17,
+    "cat": "편의점",
+    "country": "JP",
+    "title": "세븐일레븐(JP) 한정 '산리오캐릭터즈 하루핸디마리 마스코트' 전 4종",
+    "desc": "2026.12.17(목)부터 순차 · 세븐일레븐 한정 · 각 1,210엔(세금 포함) · 전 4종(시나모롤·헬로키티·폼폼푸린·크로미) · 지리멘 소재 手毬 인형 마스코트 약 12cm · 4종 중 선택 가능",
+    "gStart": "20261217T000000Z",
+    "gEnd": "20261218T000000Z",
+    "url": "https://media.on-gacha.com/seven-eleven-sanrio-happy-temari-mascot/",
+    "urlLabel": "온가챠 상품 정보 ↗",
+    "short": "세븐 하루핸디마리",
+    "img": "https://media.on-gacha.com/wp-content/uploads/2026/12/seven-eleven-sanrio-happy-temari-mascot-lineup-800x630.webp",
+    "credit": "© オンガチャ / © SEVEN-ELEVEN"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 4,
+    "cat": "편의점",
+    "country": "JP",
+    "title": "로손 Happyくじ 'Sanrio characters Holiday Collection 2026'",
+    "desc": "2026.12.4(금)부터 순차 · 패밀리마트·로손·로손스토어100·미니스톱·서점·홀비숍 등 · 1회 880엔 · 발레코어 의상 10캐릭터 · 특상 BIG 크로미 누들·Last상 BIG 헬로키티 누들 · A상 피규어 전 10종·B상 누들 참 전 5종·C상 퍼 포셋 전 2종 등",
+    "gStart": "20261204T000000Z",
+    "gEnd": "20261205T000000Z",
+    "url": "https://www.lawson.co.jp/lab/entertainment/art/20261124_kujisanrio.html",
+    "urlLabel": "로손 공식 ↗",
+    "short": "홀리데이 Happyくじ",
+    "img": "https://www.lawson.co.jp/lab/entertainment/art/__icsFiles/afieldfile/2026/11/24/20261124_kuji_sanrio_g2.jpg",
+    "credit": "© LAWSON / © SANRIO"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 19,
+    "cat": "콜라보",
+    "country": "JP",
+    "title": "아베일 × 산리오캐릭터즈 2027 복주머니 매장 판매",
+    "desc": "2026.12.19(토) 매장 판매 개시 · 온라인 선행 12.1 11:00~(시마무라파크) · 잡화 복주머니 4점 세트 전 5종(헬로키티·시나모롤·폼폼푸린·한교동·마이스위트피아노) 각 3,300엔 · 의류 6점 세트 등 다양한 후쿠부쿠로 · [공식] @sanrio_news 2026.11.25 https://x.com/sanrio_news/status/2125469582068793769",
+    "gStart": "20261219T000000Z",
+    "gEnd": "20261220T000000Z",
+    "url": "https://www.sanrio.co.jp/news/goods/mx-avail-20261125/",
+    "urlLabel": "산리오 공식 뉴스 ↗",
+    "short": "아베일 복주머니",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/11/mx-avail-20261125-main-1-1120x630.jpg",
+    "credit": "© SANRIO"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 16,
+    "cat": "콜라보",
+    "country": "JP",
+    "title": "시마무라 '헬로키티·크로미 레이디스 6점 세트 복주머니'",
+    "desc": "2026.12.16(수)부터 전국 시마무라 · 헬로키티·크로미 2종 · 사이즈 M/L/LL/3L/4L · 각 3,300엔(세금 포함) · [공식] @sanrio_news 2026.12.14 https://x.com/sanrio_news/status/2132354943000727862",
+    "gStart": "20261216T000000Z",
+    "gEnd": "20261217T000000Z",
+    "url": "https://www.sanrio.co.jp/news/goods/kt-ku-shimamura-20261214/",
+    "urlLabel": "산리오 공식 뉴스 ↗",
+    "short": "시마무라 키티 복주머니",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/kt-ku-shimamura-20261214-main-1-1120x630.jpg",
+    "credit": "© SANRIO"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 18,
+    "cat": "콜라보",
+    "country": "JP",
+    "title": "BRILMY × 헬로키티 콜라보 6차 발매 + 루미네에스트 신주쿠 팝업 (12.18~25)",
+    "desc": "2026.12.18(금) 발매 · BRILMY POP-UP STORE 2026: 루미네에스트 신주쿠 1F 남쪽 에스컬레이터 앞 12.18~12.25 (18~19일 정리권제) · 코스메 포치(레드체크) 4,488엔(팝업 한정)·4,378엔 · 미니 포치 3,289엔 · 립 참 3,740엔 · 세븐일레븐·세븐넷·BRILMY ONLINE STORE",
+    "gStart": "20261218T000000Z",
+    "gEnd": "20261219T000000Z",
+    "url": "https://dtimes.jp/post-1502581/",
+    "urlLabel": "Dtimes 보도 ↗",
+    "short": "BRILMY×키티 6차",
+    "img": "https://dtimes.jp/wp-content/uploads/2026/12/dtimes-engine-b483e1aecfe58d482d03cc6457fd58db-20261215-df787f.jpg",
+    "credit": "© Dtimes / © 宝島社"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 18,
+    "cat": "콜라보",
+    "country": "JP",
+    "title": "HERALBONY × 헬로키티 콜라보 굿즈 (산리오 퓨로랜드 공동 프로젝트)",
+    "desc": "2026.12.18(금)부터 기간 한정 순차 발매 · 헤랄보니 계약 작가 工藤みどり 《無題(青)》 × 헬로키티 롱슬리브 후디·T셔츠 · 산리오 퓨로랜드 인클루시브 프로그램의 일환",
+    "gStart": "20261218T000000Z",
+    "gEnd": "20261219T000000Z",
+    "url": "https://prtimes.jp/main/html/rd/p/000000646.000039365.html",
+    "urlLabel": "PR TIMES 보도 ↗",
+    "short": "헤랄보니×키티",
+    "img": "https://prcdn.freetls.fastly.net/release_image/39365/646/39365-646-0017144eb8cf2a9c3e3926c0e356ce82-1484x1104.png?format=jpeg&auto=webp&fit=bounds&width=1200&height=630",
+    "credit": "© HERALBONY / © SANRIO"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 17,
+    "cat": "발매",
+    "country": "JP",
+    "title": "산리오캐릭터즈 '윈터 엔젤 디자인 시리즈' 발매",
+    "desc": "2026.12.17(목) 10:00 · 산리오 직영점·백화점 산리오 코너·산리오 온라인 숍 (오키나와는 항공편 지연으로 연기) · 마스코트 홀더 전 5종 각 2,497엔 · 키홀더 전 5종 각 1,793엔 · 파우치 1,980엔 · 숄더백 3,300엔 · 에코백 1,496엔 · 빅 타월 3,300엔 · 씰 693엔 · 시크릿 미니 미러 전 8종 990엔",
+    "gStart": "20261217T000000Z",
+    "gEnd": "20261218T000000Z",
+    "url": "https://www.sanrio.co.jp/news/goods/mx-winter-angel-202612/",
+    "urlLabel": "산리오 공식 뉴스 ↗",
+    "short": "윈터 엔젤 발매",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/kv-goods-mx-winter-angel-202612-1120x630.jpg",
+    "credit": "© SANRIO"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 18,
+    "cat": "콜라보",
+    "country": "JP",
+    "title": "키디랜드 × 에투알 에 그리오트 'PARTY DECORATING' (24개 점포)",
+    "desc": "2026.12.18(금)~ · 키디랜드 24개 점포(하라주쿠·신주쿠·우메다 등) · 하라주쿠 키디랜드 온라인 선행예약 12.14 12:00~ · 누들(S) 3,960엔 · 페어 마스코트 3,630엔 · 클리어 포치 3,080엔 · 빈즈 참 2,750엔 · 하트 캔뱃지 660엔 등",
+    "gStart": "20261218T000000Z",
+    "gEnd": "20261219T000000Z",
+    "url": "https://www.kiddyland.co.jp/event/kitty_etoile/",
+    "urlLabel": "키디랜드 공식 ↗",
+    "short": "키디랜드×에투알",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/11/kt-etoile%E2%80%90et%E2%80%90griotte-20261125-main-1120x630.jpg",
+    "credit": "© KIDDY LAND / © SANRIO"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 22,
+    "cat": "콜라보",
+    "country": "JP",
+    "title": "다부치교 동물 × 산리오캐릭터즈 신상품 (아니마루! 판매 중)",
+    "desc": "2026.12.22 공식 발표 · TBS·MBS 애니 공식 온라인 스토어 '아니마루!' 판매 중 · 2027.1.8(금)~ TBS스토어(도쿄)·전국 TOHO시네마즈 순차 · 스타일업 마스코트 라이온군×헬로키티 3,520엔 · 미니어처 피규어 전 10종 각 1,650엔 · 캐릭터 인형 모습 마스코트 미러 전 10종 각 1,430엔 · [공식] @sanrio_news 2026.12.22 https://x.com/sanrio_news/status/2135269150801187083",
+    "gStart": "20261222T000000Z",
+    "gEnd": "20261223T000000Z",
+    "url": "https://www.sanrio.co.jp/news/goods/mx-tbs-tabekko-20261222/",
+    "urlLabel": "산리오 공식 뉴스 ↗",
+    "short": "다부치교×산리오",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/mx-tbs-20261222-main-1120x630.png",
+    "credit": "© SANRIO"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 22,
+    "cat": "콜라보",
+    "country": "JP",
+    "title": "페코짱 × 산리오캐릭터즈 스테이셔너리 전 10종",
+    "desc": "2026.12.22 공식 발표 · 판매 중 · 전국 소매점·서점·후루카와시키 공식 온라인 숍 · 소에부미센 440엔~ · 레터세트 495엔 · 메모패드 495엔 · 투명 다이컷 부전 550엔 · 아크릴 키홀더 660엔 · B6 링노트 825엔 등 전 10종 · [공식] @sanrio_news 2026.12.22 https://x.com/sanrio_news/status/2135254049306083588",
+    "gStart": "20261222T000000Z",
+    "gEnd": "20261223T000000Z",
+    "url": "https://www.sanrio.co.jp/news/goods/mx-furukawashiko-peko-20261222/",
+    "urlLabel": "산리오 공식 뉴스 ↗",
+    "short": "페코짱×산리오 문구",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/mx-fijiya-peko-20261222-main-1120x630.jpg",
+    "credit": "© SANRIO"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 22,
+    "cat": "콜라보",
+    "country": "JP",
+    "title": "Dinty × 크로미 첫 콜라보 '속눈썹 마스카라' (돈키호테 계열 한정)",
+    "desc": "2026.12.22 공식 발표 · 판매 중 · 돈키호테 계열 점포(일부 제외) · 전 2종(No.901 KAWAII SWEET·No.902 TWINKLE DEVIL) · 각 1,364엔 · 3페어입 + 미니 글루 · [공식] @sanrio_news 2026.12.22 https://x.com/sanrio_news/status/2135223852833935606",
+    "gStart": "20261222T000000Z",
+    "gEnd": "20261223T000000Z",
+    "url": "https://www.sanrio.co.jp/news/goods/ku-dinty-eyelash-20261222/",
+    "urlLabel": "산리오 공식 뉴스 ↗",
+    "short": "Dinty×크로미 마스카라",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/ku-dinty-eyelash-20261222-main-1120x630.jpg",
+    "credit": "© SANRIO"
+  },
+  {
+    "y": 2027,
+    "m": 0,
+    "d": 1,
+    "cat": "콜라보",
+    "country": "JP",
+    "title": "시마무라 '마츠켄 × 헬로키티' 컬래버 양말",
+    "desc": "2027.1.1(금·공휴일) 전국 시마무라 점포 · 온라인 '시마무라파크' 1.4(월) 15:00~ · 레이디스·키즈 사이즈 · [공식] @sanrio_news 2026.12.21 https://x.com/sanrio_news/status/2134906757801758931",
+    "gStart": "20270101T000000Z",
+    "gEnd": "20270102T000000Z",
+    "url": "https://www.sanrio.co.jp/news/goods/kt-shimamura-matsuken-20261221/",
+    "urlLabel": "산리오 공식 뉴스 ↗",
+    "short": "마츠켄×키티 양말",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/kt-shimamura-matsuken-20261221-main-1-1120x630.jpg",
+    "credit": "© SANRIO"
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 26,
+    "cat": "발매",
+    "country": "JP",
+    "title": "아베일 × 산리오캐릭터즈 신작 굿즈 (블랙&핑크·애니멀)",
+    "desc": "2026.12.26(토) 전국 아베일 점포 · 같은 날 12:00 온라인 스토어(시마무라파크) · 블랙&핑크 아트·애니멀 패턴 · 품목당 1점 구매 제한 · [공식] @sanrio_news 2026.12.18 https://x.com/sanrio_news/status/2133774299018486069",
+    "gStart": "20261226T000000Z",
+    "gEnd": "20261227T000000Z",
+    "url": "https://www.sanrio.co.jp/news/goods/mx-avail-20261218/",
+    "urlLabel": "산리오 공식 뉴스 ↗",
+    "short": "아베일 신작 굿즈",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/mx-avail-20261218-main-2-1120x630.jpg",
+    "credit": "© SANRIO"
   }
 ];
 
@@ -1686,6 +2164,30 @@
     "likes": 0,
     "content": "> 이 글은 게시판 이용 안내용 **예시 글**입니다.\n\n방문하신 팝업·카페·전시의 **입장 대기 시간 · 구매 후기 · 품절 정보**를 함께 나눠 주세요!\n(예: 방문 일자 / 장소 / 대기 시간 / 체감 재고)",
     "comments": []
+  },
+  {
+    "id": 12,
+    "cat": "베스트",
+    "title": "[한국] 편의점 4사 산리오 신상·행사 총정리 — 세븐일레븐·CU·GS25·이마트24",
+    "author": "포털 소식",
+    "board": "한국 소식",
+    "date": "26.12.22",
+    "views": 0,
+    "likes": 0,
+    "content": "> **핵심:** ==12월 23일 키티 다이어리 2차== · ==12월 31일 쉐이커키링 티머니 수령== · ==12월 31일 별빛젤리 2+1 마감==\n\n### 🏪 세븐일레븐\n• **12/22** 마이스위트피아노 '딸기 페어' 8종 출시 (디저트 4·샌드위치 2·초콜릿 2)\n• **12/23** 헬로키티 다이어리 2차 물량 **9,900원** (1차 6만 개 완판)\n• **12/9** 헬로키티 하트 티라미수 2종 현장 판매 각 16,500원\n• **12/8·12/11** 크리스마스 기획 굿즈 — 산타·눈사람 키링 각 19,900원 / 리스인형세트 54,900원 · 트리쿠션세트 75,900원\n• **12/31** 산리오캐릭터즈 쉐이커키링 티머니(헬로키티·한교동) 각 16,000원 수령 시작 — 세븐앱 예약 12/7~16\n\n### 🏪 GS25 · CU · 이마트24\n• **GS25** 산리오캐릭터즈 스테인드글라스 티머니카드 5종 각 5,000원 (11/30~)\n• **CU** 산리오랄랄라캔디 2,000원 (12/7~)\n• **CU·GS25·세븐일레븐·이마트24** 서주 산리오별빛젤리 2,500원 · CU 미스티 산리오달콤쌀과자 2,800원 **2+1 (~12/31)**\n\n⚠️ **점포별 입고·재고는 달라요. 세븐앱·각 편의점 앱 재고찾기로 확인하세요.**\nhttps://www.newsis.com/view/NISX20261222_0003918554",
+    "comments": []
+  },
+  {
+    "id": 13,
+    "cat": "인기",
+    "title": "[일본][공식] 산리오 공식 X(@sanrio_news) 12월 신상 — 다부치교·페코짱·마츠켄·아베일·윈터엔젤",
+    "author": "포털 소식",
+    "board": "일본 마켓",
+    "date": "26.12.22",
+    "views": 0,
+    "likes": 0,
+    "content": "> **핵심:** ==공식 X @sanrio_news 확인== — 12/22 다부치교·페코짱 문구, 12/26 아베일, 1/1 마츠켄×키티\n\n### 🐾 다부치교 동물 × 산리오캐릭터즈 (12/22 [공식])\n• 아니마루! 판매 중 · 2027.1.8~ TBS스토어·TOHO시네마즈 순차 · 라이온군×헬로키티 3,520엔 등\n• https://x.com/sanrio_news/status/2135269150801187083\n\n### ✉️ 페코짱 × 산리오 문구 (12/22 [공식])\n• 후루카와시키 전 10종 374~825엔\n• https://x.com/sanrio_news/status/2135254049306083588\n\n### 🧦 시마무라 마츠켄 × 헬로키티 양말 (1/1 [공식])\n• 전국 시마무라 점포 · 온라인 1/4 15:00~ · https://x.com/sanrio_news/status/2134906757801758931\n\n### 👗 아베일 신작 굿즈 (12/26 [공식])\n• 블랙&핑크·애니멀 · 품목당 1점 구매 제한 · https://x.com/sanrio_news/status/2133774299018486069\n\n### 🎐 편의점 한정 오마모리풍 참 (12/19 [공식])\n• 패밀리마트·로손·미니스톱·데일리야마자키 전 8종 각 792엔 · https://x.com/sanrio_news/status/2133834703346254281\n\n### 👼 윈터 엔젤 디자인 시리즈 (12/17)\n• 마스코트 홀더 전 5종 각 2,497엔 등 693~3,300엔 · https://www.sanrio.co.jp/news/goods/mx-winter-angel-202612/\n\n⚠️ **공식 계정(@sanrio_news·@purolandjp·@sanrio_ent·@hellokitty) 게시물 기준이며, 재고·가격은 바뀔 수 있어요.**",
+    "comments": []
   }
 ];
 
@@ -1705,7 +2207,8 @@
     ],
     "url": "https://www.starbucks.co.kr/whats_new/campaign_view.do?pro_seq=3626",
     "img": "https://images.shinsegaegroupnewsroom.com/wp-content/uploads/2026/11/NR_Press_Details_07-12.png",
-    "credit": "© Starbucks Korea / © SANRIO"
+    "credit": "© Starbucks Korea / © SANRIO",
+    "summary": "> **핵심:** ==47,000원== — 스타벅스 × 헬로키티 2차 MD 그린리본 헬로키티 인형\n\n### ☕ 일정\n• 2026-12-02 출시 · 프로모션 2026.11.19~12.31\n\n### 🛒 구매처\n• 스타벅스 전국 매장·앱·온라인 스토어\n\n⚠️ **2차 온라인 판매는 시작 8분 만에 일부 품목이 품절됐고, 12/14 기준 1·2차 텀블러·머그류는 온라인 품절 상태예요.**\nhttps://www.starbucks.co.kr/whats_new/campaign_view.do?pro_seq=3626"
   },
   {
     "id": "sbux_mug",
@@ -1722,7 +2225,8 @@
     ],
     "url": "https://www.starbucks.co.kr/whats_new/campaign_view.do?pro_seq=3626",
     "img": "https://images.shinsegaegroupnewsroom.com/wp-content/uploads/2026/11/NR_Press_Details_08-2.png",
-    "credit": "© Starbucks Korea / © SANRIO"
+    "credit": "© Starbucks Korea / © SANRIO",
+    "summary": "> **핵심:** ==38,000원== — 헬로키티 머그 355ml (레드 리본 1차)\n\n### ☕ 일정\n• 2026-11-19 출시 · 프로모션 2026.11.19~12.31\n\n### 🛒 구매처\n• 스타벅스 전국 매장·앱·온라인 스토어\n\n⚠️ **온라인 1·2차 머그·텀블러류는 품절됐고, 12/19 보도 기준 2027년 초 1차 일부 품목 추가 판매가 예고됐어요.**\nhttps://www.starbucks.co.kr/whats_new/campaign_view.do?pro_seq=3626"
   },
   {
     "id": "toptoy_wedding",
@@ -1740,7 +2244,8 @@
     ],
     "url": "https://www.newswire.co.kr/newsRead.php?no=1049704",
     "img": "https://file.newswire.co.kr/data/datafile2/thumb_640/2026/12/3552616880_20261216185638_6313678066.jpg",
-    "credit": "© TOP TOY / © SANRIO"
+    "credit": "© TOP TOY / © SANRIO",
+    "summary": "> **핵심:** ==12/18~1/3 롯데월드몰 팝업== — 헬로키티 & 디어다니엘 '센추리 웨딩' 블라인드 박스 전 8종\n\n### 🧸 가격·일정\n• US$19.99 (TOP TOY 글로벌 공식몰 기준 · 국내 현장가 미확인)\n• 2026-12-18 ~ 2027-01-03 · 롯데월드몰 1층 아트리움\n\n⚠️ **팝업 현장 가격·재고는 공식 계정 공지 확인.**\nhttps://www.newswire.co.kr/newsRead.php?no=1049704"
   },
   {
     "id": "sanrioq_xmas",
@@ -1764,7 +2269,8 @@
     ],
     "url": "https://www.instagram.com/p/Dflyc_LkkZ5/",
     "img": "https://image.inews24.com/v1/ff910717d75521.jpg",
-    "credit": "© 아이파크몰 / © SANRIO"
+    "credit": "© 아이파크몰 / © SANRIO",
+    "summary": "> **핵심:** ==11/25~12/27== — 용산 아이파크몰 리빙파크 6F '산리오캐릭터즈 물음표 상점: 크리스마스 기프트 숍'\n\n### 🎄 팝업 정보\n• 운영 2026-11-25 ~ 12-27 · 일~목 10:30~20:30 / 금·토·공휴일 10:30~21:00\n• 한정 MD: 키링·생활용품·문구·의류\n\n⚠️ **가격은 공식 MD 리스트에 미표기 · 현장 가격표 확인.**\nhttps://www.instagram.com/p/Dflyc_LkkZ5/"
   },
   {
     "id": "casetify_kitty",
@@ -1781,7 +2287,8 @@
     ],
     "url": "https://www.casetify.com/co-lab/hello-kitty-d4",
     "img": "https://cdn-stamplib.casetify.com/cms/image/a39c84ceae456a2777374594c28990a4.png",
-    "credit": "© CASETiFY / © SANRIO"
+    "credit": "© CASETiFY / © SANRIO",
+    "summary": "> **핵심:** ==88,000원~== — CASETiFY × 헬로키티 Y2K 2차 컬렉션\n\n### 📱 구성\n• 헬로키티 리플 케이스 88,000원 · 라인스톤 케이스 149,000원 · 커스텀 95,000원~\n• 2026-12-08 출시 ~ 2027-01-07\n\n### 🛒 구매처\n• CASETiFY 공식몰·Co-Lab 앱·국내 15개 매장\n\nhttps://www.casetify.com/co-lab/hello-kitty-d4"
   },
   {
     "id": "lts_flower_plush",
@@ -1799,7 +2306,8 @@
     ],
     "url": "https://www.sanrio.co.jp/news/goods/ts-starry-flower-field-202612/",
     "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/sub1-goods-ts-starry-flower-field-202612-1.jpg",
-    "credit": "© SANRIO"
+    "credit": "© SANRIO",
+    "summary": "> **핵심:** ==¥6,996== — 리틀트윈스타즈 星のお花畑 디자인 시리즈 봉제인형 세트\n\n### 🌸 일정\n• 2026-12-10 발매 · 12/24 키키&라라 생일 기념\n• 산리오 숍·백화점 산리오 코너·산리오 온라인 숍\n\nhttps://www.sanrio.co.jp/news/goods/ts-starry-flower-field-202612/"
   },
   {
     "id": "lts_flower_mascot",
@@ -1817,7 +2325,8 @@
     ],
     "url": "https://www.sanrio.co.jp/news/goods/ts-starry-flower-field-202612/",
     "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/sub2-goods-ts-starry-flower-field-202612.jpg",
-    "credit": "© SANRIO"
+    "credit": "© SANRIO",
+    "summary": "> **핵심:** ==각 ¥2,497== — 리틀트윈스타즈 별꽃밭 마스코트 홀더 전 2종\n\n### 🌸 일정\n• 2026-12-10 발매\n\nhttps://www.sanrio.co.jp/news/goods/ts-starry-flower-field-202612/"
   },
   {
     "id": "maneki_mascot",
@@ -1839,7 +2348,8 @@
     ],
     "url": "https://www.sanrio.co.jp/news/goods/mx-maneki-neko-202612/",
     "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/sub1-goods-mx-maneki-neko-202612.jpg",
-    "credit": "© SANRIO"
+    "credit": "© SANRIO",
+    "summary": "> **핵심:** ==각 ¥2,497== — 마네키네코 디자인 시리즈 마스코트 홀더 전 6종\n\n### 🐱 일정\n• 2026-12-24 발매 · 온라인 10:00\n• 산리오 숍·백화점 산리오 코너·산리오 온라인 숍\n\nhttps://www.sanrio.co.jp/news/goods/mx-maneki-neko-202612/"
   },
   {
     "id": "chibitomo",
@@ -1861,7 +2371,8 @@
     ],
     "url": "https://www.sanrio.co.jp/news/goods/goods-release-202612-week4/",
     "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/kv-goods-mx-chibitomo-202612.jpg",
-    "credit": "© SANRIO"
+    "credit": "© SANRIO",
+    "summary": "> **핵심:** ==각 ¥946== — 시크릿 치빗토모 시리즈 (기모노·엔기모노·마네키네코)\n\n### 🔑 일정\n• 2026-12-24 발매 · 온라인 10:00\n• 각 전 8종 시크릿 키홀더\n\nhttps://www.sanrio.co.jp/news/goods/goods-release-202612-week4/"
   },
   {
     "id": "cherry_rouge",
@@ -1881,7 +2392,8 @@
     ],
     "url": "https://www.sanrio.co.jp/news/goods/mx-cherry-rouge-202612/",
     "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/sub1-goods-mx-cherry-rouge-202612.jpg",
-    "credit": "© SANRIO"
+    "credit": "© SANRIO",
+    "summary": "> **핵심:** ==각 ¥2,497== — 사쿠란보 루즈(체리 루즈) 디자인 시리즈 마스코트 전 6종\n\n### 🍒 일정\n• 2026-12-24 발매 · 온라인 10:00\n\nhttps://www.sanrio.co.jp/news/goods/mx-cherry-rouge-202612/"
   },
   {
     "id": "cinnamoroll_kuji",
@@ -1898,7 +2410,8 @@
     ],
     "url": "https://www.sanrio.co.jp/news/goods/cn-atarikuji-20261210/",
     "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/11/cn-atarikuji-20261210-main.png",
-    "credit": "© SANRIO"
+    "credit": "© SANRIO",
+    "summary": "> **핵심:** ==1회 ¥1,320== — 시나모롤 당리쿠지 전 11종 + 라스트 스페셜상 트랜크\n\n### 🎁 일정\n• 2026-12-18 발매 · 전국 산리오 숍·편의점 등 순차\n• 유니콘 코르네를 탄 포롱과 시나모롤\n\nhttps://www.sanrio.co.jp/news/goods/cn-atarikuji-20261210/"
   },
   {
     "id": "mm_bd_stand",
@@ -1915,7 +2428,8 @@
     ],
     "url": "https://www.puroland.jp/goods-feature/character_bd_goods_mm_2027/",
     "img": "https://www.puroland.jp/wp-content/uploads/2026/12/character_bd_goods_mm_2027_001_img1-960x960.jpg",
-    "credit": "© SANRIO / © SANRIO ENTERTAINMENT"
+    "credit": "© SANRIO / © SANRIO ENTERTAINMENT",
+    "summary": "> **핵심:** ==¥1,760== — 마이멜로디 버스데이 굿즈 아크릴 스탠드\n\n### 🎂 일정\n• 2027-01-17~ · 퓨로랜드·하모니랜드 (1/17·1/18 일할 판매)\n\nhttps://www.puroland.jp/goods-feature/character_bd_goods_mm_2027/"
   },
   {
     "id": "happybag",
@@ -1938,7 +2452,8 @@
     ],
     "url": "https://www.sanrio.co.jp/news/goods/mx-happybag-20261120/",
     "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/11/mx-happybag-20261120-main.jpg",
-    "credit": "© SANRIO"
+    "credit": "© SANRIO",
+    "summary": "> **핵심:** ==각 ¥4,990== — 산리오숍 2027 후쿠부쿠로 전 7캐릭터\n\n### 🧧 일정\n• 예약 12/1~13 · 온라인 12/25~ 발송 · 매장 12/26~ 수령\n• 헬로키티·마이멜로디·폼폼푸린·시나모롤·쿠로미·포차코·마이스위트피아노\n\nhttps://www.sanrio.co.jp/news/goods/mx-happybag-20261120/"
   },
   {
     "id": "ny_puro_charm",
@@ -1955,7 +2470,8 @@
     ],
     "url": "https://www.puroland.jp/goods-feature/2027_newyear/",
     "img": "https://www.puroland.jp/wp-content/uploads/2026/12/goods_2027_newyear_001_a_img1-960x960.jpg",
-    "credit": "© SANRIO / © SANRIO ENTERTAINMENT"
+    "credit": "© SANRIO / © SANRIO ENTERTAINMENT",
+    "summary": "> **핵심:** ==¥1,650== — NEW YEAR PUROLAND 2027 한정 아크릴 참 (헬로키티)\n\n### 🎍 일정\n• 2026-12-26~2027-01-12 · 퓨로랜드\n\nhttps://www.puroland.jp/goods-feature/2027_newyear/"
   },
   {
     "id": "gasha_emokawa",
@@ -1976,7 +2492,8 @@
     ],
     "url": "https://gashapon.jp/products/detail.php?jan_code=4582770070811000",
     "img": "https://gashapon.jp/sanrio-characters/_assets/images/item/item135/img_01.jpg",
-    "credit": "© BANDAI / © SANRIO"
+    "credit": "© BANDAI / © SANRIO",
+    "summary": "> **핵심:** ==각 ¥300== — 산리오 캐릭터즈 에모카와 컬러풀 멀티 참 전 5종\n\n### 🎰 일정\n• 2026년 12월 4주차 · 반다이 가샤폰\n\nhttps://gashapon.jp/products/detail.php?jan_code=4582770070811000"
   },
   {
     "id": "gasha_loop",
@@ -1996,7 +2513,8 @@
     ],
     "url": "https://gashapon.jp/products/detail.php?jan_code=4582770054781000",
     "img": "https://gashapon.jp/sanrio-characters/_assets/images/item/item132/img_01.jpg",
-    "credit": "© BANDAI / © SANRIO"
+    "credit": "© BANDAI / © SANRIO",
+    "summary": "> **핵심:** ==각 ¥500== — 산리오 캐릭터즈 후와후와 루프 참 ~래빗~ 전 4종\n\n### 🎰 일정\n• 2026년 12월 4주차 · 반다이 가샤폰\n\nhttps://gashapon.jp/products/detail.php?jan_code=4582770054781000"
   },
   {
     "id": "hf_keyring",
@@ -2015,7 +2533,8 @@
     ],
     "url": "https://www.sanrio.co.jp/news/goods/hf-happilinafriends-202604/",
     "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/03/sub1-goods-hf-happilinafriends-202604-1.jpg",
-    "credit": "© SANRIO"
+    "credit": "© SANRIO",
+    "summary": "> **핵심:** ==신규 캐릭터 첫 굿즈== — 하피리나 프렌즈 10캐릭터 키홀더 전 10종\n\n### 🌱 일정\n• 2026-04-15 발매 · 각 ¥594\n• 신규 캐릭터(하피리나 프렌즈)의 데뷔 첫 굿즈라 3개월 기준 예외로 유지\n\nhttps://www.sanrio.co.jp/news/goods/hf-happilinafriends-202604/"
   },
   {
     "id": "ct_mascot",
@@ -2035,7 +2554,8 @@
     ],
     "url": "https://www.sanrio.co.jp/news/goods/ct-debut-series-202609/",
     "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/09/sub2-goods-ct-debut-series-202609.jpg",
-    "credit": "© SANRIO"
+    "credit": "© SANRIO",
+    "summary": "> **핵심:** ==신규 캐릭터 첫 굿즈== — 치어리스테일즈 마스코트 홀더 전 4종\n\n### 🎀 일정\n• 2026-09-16 발매 · 각 ¥2,497\n• 신규 유닛 치어리스테일즈의 데뷔 첫 굿즈라 3개월 기준 예외로 유지\n\nhttps://www.sanrio.co.jp/news/goods/ct-debut-series-202609/"
   },
   {
     "id": "chokochilla_profile",
@@ -2053,7 +2573,8 @@
     ],
     "url": "https://www.sanrio.co.jp/characters/chokochilla/",
     "img": "https://www.sanrio.co.jp/wp-content/uploads/2027/11/mv-chokochilla.png",
-    "credit": "© SANRIO"
+    "credit": "© SANRIO",
+    "summary": "> **핵심:** ==2027년 이후 굿즈 예정== — 하피리나 프렌즈 출신 신규 캐릭터 쵸코치라\n\n### 🍓 프로필\n• 푹신푹신한 털과 말랑한 볼 · 좋아하는 딸기를 너무 먹어 귀와 꼬리가 분홍색\n• 데뷔년 2026 · 꿈은 파티시에\n\n⚠️ **전용 굿즈 날짜·가격은 미발표.**\nhttps://www.sanrio.co.jp/characters/chokochilla/"
   },
   {
     "id": "grumpynivee_profile",
@@ -2071,46 +2592,637 @@
     ],
     "url": "https://www.sanrio.co.jp/characters/grumpynivee/",
     "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/11/mv-grumpynivee.png",
-    "credit": "© SANRIO"
+    "credit": "© SANRIO",
+    "summary": "> **핵심:** ==2027년 이후 굿즈 예정== — 하피리나 프렌즈 출신 신규 캐릭터 그란피니비\n\n### 🥕 프로필\n• 찡그린 얼굴이 매력 포인트인 토끼 · 사실은 수줍어서 찡그린 얼굴\n• 데뷔년 2026 · 꿈은 라비코레 디자이너\n\n⚠️ **전용 굿즈 날짜·가격은 미발표.**\nhttps://www.sanrio.co.jp/characters/grumpynivee/"
   },
   {
-    "id": "miniso_bow",
-    "country": "CN",
-    "tag": "신상 시리즈",
+    "id": "seb_dalgi",
+    "country": "KR",
+    "tag": "편의점",
     "isNew": false,
-    "title": "MINISO(名创优品) Sanrio characters 心意蝴蝶结(마음의 리본) 시리즈",
-    "date": "2026-08 공개 · 중국 매장 판매",
-    "price": "가격 미확인 (공식 페이지)",
+    "title": "세븐일레븐 × 마이스위트피아노 '딸기 페어' 딸기 디저트·샌드위치·초콜릿 8종",
+    "date": "2026-12-22 출시",
+    "price": "가격 미확인 (매장 확인)",
     "status": "open",
-    "statusLabel": "판매중 (중국)",
+    "statusLabel": "판매중",
     "chars": [
-      "헬로키티",
-      "포차코",
-      "쿠로미",
-      "시나모롤",
-      "마이멜로디",
-      "폼폼푸린"
+      "마이스위트피아노"
     ],
-    "url": "https://www.miniso.cn/product/ip_18.html",
-    "img": "",
-    "credit": "© MINISO 名创优品 / © SANRIO"
+    "url": "https://www.newsis.com/view/NISX20261222_0003918554",
+    "img": "https://img1.newsis.com/2026/12/22/NISI20261222_0002326240_web.jpg",
+    "credit": "© 뉴시스 / © SANRIO",
+    "summary": "> **핵심:** ==12월 22일 출시== — 산리오캐릭터즈 **마이스위트피아노**와 협업한 겨울 딸기 상품 8종\n\n### 🍓 구성\n• 디저트 4종: 원조생딸기모찌 · 베리베리마카롱 · 딸기크루아상 · 딸기모찌롤\n• 샌드위치 2종: 딸기샌드위치 · 딸기롤샌드위치 (국내산 제철 딸기)\n• 초콜릿 2종: 초코에빠진딸기 · 세븐셀렉트 딸기초코크런치바\n\n### 🛒 구매처\n• 전국 세븐일레븐 매장\n\n⚠️ **개별 가격은 보도자료에 공개되지 않았어요. 세븐앱 재고찾기로 점포별 입고를 확인하세요.**\nhttps://www.newsis.com/view/NISX20261222_0003918554"
   },
   {
-    "id": "miniso_plaid",
-    "country": "CN",
-    "tag": "신상 시리즈",
+    "id": "seb_diary2",
+    "country": "KR",
+    "tag": "편의점",
     "isNew": false,
-    "title": "MINISO(名创优品) Hello Kitty 复古格纹(레트로 체크) 시리즈",
-    "date": "중국 매장 판매 · 공식 페이지 index_14",
-    "price": "가격 미확인 (공식 페이지)",
+    "title": "세븐일레븐 산리오캐릭터즈 헬로키티 다이어리 (2차 물량)",
+    "date": "2026-12-23 2차 출시 (1차 11-28 완판)",
+    "price": "9,900원",
     "status": "open",
-    "statusLabel": "판매중 (중국)",
+    "statusLabel": "2차 물량 출시",
     "chars": [
       "헬로키티"
     ],
-    "url": "https://www.miniso.cn/product/index_14.html",
-    "img": "",
-    "credit": "© MINISO 名创优品 / © SANRIO"
+    "url": "https://www.mt.co.kr/living/2026/12/09/2026120910242347550",
+    "img": "https://thumb.mt.co.kr/cdn-cgi/image/w=1200,h=801,fit=cover,bg=white,f=auto,quality=high,sharpen=2,g=face/21/2026/12/2026120910242347550_1.jpg",
+    "credit": "© 머니투데이 / © 세븐일레븐",
+    "summary": "> **핵심:** ==12월 23일 2차 물량== — 1차는 일주일 만에 6만 개 완판\n\n### 📔 상품 정보\n• 산리오캐릭터즈 헬로키티 다이어리 · **9,900원**\n• A5(148×210mm) 96매(192페이지) **만년형** + 투명 PET 스티커 1장\n• 먼슬리 26p · 위클리 126p · 노트 38p 구성\n\n### 👥 1차 구매자\n• 여성 80% · 연령별 40대 33%, 30대 28%, 20대 22%\n\n⚠️ **2차 수량·점포별 배정은 미공개. 세븐앱 재고찾기로 확인 후 방문하세요.**\nhttps://www.mt.co.kr/living/2026/12/09/2026120910242347550"
+  },
+  {
+    "id": "seb_tiramisu",
+    "country": "KR",
+    "tag": "편의점",
+    "isNew": false,
+    "title": "세븐일레븐 헬로키티 하트 티라미수 2종 (오리지널·딸기우유)",
+    "date": "2026-12-09 현장 판매 시작",
+    "price": "각 16,500원 (사전예약가 14,900원)",
+    "status": "open",
+    "statusLabel": "판매중(점포별)",
+    "chars": [
+      "헬로키티"
+    ],
+    "url": "https://www.newsis.com/view/NISX20261209_0003901182",
+    "img": "https://img1.newsis.com/2026/12/09/NISI20261209_0002314346_web.jpg",
+    "credit": "© 뉴시스 / © 세븐일레븐",
+    "summary": "> **핵심:** ==12월 9일부터 현장 판매== — 사전예약 물량 2만 개는 조기 완판\n\n### 🍰 구성\n• 오리지널(빨간 패키지·클래식 티라미수) · 딸기우유(분홍 패키지) 2종\n• 정가 각 **16,500원** · 세븐앱 사전예약가 각 14,900원\n• 예약 물량 2만 개에 한정판 헬로키티 보냉백 증정\n\n### 🛒 구매처\n• 전국 세븐일레븐 점포 현장 판매\n\n⚠️ **보냉백 증정은 사전예약자 대상이며, 현장 구매 재고는 점포마다 달라요.**\nhttps://www.newsis.com/view/NISX20261209_0003901182"
+  },
+  {
+    "id": "seb_wreath",
+    "country": "KR",
+    "tag": "편의점",
+    "isNew": false,
+    "title": "세븐일레븐 헬로키티 리스인형세트",
+    "date": "2026-12-11 판매 개시",
+    "price": "54,900원",
+    "status": "open",
+    "statusLabel": "판매중(점포별)",
+    "chars": [
+      "헬로키티"
+    ],
+    "url": "https://www.etnews.com/20261209000077",
+    "img": "https://img.etnews.com/news/article/2026/12/09/news-p.v1.20261209.04f793c828e8423b999842d384ce12e5_P1.jpeg",
+    "credit": "© 전자신문 / © 세븐일레븐",
+    "summary": "> **핵심:** ==크리스마스 한정 54,900원== — 초록 리스 중앙에 헬로키티 얼굴 인형\n\n### 🎄 상품 정보\n• 헬로키티 리스인형세트 · **54,900원** (과자 동봉)\n• 중앙 인형은 **자석으로 탈부착** — 시즌이 지나면 인형만 분리해 보관 가능\n• 벽걸이 등 인테리어 소품으로 활용\n\n### 🛒 구매처\n• 전국 세븐일레븐 매장 (12.11부터 판매)\n\n⚠️ **점포별 입고량이 달라 세븐앱 재고찾기 확인을 권해요.**\nhttps://www.etnews.com/20261209000077"
+  },
+  {
+    "id": "seb_tree",
+    "country": "KR",
+    "tag": "편의점",
+    "isNew": false,
+    "title": "세븐일레븐 헬로키티 트리쿠션세트",
+    "date": "2026-12-11 판매 개시",
+    "price": "75,900원",
+    "status": "open",
+    "statusLabel": "판매중(점포별)",
+    "chars": [
+      "헬로키티"
+    ],
+    "url": "https://www.etnews.com/20261209000077",
+    "img": "https://img.etnews.com/news/article/2026/12/09/news-p.v1.20261209.04f793c828e8423b999842d384ce12e5_P1.jpeg",
+    "credit": "© 전자신문 / © 세븐일레븐",
+    "summary": "> **핵심:** ==트리 모양 입체 쿠션 75,900원== — 이번 라인업 최고가\n\n### 🎄 상품 정보\n• 헬로키티 트리쿠션세트 · **75,900원** (과자 동봉)\n• 트리 모양 층을 준 입체 쿠션 · 꼭대기 빨간 리본 + 가운데 헬로키티 얼굴\n• 소파·침대 옆 홈데코용\n\n### 🛒 구매처\n• 전국 세븐일레븐 매장 (12.11부터 판매)\n\n⚠️ **리스인형세트보다 21,000원 비싸요. 크기·소재는 공식 발표에 없어 매장 확인이 필요해요.**\nhttps://www.etnews.com/20261209000077"
+  },
+  {
+    "id": "seb_keyring",
+    "country": "KR",
+    "tag": "편의점",
+    "isNew": false,
+    "title": "세븐일레븐 헬로키티 산타·눈사람 봉제인형키링세트 (2종)",
+    "date": "2026-12-08 판매 개시",
+    "price": "각 19,900원",
+    "status": "open",
+    "statusLabel": "판매중(점포별)",
+    "chars": [
+      "헬로키티"
+    ],
+    "url": "https://www.etnews.com/20261209000077",
+    "img": "https://img.etnews.com/news/article/2026/12/09/news-p.v1.20261209.04f793c828e8423b999842d384ce12e5_P1.jpeg",
+    "credit": "© 전자신문 / © 세븐일레븐",
+    "summary": "> **핵심:** ==산타·눈사람 키링 각 19,900원== — 과자 동봉 세트\n\n### 🎅 구성\n• 헬로키티 산타봉제인형키링세트 — 빨간 산타 복장·검은 벨트\n• 헬로키티 눈사람봉제인형키링세트 — 흰 눈사람 모습·빨간 목도리\n• 금색 고리로 가방·파우치·작은 트리에 걸 수 있어요\n\n### 🛒 구매처\n• 전국 세븐일레븐 매장 (12.8부터 판매)\n\n⚠️ **재고는 점포별로 달라요.**\nhttps://www.etnews.com/20261209000077"
+  },
+  {
+    "id": "seb_shaker",
+    "country": "KR",
+    "tag": "편의점",
+    "isNew": false,
+    "title": "산리오캐릭터즈 쉐이커키링 티머니 (헬로키티·한교동 2종)",
+    "date": "예약 2026-12-07~16 · 수령 2026-12-31~",
+    "price": "각 16,000원",
+    "status": "soon",
+    "statusLabel": "12/31 수령 시작",
+    "chars": [
+      "헬로키티",
+      "한교동"
+    ],
+    "url": "https://www.tmoney.co.kr/aeb/cmnctn/news/readNewsView.dev?bdSeqNo=4510",
+    "img": "https://www.tmoney.co.kr/aeb/common/common/readImgInfCmd.dev?seqNo=00000000000000011597",
+    "credit": "© 티머니 / © SANRIO",
+    "summary": "> **핵심:** ==세븐일레븐 앱 단독 사전예약== · 12/16 마감 → **12/31부터 수령**\n\n### 🎫 상품 정보\n• 산리오캐릭터즈 쉐이커키링 티머니 2종(헬로키티·한교동) · 각 **16,000원**\n• 투명 아크릴 키링 안에 스케이트보드·탄산음료·캐릭터 아이콘 등 **파츠 5개**가 움직이는 액세서리형 교통카드\n• 일반 교통카드보다 작아 가방·파우치에 걸 수 있어요\n\n### 🛒 예약·수령\n• 12/7~12/16 세븐일레븐 앱에서만 사전예약 · 12/31부터 예약 매장 수령\n\n⚠️ **한정 수량이며 수령 매장을 잘못 고르면 변경이 어려워요.**"
+  },
+  {
+    "id": "gs25_stained",
+    "country": "KR",
+    "tag": "편의점",
+    "isNew": false,
+    "title": "산리오캐릭터즈 스테인드글라스 티머니카드 5종",
+    "date": "2026-11-30 GS25 판매 개시",
+    "price": "각 5,000원",
+    "status": "open",
+    "statusLabel": "판매중 (GS25)",
+    "chars": [
+      "헬로키티",
+      "쿠로미",
+      "시나모롤",
+      "폼폼푸린",
+      "포차코"
+    ],
+    "url": "https://www.tmoney.co.kr/aeb/cmnctn/news/readNewsView.dev;?bdSeqNo=4451",
+    "img": "https://www.tmoney.co.kr/aeb/common/common/readImgInfCmd.dev?seqNo=00000000000000011551",
+    "credit": "© 티머니 / © SANRIO",
+    "summary": "> **핵심:** ==GS25에서 장당 5,000원== — 스테인드글라스 디자인 5종\n\n### 💳 구성\n• 헬로키티 · 쿠로미 · 시나모롤 · 폼폼푸린 · 포차코 5종\n• 알록달록한 색유리 조각을 이어 붙인 스테인드글라스 패턴\n• 카드 뒷면에 각 캐릭터의 뒷모습 실루엣\n\n### 🛒 구매처\n• 11.30부터 전국 GS25\n\n⚠️ **매장별 재고는 확인이 필요해요.**"
+  },
+  {
+    "id": "cu_lalala",
+    "country": "KR",
+    "tag": "편의점",
+    "isNew": false,
+    "title": "CU 산리오랄랄라캔디",
+    "date": "2026-12-07 출시",
+    "price": "2,000원",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "헬로키티",
+      "마이멜로디",
+      "쿠로미",
+      "시나모롤",
+      "폼폼푸린",
+      "포차코"
+    ],
+    "url": "https://cu.bgfretail.com/product/view.do?category=product&gdIdx=28978",
+    "img": "https://new.ssalmukstar.com/img/cu-28978.jpg",
+    "credit": "© BGF리테일(CU) / © SANRIO",
+    "summary": "> **핵심:** ==12월 7일 CU 출시== · 2,000원 산리오캐릭터즈 캔디\n\n### 🍬 상품 정보\n• CU 산리오랄랄라캔디 · **2,000원**\n• 산리오캐릭터즈 캐릭터 캔디\n• 같은 날 포켓몬랄랄라캔디도 신상품으로 나왔어요\n\n### 🛒 구매처\n• 전국 CU 매장\n\n⚠️ **점포별 입고 상황은 다를 수 있어요.**"
+  },
+  {
+    "id": "cu_starjelly",
+    "country": "KR",
+    "tag": "편의점",
+    "isNew": false,
+    "title": "서주 산리오별빛젤리 42g (산리오캐릭터즈 야광 띠부씰)",
+    "date": "2026-10-29 출시 · 12월 2+1 행사",
+    "price": "2,500원 (2+1 시 개당 약 1,670원)",
+    "status": "open",
+    "statusLabel": "판매중(2+1 ~12/31)",
+    "chars": [
+      "헬로키티",
+      "마이멜로디",
+      "쿠로미",
+      "시나모롤",
+      "폼폼푸린",
+      "포차코"
+    ],
+    "url": "https://pyeondogam.com/p/1485/",
+    "img": "https://pyeondogam.com/og/p/1485.jpg",
+    "credit": "© 편의점도감 / © 서주",
+    "summary": "> **핵심:** ==편의점 4사 2+1 (~12/31)== — 야광 띠부씰 20종 + 시크릿 5종\n\n### 🍬 상품 정보\n• 서주 산리오별빛젤리 42g · **2,500원**\n• 별과 달 모양의 말랑쫀득한 젤리 · 산리오 캐릭터 야광 띠부씰 20종 + 시크릿 5종\n• 12.1~12.31 CU·GS25·세븐일레븐·이마트24 2+1 행사(개당 약 1,670원)\n\n⚠️ **행사·재고는 매장마다 다를 수 있어요.**"
+  },
+  {
+    "id": "cu_ricecracker",
+    "country": "KR",
+    "tag": "편의점",
+    "isNew": false,
+    "title": "미스티 산리오달콤쌀과자 (6개입 70g / 20개입 250g)",
+    "date": "2026-10-29 출시 · 12월 2+1 행사",
+    "price": "2,800원 (2+1 시 개당 약 1,870원)",
+    "status": "open",
+    "statusLabel": "판매중(2+1 ~12/31)",
+    "chars": [
+      "헬로키티",
+      "마이멜로디",
+      "쿠로미",
+      "시나모롤",
+      "폼폼푸린"
+    ],
+    "url": "https://pyeondogam.com/p/1470/",
+    "img": "https://pyeondogam.com/og/p/1470.jpg",
+    "credit": "© 편의점도감 / © 미스티",
+    "summary": "> **핵심:** ==CU 2+1 (~12/31)== — 산리오캐릭터즈 달콤쌀과자\n\n### 🍘 상품 정보\n• 미스티 산리오달콤쌀과자 · **2,800원**\n• 6개입(70g) · 20개입(250g) 두 가지 구성\n• 12.1~12.31 CU 2+1 행사(개당 약 1,870원)\n\n⚠️ **행사·재고는 매장마다 다를 수 있어요.**"
+  },
+  {
+    "id": "lawson_wappen",
+    "country": "JP",
+    "tag": "편의점",
+    "isNew": false,
+    "title": "로손 HELLO KITTY 시트&아이론 와펜 (전 6종)",
+    "date": "2026-12-21~ 순차 발매",
+    "price": "각 726엔 (세금 포함)",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "헬로키티"
+    ],
+    "url": "https://www.lawson.co.jp/lab/entertainment/art/20261215_bookkitty.html",
+    "img": "https://www.lawson.co.jp/lab/entertainment/art/__icsFiles/afieldfile/2026/12/14/20261215_book_kitty_g_2.jpg",
+    "credit": "© LAWSON / © SANRIO",
+    "summary": "> **핵심:** ==로손 매장에서 12월 21일부터== — 전 6종 각 726엔\n\n### 🧵 상품 정보\n• 「HELLO KITTY」シール&アイロンワッペン 全6種 — 우동·게·카레·크레페·도시락·교자\n• 점원 모습의 헬로키티 + 헬로키티 모티프 음식이 와펜으로\n• 펠트×자수 · **아이론 접착과 시트 접착 겸용**\n\n### 🛒 구매처\n• 전국 로손 점포 (점포별 발매일·시간 상이, 없어질 때까지)\n\n⚠️ **재고 문의는 매장 전화 대신 매장 방문으로 확인하세요.**"
+  },
+  {
+    "id": "cvs_charm",
+    "country": "JP",
+    "tag": "편의점",
+    "isNew": false,
+    "title": "산리오캐릭터즈 오마모리풍 참 (편의점 한정 전 8종)",
+    "date": "2026-12-19~ 순차 발매",
+    "price": "각 792엔 (세금 포함)",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "헬로키티",
+      "쿠로미",
+      "시나모롤",
+      "폼폼푸린",
+      "우사하나",
+      "마이멜로디",
+      "포차코",
+      "케로케로케로피"
+    ],
+    "url": "https://www.sanrio.co.jp/news/goods/mx-cvs-charm-20261218/",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/mx-cvs-charm-20261218-main-1120x630.jpg",
+    "credit": "© SANRIO",
+    "summary": "> **핵심:** ==편의점 한정 8종== · 12월 19일부터 순차 · 각 792엔\n\n### 🎐 구성\n• 헬로키티·크로미·시나모롤·폼폼푸린·우사하나·마이멜로디·포차코·케로케로케로피 8종\n• 포부·소원을 적는 **미니 플레이트** 포함 — 나만의 오마모리처럼 커스터마이즈\n\n### 🛒 구매처\n• 전국 패밀리마트·로손·미니스톱·데일리야마자키\n\n⚠️ **취급 없는 점포도 있어요.** [공식] @sanrio_news https://x.com/sanrio_news/status/2133834703346254281"
+  },
+  {
+    "id": "fam_potato",
+    "country": "JP",
+    "tag": "편의점",
+    "isNew": false,
+    "title": "패밀리마트 산리오캐릭터즈 응원 포테토스틱 (전 26종)",
+    "date": "2026-12-21 오후~ 순차",
+    "price": "181엔 (세금 포함)",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "헬로키티",
+      "마이멜로디",
+      "쿠로미",
+      "시나모롤",
+      "폼폼푸린",
+      "포차코",
+      "턱시도샘",
+      "배드바츠마루",
+      "한교동"
+    ],
+    "url": "https://www.family.co.jp/goods/charakuji/4754145.html",
+    "img": "https://www.family.co.jp/content/dam/family/goods/4754145.jpg",
+    "credit": "© FamilyMart / © SANRIO",
+    "summary": "> **핵심:** ==12월 21일 오후부터== — 응원 스티커 26종 랜덤 1장\n\n### 🥔 상품 정보\n• 산리오캐릭터즈 きみをおうえん!ポテトスティック · **181엔(세금 포함)**\n• 버터간장맛 포테토스틱 32g\n• 로제트·상장 모양 등 입체 응원 스티커 전 26종 중 랜덤 1장\n\n### 🛒 구매처\n• 전국 패밀리마트\n\n⚠️ **지역·점포별 취급 차이 있음.**"
+  },
+  {
+    "id": "fam_love",
+    "country": "JP",
+    "tag": "편의점",
+    "isNew": false,
+    "title": "패밀리마트 시나모롤 =LOVE 리스트밴드 키홀더 (랜덤 전 10종)",
+    "date": "2026-12-17 10:00~ 순차",
+    "price": "1,210엔 (세금 포함)",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "시나모롤"
+    ],
+    "url": "https://www.family.co.jp/goods/charakuji/6391652.html",
+    "img": "https://www.family.co.jp/content/dam/family/goods/6391652.jpg",
+    "credit": "© FamilyMart / © SANRIO",
+    "summary": "> **핵심:** ==12월 17일 10시부터== — =LOVE 멤버 컬러 리스트밴드 10종\n\n### 🎀 상품 정보\n• シナモロール =LOVE リストバンドキーホルダー · **1,210엔**\n• 랜덤 전 10종 · 약 H65×W160mm · 폴리에스터\n• 멤버 컬러 장식 + 시나모롤 얼굴·폭신한 촉감\n\n### 🛒 구매처\n• 전국 패밀리마트\n\n⚠️ **그림 선택 불가(랜덤) · 예약·보관 판매 없음.**"
+  },
+  {
+    "id": "fam_jewel",
+    "country": "JP",
+    "tag": "편의점",
+    "isNew": false,
+    "title": "패밀리마트 슬라이드캔 산리오캐릭터즈 버스주얼 컬렉션 (전 12종)",
+    "date": "2026-12-21 오후~ 순차",
+    "price": "275엔 (세금 포함)",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "헬로키티",
+      "마이멜로디",
+      "쿠로미",
+      "시나모롤",
+      "폼폼푸린"
+    ],
+    "url": "https://www.family.co.jp/goods/charakuji/4791508.html",
+    "img": "https://www.family.co.jp/content/dam/family/goods/4791508.jpg",
+    "credit": "© FamilyMart / © SANRIO",
+    "summary": "> **핵심:** ==12월 21일 오후부터== — 탄생석 콘셉트 전 12종\n\n### 💎 상품 정보\n• すらいどきゃん サンリオキャラクターズ バースジュエルコレクション · **275엔**\n• 탄생석을 이미지한 오리지널 일러스트 · 반짝이는 드레스업 디자인\n• 전 12종\n\n### 🛒 구매처\n• 전국 패밀리마트\n\n⚠️ **점포별 발매일·시간 상이.**"
+  },
+  {
+    "id": "fam_idol",
+    "country": "JP",
+    "tag": "편의점",
+    "isNew": false,
+    "title": "패밀리마트 산리오캐릭터즈 키미니꿈중☆아이돌 오마모리풍 키홀더 (전 10종)",
+    "date": "2026-12-14~ 순차",
+    "price": "385엔 (세금 포함)",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "헬로키티",
+      "마이멜로디",
+      "쿠로미",
+      "폼폼푸린",
+      "시나모롤",
+      "포차코",
+      "턱시도샘",
+      "배드바츠마루",
+      "한교동",
+      "케로케로케로피"
+    ],
+    "url": "https://www.family.co.jp/goods/charakuji/4792123.html",
+    "img": "https://www.family.co.jp/content/dam/family/goods/4792123.jpg",
+    "credit": "© FamilyMart / © SANRIO",
+    "summary": "> **핵심:** ==전 10종 랜덤== · 385엔 아크릴 오마모리풍 키홀더\n\n### 🪭 상품 정보\n• サンリオキャラクターズキミに夢中☆アイドルのお守り風キーホルダー · **385엔**\n• 레이스 모티프의 클리어 아크릴 · 캐릭터 일러스트 대지 동봉\n• 헬로키티·마이멜로디·크로미·폼폼푸린·시나모롤·포차코·턱시도샘·배드바츠마루·한교동·펙클&케로피\n\n⚠️ **그림 랜덤 · 점포별 발매일 상이.**"
+  },
+  {
+    "id": "seven_eto",
+    "country": "JP",
+    "tag": "편의점",
+    "isNew": false,
+    "title": "세븐일레븐(JP) 한정 하로키티 간지 마스코트 未",
+    "date": "2026-12-11~ 순차",
+    "price": "1,210엔 (세금 포함)",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "헬로키티"
+    ],
+    "url": "https://media.on-gacha.com/seven-eleven-hello-kitty-eto-mascot-hitsuji/",
+    "img": "https://media.on-gacha.com/wp-content/uploads/2026/12/seven-eleven-hello-kitty-eto-mascot-hitsuji-main-767x630.webp",
+    "credit": "© オンガチャ / © SEVEN-ELEVEN",
+    "summary": "> **핵심:** ==세븐일레븐 한정== — 2027년 未(양) 모자 헬로키티 1,210엔\n\n### 🐑 상품 정보\n• ハローキティ 干支マスコット 未 · **1,210엔**\n• 복슬복슬 양 탈 + 분홍 리본 · 볼체인으로 가방에 부착\n• 2018년 술띠부터 이어지는 세븐일레븐 오리지널 간지 시리즈\n\n### 🛒 구매처\n• 취급 세븐일레븐 점포 (점포별 발매일 상이, 없어질 때까지)\n\n⚠️ **수량 한정.**"
+  },
+  {
+    "id": "seven_temari",
+    "country": "JP",
+    "tag": "편의점",
+    "isNew": false,
+    "title": "세븐일레븐(JP) 한정 산리오캐릭터즈 하루핸디마리 마스코트 (전 4종)",
+    "date": "2026-12-17~ 순차",
+    "price": "각 1,210엔 (세금 포함)",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "시나모롤",
+      "헬로키티",
+      "폼폼푸린",
+      "쿠로미"
+    ],
+    "url": "https://media.on-gacha.com/seven-eleven-sanrio-happy-temari-mascot/",
+    "img": "https://media.on-gacha.com/wp-content/uploads/2026/12/seven-eleven-sanrio-happy-temari-mascot-lineup-800x630.webp",
+    "credit": "© オンガチャ / © SEVEN-ELEVEN",
+    "summary": "> **핵심:** ==세븐일레븐 한정 4종== · 지리멘 손毬 인형 마스코트 약 12cm\n\n### 🎍 구성\n• 시나모롤 · 헬로키티 · 폼폼푸린 · 크로미 전 4종 (중身 선택 가능)\n• 「福」 글자와 꽃무늬 손毬 · 목가리개 끈 장식\n• 각 **1,210엔**\n\n⚠️ **점포별 발매일·시간 상이 · 없어질 때까지.**"
+  },
+  {
+    "id": "lawson_kuji",
+    "country": "JP",
+    "tag": "당리쿠지",
+    "isNew": false,
+    "title": "로손 Happyくじ Sanrio characters Holiday Collection 2026",
+    "date": "2026-12-04~ 순차",
+    "price": "1회 880엔 (세금 포함)",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "헬로키티",
+      "쿠로미",
+      "시나모롤",
+      "마이스위트피아노",
+      "위시미멜"
+    ],
+    "url": "https://www.lawson.co.jp/lab/entertainment/art/20261124_kujisanrio.html",
+    "img": "https://www.lawson.co.jp/lab/entertainment/art/__icsFiles/afieldfile/2026/11/24/20261124_kuji_sanrio_g2.jpg",
+    "credit": "© LAWSON / © SANRIO",
+    "summary": "> **핵심:** ==1회 880엔== — 발레코어 의상 10캐릭터 Happyくじ\n\n### 🎁 구성\n• 특상 BIG 크로미 누들 · Last상 BIG 헬로키티 누들\n• A상 피규어 전 10종 · B상 누들 참 전 5종 · C상 퍼 포셋 전 2종\n• D상 펄 스트랩 · E상 새틴 포치 · F상 액세서리 트레이 · G상 리본 참 · H상 라바 코레션 · I상 캔뱃지 세트 · J상 미니파일&스티커\n\n### 🛒 구매처\n• 전국 패밀리마트·로손·로손스토어100·미니스톱·서점·홀비숍 등\n\n⚠️ **점포별 취급 차이 · 소진 시 종료.**"
+  },
+  {
+    "id": "avail_fuku",
+    "country": "JP",
+    "tag": "복주머니",
+    "isNew": false,
+    "title": "아베일 × 산리오캐릭터즈 2027 복주머니 (잡화 4점 세트 외)",
+    "date": "2026-12-19 매장 판매 (온라인 선행 12-01)",
+    "price": "각 3,300엔 (잡화 4점 세트)",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "헬로키티",
+      "시나모롤",
+      "폼폼푸린",
+      "한교동",
+      "마이스위트피아노"
+    ],
+    "url": "https://www.sanrio.co.jp/news/goods/mx-avail-20261125/",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/11/mx-avail-20261125-main-1-1120x630.jpg",
+    "credit": "© SANRIO",
+    "summary": "> **핵심:** ==12월 19일 매장 판매== — 온라인 선행은 12/1부터\n\n### 🧧 라인업\n• 잡화 복주머니 4점 세트 전 5종(헬로키티·시나모롤·폼폼푸린·한교동·마이스위트피아노) · 각 **3,300엔** · 내용 공통(가방·미니 토트·포치·코인케이스)\n• 레이디스(아파렐 6점 세트)·멘즈 삭스 세트 등 다양한 복주머니\n\n### 🛒 구매처\n• 아베일 점포 · 공식 온라인 스토어 '시마무라파크'\n\n⚠️ **온라인 선행은 소진 시 종료 · 점수 제한 있음.** [공식] @sanrio_news https://x.com/sanrio_news/status/2125469582068793769"
+  },
+  {
+    "id": "shimamura_fuku",
+    "country": "JP",
+    "tag": "복주머니",
+    "isNew": false,
+    "title": "시마무라 헬로키티·크로미 레이디스 6점 세트 복주머니",
+    "date": "2026-12-16~",
+    "price": "각 3,300엔 (세금 포함)",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "헬로키티",
+      "쿠로미"
+    ],
+    "url": "https://www.sanrio.co.jp/news/goods/kt-ku-shimamura-20261214/",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/kt-ku-shimamura-20261214-main-1-1120x630.jpg",
+    "credit": "© SANRIO",
+    "summary": "> **핵심:** ==12월 16일부터 전국 시마무라== — 헬로키티·크로미 6점 세트\n\n### 🧧 상품 정보\n• 레이디스 6점 세트 복주머니 전 2종(헬로키티·크로미)\n• 사이즈 M/L/LL/3L/4L · 각 **3,300엔(세금 포함)**\n\n### 🛒 구매처\n• 전국 시마무라 점포\n\n⚠️ **소진 시 종료.** [공식] @sanrio_news https://x.com/sanrio_news/status/2132354943000727862"
+  },
+  {
+    "id": "brilmy_kitty6",
+    "country": "JP",
+    "tag": "콜라보",
+    "isNew": false,
+    "title": "BRILMY × 헬로키티 6차 체크 포치·립 참 4종",
+    "date": "2026-12-18 발매 · 팝업 12-18~25",
+    "price": "3,289~4,488엔 (세금 포함)",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "헬로키티",
+      "타이니참"
+    ],
+    "url": "https://dtimes.jp/post-1502581/",
+    "img": "https://dtimes.jp/wp-content/uploads/2026/12/dtimes-engine-b483e1aecfe58d482d03cc6457fd58db-20261215-df787f.jpg",
+    "credit": "© Dtimes / © 宝島社",
+    "summary": "> **핵심:** ==시리즈 첫 총무늬 체크== — 12월 18일 발매 + 루미네에스트 신주쿠 팝업\n\n### 👜 라인업\n• 코스메 포치(레드체크) 4,488엔 — 팝업 한정, 리본은 헤어클립으로 분리 가능\n• 코스메 포치(헬로키티 체크) 4,378엔 · 미니 포치(타이니참 체크) 3,289엔 · 립 참 3,740엔\n\n### 🎪 팝업\n• BRILMY POP-UP STORE 2026: 루미네에스트 신주쿠 1F 남쪽 에스컬레이터 앞 · 12.18~12.25 · 18~19일은 정리권제\n\n### 🛒 구매처\n• 세븐넷쇼핑·세븐일레븐·BRILMY ONLINE STORE (레드체크 포치는 팝업 한정)\n\n⚠️ **재고 소진 시 종료.**"
+  },
+  {
+    "id": "heralcony_kitty",
+    "country": "JP",
+    "tag": "콜라보",
+    "isNew": false,
+    "title": "HERALBONY × 헬로키티 롱슬리브 후디·T셔츠",
+    "date": "2026-12-18~ 기간 한정 순차",
+    "price": "가격 미확인",
+    "status": "open",
+    "statusLabel": "판매중(순차)",
+    "chars": [
+      "헬로키티"
+    ],
+    "url": "https://prtimes.jp/main/html/rd/p/000000646.000039365.html",
+    "img": "https://prcdn.freetls.fastly.net/release_image/39365/646/39365-646-0017144eb8cf2a9c3e3926c0e356ce82-1484x1104.png?format=jpeg&auto=webp&fit=bounds&width=1200&height=630",
+    "credit": "© HERALBONY / © SANRIO",
+    "summary": "> **핵심:** ==12월 18일부터 기간 한정== — 작가 工藤みど리 《無題(青)》 × 헬로키티\n\n### 👕 상품 정보\n• 롱슬리브 후디 · T셔츠 2종 (가격은 공식 발표에 미표기)\n• 헤랄보니 계약 작가 工藤みど리의 《無題(青)》와 헬로키티의 콜라보\n• 산리오 퓨로랜드 인클루시브·테마파크 공동 프로젝트의 일환\n\n⚠️ **판매처·가격은 공식 페이지에서 확인이 필요해요.**"
+  },
+  {
+    "id": "winter_angel",
+    "country": "JP",
+    "tag": "마스코트",
+    "isNew": false,
+    "title": "산리오캐릭터즈 윈터 엔젤 디자인 시리즈 마스코트 홀더 (전 5종)",
+    "date": "2026-12-17 10:00 발매",
+    "price": "각 2,497엔 (세금 포함)",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "헬로키티",
+      "마이멜로디",
+      "쿠로미",
+      "시나모롤",
+      "폼폼푸린"
+    ],
+    "url": "https://www.sanrio.co.jp/news/goods/mx-winter-angel-202612/",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/kv-goods-mx-winter-angel-202612-1120x630.jpg",
+    "credit": "© SANRIO",
+    "summary": "> **핵심:** ==12월 17일 10시 발매== — 천사 날개·눈결정 윈터 엔젤\n\n### 👼 라인업\n• 마스코트 홀더 전 5종 · 각 **2,497엔** · 키홀더 전 5종 각 1,793엔\n• 파우치 1,980엔 · 숄더백 3,300엔 · 에코백 1,496엔 · 빅 타월 3,300엔\n• 씰 693엔 · 시크릿 미니 미러 전 8종 990엔\n\n### 🛒 구매처\n• 산리오 직영점·백화점 산리오 코너·산리오 온라인 숍\n\n⚠️ **오키나와는 항공편 지연으로 발매 연기 · 일부 점포 제외.**"
+  },
+  {
+    "id": "kiddy_etoile",
+    "country": "JP",
+    "tag": "콜라보",
+    "isNew": false,
+    "title": "키디랜드 × 에투알 에 그리오트 'PARTY DECORATING' 누들·참 등",
+    "date": "2026-12-18~ (키디랜드 24개 점포)",
+    "price": "660~3,960엔 (세금 포함)",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "헬로키티"
+    ],
+    "url": "https://www.kiddyland.co.jp/event/kitty_etoile/",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/11/kt-etoile%E2%80%90et%E2%80%90griotte-20261125-main-1120x630.jpg",
+    "credit": "© KIDDY LAND / © SANRIO",
+    "summary": "> **핵심:** ==12월 18일~ 키디랜드 24개 점포== — 파티 꾸미기는 헬로키티\n\n### 🎀 라인업\n• 누들(S) 3,960엔 · 페어 마스코트 3,630엔 · 클리어 포치 3,080엔 · 빈즈 참 2,750엔\n• 페어 아크릴 키 1,650엔 · 쿨리어 세트 1,870엔 · 플레이트 3,630엔 · 서모 보틀 3,520엔\n• 하트 캔뱃지 660엔 · 아크릴 마커 참 990엔 · 클리어 카라비나 1,320엔\n\n### 🛒 구매처\n• 키디랜드 24개 점포 · 하라주쿠 키디랜드 온라인 선행예약 12.14 12:00~\n\n⚠️ **점포별 취급 상품 차이 있음.**"
+  },
+  {
+    "id": "donki_aimys",
+    "country": "JP",
+    "tag": "콜라보",
+    "isNew": false,
+    "title": "Aimy's Room × 헬로키티 룸웨어 (돈키호테 한정)",
+    "date": "2026-11-28~ (돈키호테 전국 점포)",
+    "price": "2,199~5,499엔 (세금 포함)",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "헬로키티"
+    ],
+    "url": "https://prtimes.jp/main/html/rd/p/000000069.000065127.html",
+    "img": "https://prcdn.freetls.fastly.net/release_image/65127/69/65127-69-2df8880fe9ba5e769b945f50a6b81006-1600x1600.jpg?format=jpeg&auto=webp&fit=bounds&width=1200&height=630",
+    "credit": "© 瀧定 / © SANRIO",
+    "summary": "> **핵심:** ==돈키호테 한정== — 보아 소재 + 반짝이 리본 헬로키티 룸웨어\n\n### 🧸 라인업\n• 보아 상하 세트 5,499엔 (라벤더·아이보리·핑크 / M·L)\n• 보더 파카 4,399엔 · 보더 롱팬츠 3,299엔 · 보더 쇼트팬츠 2,199엔\n\n### 🛒 구매처\n• 전국 돈키호테 점포(일부 제외)\n\n⚠️ **가격은 2026-12-07 프레스 기준.**"
+  },
+  {
+    "id": "tabekko",
+    "country": "JP",
+    "tag": "콜라보",
+    "isNew": false,
+    "title": "다부치교 동물 × 산리오캐릭터즈 마스코트·미니어처 (전 10종~)",
+    "date": "2026-12-22 판매중 · 2027-01-08~ 매장 순차",
+    "price": "1,430~3,520엔 (세금 포함)",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "헬로키티"
+    ],
+    "url": "https://www.sanrio.co.jp/news/goods/mx-tbs-tabekko-20261222/",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/mx-tbs-20261222-main-1120x630.png",
+    "credit": "© SANRIO",
+    "summary": "> **핵심:** ==아니마루!에서 판매 중== — 2027년 1월 8일부터 TBS스토어·TOHO시네마즈\n\n### 🦁 라인업\n• 스타일업 마스코트 라이온군×헬로키티 **3,520엔**\n• 미니어처 피규어 컬렉션 전 10종 각 1,650엔 (BOX 16,500엔)\n• 착용형 마스코트 미러 전 10종 각 1,430엔\n\n### 🛒 구매처\n• TBS·MBS 애니 공식 온라인 스토어 「아니마루!」 판매 중\n• 2027.1.8~ TBS스토어(도쿄) · 전국 TOHO시네마즈 순차\n\n⚠️ **일부 TOHO시네마즈 지점 제외.** [공식] @sanrio_news https://x.com/sanrio_news/status/2135269150801187083"
+  },
+  {
+    "id": "peko_stationery",
+    "country": "JP",
+    "tag": "문구",
+    "isNew": false,
+    "title": "페코짱 × 산리오캐릭터즈 스테이셔너리 전 10종",
+    "date": "2026-12-22 판매중",
+    "price": "374~825엔 (세금 포함)",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "헬로키티",
+      "마이멜로디",
+      "쿠로미",
+      "시나모롤",
+      "폼폼푸린"
+    ],
+    "url": "https://www.sanrio.co.jp/news/goods/mx-furukawashiko-peko-20261222/",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/mx-fijiya-peko-20261222-main-1120x630.jpg",
+    "credit": "© SANRIO",
+    "summary": "> **핵심:** ==판매 중== — 후루카와시키 페코짱 × 산리오 전 10종\n\n### ✉️ 라인업\n• 소에부미센 440엔 · 레터세트 495엔 · 메모패드 495엔 · 투명 다이컷 부전 550엔\n• 화풍 플레이크 씰 440엔 · 투명 씰 시트 374엔 · 박압 클리어 카드 440엔\n• A5 클리어 파일 2매 세트 440엔 · 볼체인 아크릴 키홀더 660엔 · B6 링노트 825엔\n\n### 🛒 구매처\n• 전국 소매점·서점·후루카와시키 공식 온라인 숍\n\n⚠️ **일부 점포 취급 차이.** [공식] @sanrio_news https://x.com/sanrio_news/status/2135254049306083588"
+  },
+  {
+    "id": "pochibi",
+    "country": "JP",
+    "tag": "파우치",
+    "isNew": false,
+    "title": "POCHIBI 실리콘 가마구치 파우치 산리오 신작 (전 4종)",
+    "date": "2026-12월 4주차~ 순차",
+    "price": "각 1,815엔 (세금 포함)",
+    "status": "soon",
+    "statusLabel": "발매예정",
+    "chars": [
+      "헬로키티",
+      "마론크림",
+      "코로코로크린",
+      "하나마루오바케"
+    ],
+    "url": "https://www.sanrio.co.jp/news/goods/mx-pgdesign-pochibi-20261221/",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/mx-pgdesign-pochibi-20261221-main-1-1120x630.jpg",
+    "credit": "© SANRIO",
+    "summary": "> **핵심:** ==12월 4주차부터== — 실리콘 가마구치 파우치 전 4종\n\n### 👛 상품 정보\n• 헬로키티 · 마론크림 · 코로코로크린 · 하나마루오바케 4종\n• 크기 약 81×80×43mm · 실리콘·SUS\n• 각 **1,815엔(세금 포함)**\n\n### 🛒 구매처\n• p+g design 공식 온라인 스토어 등\n\n⚠️ **순차 발매.** [공식] @sanrio_news https://x.com/sanrio_news/status/2134876561149239510"
+  },
+  {
+    "id": "dinty_kuromi",
+    "country": "JP",
+    "tag": "콜라보",
+    "isNew": false,
+    "title": "Dinty × 크로미 속눈썹 마스카라 (돈키호테 계열 한정, 전 2종)",
+    "date": "2026-12-22 판매중",
+    "price": "각 1,364엔 (세금 포함)",
+    "status": "open",
+    "statusLabel": "판매중",
+    "chars": [
+      "쿠로미"
+    ],
+    "url": "https://www.sanrio.co.jp/news/goods/ku-dinty-eyelash-20261222/",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/ku-dinty-eyelash-20261222-main-1120x630.jpg",
+    "credit": "© SANRIO",
+    "summary": "> **핵심:** ==돈키호테 계열 한정== — Dinty와 크로미 첫 콜라보\n\n### 💄 상품 정보\n• 「속감 카와이 시리즈」 전 2종: No.901 KAWAII SWEET · No.902 TWINKLE DEVIL\n• 각 **1,364엔** · 3페어입 + 미니 글루\n• 아이돌급 속감 속눈썹 연출\n\n### 🛒 구매처\n• 돈키호테 계열 점포(일부 제외) · 수량 한정\n\n⚠️ **취급 없는 점포 있음.** [공식] @sanrio_news https://x.com/sanrio_news/status/2135223852833935606"
   }
 ];
 
@@ -2280,6 +3392,11 @@
     "id": "콜라보",
     "ico": "⭐",
     "label": "콜라보"
+  },
+  {
+    "id": "편의점",
+    "ico": "🏪",
+    "label": "편의점"
   }
 ];
   const COUNTRY_LIST = [
@@ -3221,7 +4338,7 @@
 
   let popupCountry = 'ALL', popupStatus = 'ALL';
   function isPopupCafeEvent(ev) {
-    return ['팝업', '전시', '콜라보', '특전'].includes(ev.cat) || /팝업|카페|Cafe|전시|POP UP|POP-UP|스토어|퓨로랜드|하모니랜드/i.test(ev.title + ' ' + ev.desc);
+    return ['팝업', '전시', '콜라보', '특전', '편의점'].includes(ev.cat) || /팝업|카페|Cafe|전시|POP UP|POP-UP|스토어|퓨로랜드|하모니랜드/i.test(ev.title + ' ' + ev.desc);
   }
   function renderPopupView() {
     const cbar = document.getElementById('popupCountryBar');
@@ -3236,6 +4353,7 @@
 
     sbar.innerHTML = [
       ['ALL', '전체'],
+      ['cvs', '🏪 편의점'],
       ['ongoing', '🔥 진행중'],
       ['upcoming', '🚀 다가오는 일정'],
     ].map(([k, lbl]) => `<button class="pill ${popupStatus===k?'active':''}" data-pus="${k}">${lbl}</button>`).join('');
@@ -3247,6 +4365,7 @@
       .filter(ev => popupCountry === 'ALL' || ev.country === popupCountry)
       .filter(ev => {
         if (popupStatus === 'ALL') return true;
+        if (popupStatus === 'cvs') return ev.cat === '편의점';
         const dt = evDayUtc(ev);
         if (popupStatus === 'ongoing') return isEndEvent(ev) ? dt >= today : (dt <= today && (today - dt) <= 14 * DAY);
         if (popupStatus === 'upcoming') return !isEndEvent(ev) && dt >= today;
@@ -3310,6 +4429,28 @@
     }).join('');
   }
 
+  window._openProduct = (id) => {
+    const p = PRODUCTS.find(x => String(x.id) === String(id)); if (!p) return;
+    document.getElementById('productModalTitle').textContent = p.title;
+    document.getElementById('productModalTags').innerHTML =
+      `<span class="badge ${p.country}">${p.country==='KR'?'한국':p.country==='JP'?'일본':'중국'}</span>` +
+      `<span class="badge ${p.status}">${escHtml(p.statusLabel)}</span>` +
+      `<span class="badge tag">${escHtml(p.tag)}</span>` +
+      (p.isNew ? '<span class="badge new">✨ 신규 캐릭터</span>' : '');
+    const link = document.getElementById('productModalLink');
+    link.href = p.url || '#';
+    const media = document.getElementById('productModalMedia');
+    const creditTxt = escHtml(p.credit || '© 출처');
+    if (p.img) {
+      media.innerHTML = `<img src="${escHtml(p.img)}" alt="${escHtml(p.title)}" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="prod-fallback" style="display:none;width:100%;height:100%;">${FAN_FALLBACK_SVG}<span>${escHtml(p.credit || '공식 출처 이미지')}</span></div><span class="pm-credit">${creditTxt}</span>`;
+    } else {
+      media.innerHTML = `<div class="prod-fallback" style="display:flex;width:100%;height:100%;">${FAN_FALLBACK_SVG}<span>${escHtml(p.credit || '공식 출처 이미지')}</span></div><span class="pm-credit">${creditTxt}</span>`;
+    }
+    document.getElementById('productModalSummary').innerHTML = p.summary ? formatPostBody(p.summary) : '';
+    document.getElementById('productModal').classList.add('open');
+    const box = document.getElementById('productModalBox'); if (box) box.scrollTop = 0;
+  };
+
   function renderProducts() {
     document.getElementById('prodCountryBar').innerHTML = ['ALL','KR','JP','CN'].map(c =>
       `<button class="pill ${prodCountry===c?'active':''}" data-pc="${c}">${c==='ALL'?'전체':c==='KR'?'한국':c==='JP'?'일본':'중국'}</button>`
@@ -3332,7 +4473,7 @@
       return;
     }
     grid.innerHTML = arr.map(p => `
-      <article class="prod-card">
+      <article class="prod-card" role="button" tabindex="0" onclick="window._openProduct('${escHtml(p.id)}')" onkeydown="if(event.key==='Enter')window._openProduct('${escHtml(p.id)}')">
         <div class="prod-media">
           ${p.img ? `<img src="${escHtml(p.img)}" alt="${escHtml(p.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />` : ''}
           <div class="prod-fallback" style="${p.img ? '' : 'display:flex;'}">${FAN_FALLBACK_SVG}<span>${escHtml(p.credit || '공식 출처 이미지')}</span></div>
@@ -3350,7 +4491,7 @@
           <div class="prod-date">${escHtml(p.date)}</div>
           <div class="prod-price mono">${escHtml(p.price)}</div>
           <div class="prod-actions">
-            <a class="btn" href="${escHtml(p.url)}" target="_blank" rel="noopener">공식 페이지 ↗</a>
+            <a class="btn" href="${escHtml(p.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">공식 페이지 ↗</a>
           </div>
         </div>
       </article>`).join('');
