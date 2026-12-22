@@ -334,6 +334,64 @@
   .quick-tile.status-week .tile-cnt { background: #2563EB; }
   .tile-cnt.zero { background: #CBD5E1 !important; color: #fff; }
 
+
+  /* Editorial Monthly Magazine Grid for 팝업/카페 */
+  .mag-month-block { margin-bottom: 34px; }
+  .mag-month-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    border-bottom: 1.5px solid #1E293B; padding-bottom: 8px; margin-bottom: 16px;
+  }
+  .mag-month-title { font-size: 20px; font-weight: 900; color: var(--ink); letter-spacing: -0.02em; }
+  .mag-month-count { font-size: 13px; font-weight: 700; color: var(--ink-muted); }
+  .mag-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 18px;
+  }
+  @media (max-width: 900px) { .mag-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .mag-grid { grid-template-columns: 1fr; } }
+  .mag-card {
+    display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit;
+    transition: transform 0.15s;
+  }
+  .mag-card:hover { transform: translateY(-2px); }
+  .mag-thumb {
+    position: relative; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden;
+    background: linear-gradient(135deg, #FFEAF2 0%, #E8F4FE 55%, #F3EEFF 100%);
+    border: 1px solid var(--line);
+  }
+  .mag-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mag-no {
+    position: absolute; top: 8px; left: 8px;
+    background: rgba(255,255,255,0.92); color: #334155;
+    font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 4px;
+    border: 1px solid rgba(15,23,42,0.08); font-variant-numeric: tabular-nums;
+  }
+  .mag-credit {
+    position: absolute; right: 6px; bottom: 6px;
+    background: rgba(15,23,42,0.62); color: #fff;
+    font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 4px;
+    max-width: 85%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .mag-fb {
+    width: 100%; height: 100%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 6px;
+    color: #9D2B5C; font-size: 13px; font-weight: 800; text-align: center; padding: 12px;
+  }
+  .mag-title {
+    font-size: 14.5px; font-weight: 800; line-height: 1.4; color: var(--ink);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .mag-meta {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    font-size: 12px; font-weight: 700; color: var(--ink-muted);
+  }
+  .mag-date { color: #E11D48; font-weight: 800; }
+  .mag-sep { color: #CBD5E1; }
+  .mag-dbadge {
+    margin-left: auto; font-size: 10.5px; font-weight: 800;
+    color: #DB2777; background: #FFF2F8; border: 1px solid #FFD1E3;
+    padding: 1px 6px; border-radius: 999px;
+  }
+
   /* Section Headers */
   .sec-head {
     display: flex; align-items: center; justify-content: space-between;
@@ -758,7 +816,6 @@
       <button class="nav-link" data-goto="popup">팝업/카페</button>
       <button class="nav-link" data-goto="items">신상품</button>
       <button class="nav-link" data-goto="board">커뮤니티<span class="nav-new">N</span></button>
-      <button class="nav-link" data-goto="calc">최근 판매가</button>
     </nav>
 
     <div class="search-wrap">
@@ -799,7 +856,6 @@
       <button class="quick-tile" data-country-jump="JP"><span class="ico-box">🎰</span>일본 가챠</button>
       <button class="quick-tile" data-country-jump="CN"><span class="ico-box">🇨🇳</span>중국 굿즈</button>
       <button class="quick-tile" data-goto="board"><span class="ico-box">💬</span>커뮤니티</button>
-      <button class="quick-tile" data-goto="calc"><span class="ico-box">🧮</span>최근 판매가</button>
     </div>
 
     <!-- Hot Community Board Preview -->
@@ -832,7 +888,7 @@
       <div class="pill-bar" style="margin:0;" id="popupCountryBar"></div>
     </div>
     <div class="pill-bar" id="popupStatusBar"></div>
-    <div class="prod-grid" id="popupGrid"></div>
+    <div id="popupGrid"></div>
   </section>
 
   <!-- PRODUCTS VIEW -->
@@ -915,7 +971,7 @@
   <div class="footer">
     <div class="disclaimer">산리오.zip은 팬이 운영하는 비공식 정보 사이트로, 원작자 및 권리사와 관련이 없습니다. 작품과 캐릭터의 모든 권리는 원작자와 권리사에 있으며, 권리자 요청 시 즉시 수정·삭제합니다.</div>
     산리오.zip (산리오 캐릭터즈 비공식 팬 정보 사이트 v9.0)<br />
-    최근 판매가는 번개장터·메루카리 판매완료 및 공개 시세 기준 참고치이며, 예상 세액은 추정치입니다. 실제 일정·재고·금액은 각 공식 채널과 관세청을 확인하세요.
+    실제 일정·재고·금액은 각 공식 채널과 관세청을 확인하세요.
   </div>
 </main>
 
@@ -1098,7 +1154,9 @@
     "gEnd": "20261227T030000Z",
     "url": "https://www.instagram.com/p/Dflyc_LkkZ5/",
     "urlLabel": "산리오코리아 공식 인스타 ↗",
-    "short": "물음표 상점 마감"
+    "short": "물음표 상점 마감",
+    "img": "https://image.inews24.com/v1/ff910717d75521.jpg",
+    "credit": "© 아이파크몰 / © SANRIO"
   },
   {
     "y": 2026,
@@ -1126,7 +1184,9 @@
     "gEnd": "20261231T030000Z",
     "url": "https://www.starbucks.co.kr/whats_new/campaign_view.do?pro_seq=3626",
     "urlLabel": "스타벅스 코리아 공식 ↗",
-    "short": "스타벅스×키티 마감"
+    "short": "스타벅스×키티 마감",
+    "img": "https://images.shinsegaegroupnewsroom.com/wp-content/uploads/2026/11/NR_Press_Details_07-12.png",
+    "credit": "© Starbucks Korea / © SANRIO"
   },
   {
     "y": 2026,
@@ -1168,7 +1228,9 @@
     "gEnd": "20270103T030000Z",
     "url": "https://www.newswire.co.kr/newsRead.php?no=1049704",
     "urlLabel": "TOP TOY 코리아 보도자료 ↗",
-    "short": "TOP TOY 팝업 마감"
+    "short": "TOP TOY 팝업 마감",
+    "img": "https://file.newswire.co.kr/data/datafile2/thumb_640/2026/12/3552616880_20261216185638_6313678066.jpg",
+    "credit": "© TOP TOY / © SANRIO"
   },
   {
     "y": 2027,
@@ -1182,7 +1244,9 @@
     "gEnd": "20270107T030000Z",
     "url": "https://www.casetify.com/co-lab/hello-kitty-d4",
     "urlLabel": "CASETiFY 공식 ↗",
-    "short": "케이스티파이 마감"
+    "short": "케이스티파이 마감",
+    "img": "https://cdn-stamplib.casetify.com/cms/image/a39c84ceae456a2777374594c28990a4.png",
+    "credit": "© CASETiFY / © SANRIO"
   },
   {
     "y": 2026,
@@ -1238,7 +1302,9 @@
     "gEnd": "20261224T100000Z",
     "url": "https://www.puroland.jp/event-campaign/2026_ts_birthday_live/",
     "urlLabel": "퓨로랜드 공식 ↗",
-    "short": "LTS 생일 라이브"
+    "short": "LTS 생일 라이브",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/12/sub1-goods-ts-starry-flower-field-202612-1.jpg",
+    "credit": "© SANRIO"
   },
   {
     "y": 2026,
@@ -1280,7 +1346,9 @@
     "gEnd": "20261226T020000Z",
     "url": "https://www.puroland.jp/event-campaign/2027_newyear/",
     "urlLabel": "퓨로랜드 공식 ↗",
-    "short": "퓨로랜드 신년"
+    "short": "퓨로랜드 신년",
+    "img": "https://www.puroland.jp/wp-content/uploads/2026/12/goods_2027_newyear_001_a_img1-960x960.jpg",
+    "credit": "© SANRIO / © SANRIO ENTERTAINMENT"
   },
   {
     "y": 2026,
@@ -1308,7 +1376,9 @@
     "gEnd": "20270108T020000Z",
     "url": "https://www.puroland.jp/event-campaign/cinnamoroll25th/",
     "urlLabel": "퓨로랜드 공식 ↗",
-    "short": "시나모롤 25주년"
+    "short": "시나모롤 25주년",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/11/cn-atarikuji-20261210-main.png",
+    "credit": "© SANRIO"
   },
   {
     "y": 2027,
@@ -1322,7 +1392,9 @@
     "gEnd": "20270114T030000Z",
     "url": "https://mymelody.sanrio.co.jp/",
     "urlLabel": "이벤트 공식 사이트 ↗",
-    "short": "마이멜로디 전시"
+    "short": "마이멜로디 전시",
+    "img": "https://www.puroland.jp/wp-content/uploads/2026/12/character_bd_goods_mm_2027_001_img1-960x960.jpg",
+    "credit": "© SANRIO / © SANRIO ENTERTAINMENT"
   },
   {
     "y": 2027,
@@ -2801,8 +2873,7 @@
       "캘린더",
       "팝업/카페",
       "신상품",
-      "커뮤니티",
-      "최근 판매가"
+      "커뮤니티"
     ],
     "searchPh": "산리오 굿즈·일정·게시글 검색",
     "write": "글쓰기",
@@ -2817,8 +2888,7 @@
       "한국 소식",
       "일본 가챠",
       "중국 굿즈",
-      "커뮤니티",
-      "최근 판매가"
+      "커뮤니티"
     ],
     "secHot": "🔥 지금 핫한 게시판",
     "secCal": "📅 산리오 캐릭터즈 굿즈 캘린더",
@@ -2833,8 +2903,7 @@
       "Calendar",
       "Popup/Cafe",
       "New Items",
-      "Community",
-      "Market Price"
+      "Community"
     ],
     "searchPh": "Search Sanrio goods, events, posts",
     "write": "Write",
@@ -2849,8 +2918,7 @@
       "Korea News",
       "Japan Gacha",
       "China Goods",
-      "Community",
-      "Market Price"
+      "Community"
     ],
     "secHot": "🔥 Hot Community",
     "secCal": "📅 Sanrio Characters Goods Calendar",
@@ -2865,8 +2933,7 @@
       "カレンダー",
       "ポップアップ",
       "新商品",
-      "コミュニティ",
-      "最近相場"
+      "コミュニティ"
     ],
     "searchPh": "サンリオ グッズ・日程・投稿を検索",
     "write": "投稿",
@@ -2881,8 +2948,7 @@
       "韓国ニュース",
       "日本ガシャ",
       "中国グッズ",
-      "コミュニティ",
-      "最近相場"
+      "コミュニティ"
     ],
     "secHot": "🔥 注目トピック",
     "secCal": "📅 サンリオキャラクターズ グッズ予定",
@@ -2897,8 +2963,7 @@
       "日历",
       "快闪/咖啡",
       "新品",
-      "社区",
-      "近期成交价"
+      "社区"
     ],
     "searchPh": "搜索三丽鸥周边、日程、帖子",
     "write": "发帖",
@@ -2913,8 +2978,7 @@
       "韩国资讯",
       "日本扭蛋",
       "中国周边",
-      "社区",
-      "近期成交价"
+      "社区"
     ],
     "secHot": "🔥 热门社区",
     "secCal": "📅 三丽鸥角色周边日历",
@@ -3190,30 +3254,60 @@
       })
       .sort((a, b) => evDayUtc(a) - evDayUtc(b));
 
-    grid.innerHTML = arr.length ? arr.map(ev => {
-      const diff = Math.round((evDayUtc(ev) - today) / DAY);
-      const dBadge = isEndEvent(ev)
-        ? (diff === 0 ? '오늘 마감' : diff > 0 ? `마감 D-${diff}` : '종료')
-        : (diff === 0 ? '오늘 시작' : diff > 0 ? `D-${diff}` : '진행중');
-      const dColor = (diff === 0 && isEndEvent(ev)) ? '#DC2626' : (diff > 0 && diff <= 7) ? '#2563EB' : '#DB2777';
-      return `<article class="prod-card" style="padding:16px; gap:8px;">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
-          <div style="display:flex; gap:5px; flex-wrap:wrap;">
-            <span class="ev-tag ${ev.cat}">${ev.cat}</span>
-            <span class="badge ${ev.country}">${ev.country==='KR'?'한국':ev.country==='JP'?'일본':'중국'}</span>
+    if (!arr.length) {
+      grid.innerHTML = `<div style="padding:36px 0; text-align:center; color:var(--ink-muted); font-size:14px;">조건에 맞는 팝업·카페·전시 일정이 없어요.</div>`;
+      return;
+    }
+
+    // Group by Year-Month
+    const groups = new Map();
+    arr.forEach(ev => {
+      const key = `${ev.y}-${ev.m}`;
+      if (!groups.has(key)) groups.set(key, { y: ev.y, m: ev.m, items: [] });
+      groups.get(key).items.push(ev);
+    });
+
+    let seq = 1;
+    grid.innerHTML = [...groups.values()].map(g => {
+      const mLabel = `${g.m + 1}월`;
+      const cards = g.items.map(ev => {
+        const no = String(seq++).padStart(3, '0');
+        const diff = Math.round((evDayUtc(ev) - today) / DAY);
+        const dBadge = isEndEvent(ev)
+          ? (diff === 0 ? '오늘 마감' : diff > 0 ? `마감 D-${diff}` : '종료')
+          : (diff === 0 ? '오늘 시작' : diff > 0 ? `D-${diff}` : '진행중');
+        const fbHtml = `<div class="mag-fb"><span style="font-size:28px;">${ev.cat==='팝업'?'🎪':ev.cat==='전시'?'🎨':ev.cat==='특전'?'🎁':'✨'}</span><span>${ev.short || ev.title}</span></div>`;
+        const thumb = ev.img
+          ? `<img src="${ev.img}" alt="${(ev.title||'').replace(/"/g,'&quot;')}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="mag-fb" style="display:none;"><span style="font-size:28px;">🎀</span><span>${ev.short || ev.title}</span></div>`
+          : fbHtml;
+        const credit = ev.credit ? `<span class="mag-credit">${ev.credit}</span>` : '';
+        const tagOpen = ev.url ? `<a class="mag-card" href="${ev.url}" target="_blank" rel="noopener">` : `<div class="mag-card">`;
+        const tagClose = ev.url ? `</a>` : `</div>`;
+        return `${tagOpen}
+          <div class="mag-thumb">
+            ${thumb}
+            <span class="mag-no">No. ${no}</span>
+            ${credit}
           </div>
-          <span style="font-size:11.5px; font-weight:800; color:${dColor}; background:#FFF5F9; padding:2px 8px; border-radius:999px; border:1px solid #FFD1E3;">${dBadge}</span>
+          <div class="mag-title">${ev.title}</div>
+          <div class="mag-meta">
+            <span class="mag-date">${ev.m+1}.${String(ev.d).padStart(2,'0')}</span>
+            <span class="mag-sep">|</span>
+            <span>${ev.cat}</span>
+            <span class="mag-sep">·</span>
+            <span>${ev.country==='KR'?'한국':ev.country==='JP'?'일본':'중국'}</span>
+            <span class="mag-dbadge">${dBadge}</span>
+          </div>
+        ${tagClose}`;
+      }).join('');
+      return `<div class="mag-month-block">
+        <div class="mag-month-head">
+          <span class="mag-month-title">${mLabel}</span>
+          <span class="mag-month-count">${g.items.length}건</span>
         </div>
-        <div style="font-weight:800; font-size:15px; line-height:1.4; color:var(--ink);">${ev.title}</div>
-        <div style="font-size:12.5px; font-weight:700; color:var(--primary-ink);">${ev.y}.${ev.m+1}.${ev.d}${isEndEvent(ev) ? ' 마감' : ''}</div>
-        <div style="font-size:12.5px; color:var(--ink-sub); line-height:1.5; white-space:pre-line; flex:1;">${ev.desc}</div>
-        <div class="prod-actions">
-          ${ev.url ? `<a class="btn primary" href="${ev.url}" target="_blank" rel="noopener">${ev.urlLabel || '공식 페이지 ↗'}</a>` : ''}
-          <a class="btn" href="${gCalUrl(ev)}" target="_blank" rel="noopener">캘린더</a>
-          <button class="btn" onclick="window._ics(${EVENTS.indexOf(ev)})">.ics</button>
-        </div>
-      </article>`;
-    }).join('') : `<div style="grid-column:1/-1; padding:36px 0; text-align:center; color:var(--ink-muted); font-size:14px;">조건에 맞는 팝업·카페·전시 일정이 없어요.</div>`;
+        <div class="mag-grid">${cards}</div>
+      </div>`;
+    }).join('');
   }
 
   function renderProducts() {
@@ -3257,7 +3351,6 @@
           <div class="prod-price mono">${escHtml(p.price)}</div>
           <div class="prod-actions">
             <a class="btn" href="${escHtml(p.url)}" target="_blank" rel="noopener">공식 페이지 ↗</a>
-            <button class="btn primary" onclick="window._jumpCalc('${escHtml(p.id)}')">시세·관세</button>
           </div>
         </div>
       </article>`).join('');
