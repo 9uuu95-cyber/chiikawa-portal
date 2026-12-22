@@ -671,7 +671,14 @@
     <div class="grid-2">
       <div class="card">
         <h2 class="sec-title" style="margin-bottom:12px;">🧮 플미 · 직구 관부가세 계산기</h2>
-        <div class="pill-bar" id="presetBar"></div>
+        <div class="form-grid" style="margin-bottom:10px;">
+          <div class="field full">
+            <label>상품 검색 · 전체 선택 (신상품 탭 자동 연동)</label>
+            <input id="presetSearch" type="search" placeholder="예: 자전거, 토끼, 미니소, 스트랩..." style="margin-bottom:6px; background:#fff;" />
+            <select id="presetSelect" style="background:#fff; font-weight:700;"></select>
+          </div>
+        </div>
+        <div class="pill-bar" id="presetBar" style="flex-wrap:wrap; overflow-x:visible;"></div>
         <div class="form-grid">
           <div class="field"><label>출시가 (1개 정가)</label><input id="retailInput" type="number" value="3080" /></div>
           <div class="field"><label>국가 / 통화</label>
@@ -797,7 +804,7 @@
     </div>
     <form id="writeForm" class="form-grid">
       <div class="field"><label>분류</label>
-        <select id="wCat"><option>후기</option><option>질문</option><option>양도</option><option>인기</option></select>
+        <select id="wCat"><option>후기</option><option>질문</option><option>인기</option></select>
       </div>
       <div class="field"><label>닉네임</label><input id="wNick" placeholder="예: 우사기덕후" required /></div>
       <div class="field full"><label>제목</label><input id="wTitle" placeholder="제목을 입력하세요" required /></div>
@@ -867,7 +874,6 @@
     { id: 2, cat: '인기', title: '치이카와 마켓 12월 신상 직구 관부가세 안 걸리게 담는 팁', author: '직구요정', board: '일본 마켓', date: '26.12.21', views: 927, likes: 24, content: '물품가 총액 기준 USD $150 넘으면 관부가세 붙으니 합배송 전에 꼭 환율 체크하세요! 포털 플미·관세 탭에서 수량 넣으면 바로 계산됩니다.', comments: [{ n: '쿠리만쥬', t: '꿀팁 감사합니다 ㅠㅠ 항상 헷갈렸어요' }] },
     { id: 3, cat: '질문', title: '중국 미니소 선발매판이랑 한국 정발판 택 차이 있나요?', author: '먼작귀뉴비', board: '중국 미니소', date: '26.12.21', views: 416, likes: 7, content: '가격 차이가 꽤 나길래 직구 고민 중인데, 택 언어 말고 봉제 퀄리티 차이도 있는지 궁금해요!', comments: [] },
     { id: 4, cat: '후기', title: '더현대 클리닉 팝업 다녀왔어요! 대기시간·동선 후기', author: '우사기파워', board: '팝업/행사', date: '26.12.20', views: 1282, likes: 31, content: '사전예약 시간 10분 전에 가니까 깔끔하게 입장했습니다. 포토존 줄이 제일 길어서 먼저 찍고 굿즈 고르는 걸 추천해요.', comments: [{ n: '시사팬', t: '오 동선 팁 유용해요!' }, { n: '랏코', t: '재고 넉넉했나요?' }] },
-    { id: 5, cat: '양도', title: '복의 신 밤만쥬·오카메 마스코트 세트 정가 양도 구합니다', author: '밤만쥬찾아', board: '양도/교환', date: '26.12.19', views: 346, likes: 5, content: '예약판 놓쳐서 구해 봐요! 안전결제 가능하신 분 댓글 주세요.', comments: [] },
   ];
 
   const PRODUCTS = [
@@ -881,10 +887,15 @@
   ];
 
   const PRESETS = [
-    { id: 'kurimanju_set', label: '복의 신 세트', currency: 'JPY', retail: 3080, fx: 9.0, fee: 0, market: 49000, sample: [{ d:'12/18',p:42000 },{ d:'12/19',p:55000 },{ d:'12/20',p:51000 },{ d:'12/21',p:48000 },{ d:'12/22',p:49000 }] },
-    { id: 'chiipla_chiikawa', label: '치이프라 자전거', currency: 'JPY', retail: 1650, fx: 9.0, fee: 0, market: 26000, sample: [{ d:'12/18',p:24000 },{ d:'12/19',p:27000 },{ d:'12/20',p:26500 },{ d:'12/21',p:25500 },{ d:'12/22',p:26000 }] },
-    { id: 'miniso_kr_winter', label: '미니소(한)', currency: 'KRW', retail: 31900, fx: 1, fee: 0, market: 39000, sample: [{ d:'12/18',p:31900 },{ d:'12/19',p:42000 },{ d:'12/20',p:41000 },{ d:'12/21',p:38500 },{ d:'12/22',p:39000 }] },
-    { id: 'miniso_cn_blue', label: '미니소(중)', currency: 'CNY', retail: 79.9, fx: 195, fee: 6000, market: 31900, sample: [{ d:'11/20',p:38000 },{ d:'12/01',p:35000 },{ d:'12/10',p:34000 },{ d:'12/18',p:31900 },{ d:'12/22',p:31900 }] },
+    { id: 'kurimanju_set', label: '[일본] 복의 신 밤만쥬·오카메 마스코트 세트', short: '복의 신 세트', currency: 'JPY', retail: 3080, fx: 9.0, fee: 0, market: 49000, sample: [{ d:'12/18',p:42000 },{ d:'12/19',p:55000 },{ d:'12/20',p:51000 },{ d:'12/21',p:48000 },{ d:'12/22',p:49000 }] },
+    { id: 'usagi_omamori', label: '[일본] 다정해진 토끼와 부적 세트', short: '토끼 부적 세트', currency: 'JPY', retail: 2750, fx: 9.0, fee: 0, market: 44000, sample: [{ d:'12/18',p:39000 },{ d:'12/19',p:47000 },{ d:'12/20',p:45000 },{ d:'12/21',p:43000 },{ d:'12/22',p:44000 }] },
+    { id: 'chiipla_chiikawa', label: '[일본] ChiiPla 치이카와와 자전거', short: '치이카와 자전거', currency: 'JPY', retail: 1650, fx: 9.0, fee: 0, market: 26000, sample: [{ d:'12/18',p:24000 },{ d:'12/19',p:27000 },{ d:'12/20',p:26500 },{ d:'12/21',p:25500 },{ d:'12/22',p:26000 }] },
+    { id: 'chiipla_hachiware', label: '[일본] ChiiPla 가르마와 자전거 (2인승)', short: '가르마 자전거', currency: 'JPY', retail: 1980, fx: 9.0, fee: 0, market: 31000, sample: [{ d:'12/18',p:28000 },{ d:'12/19',p:32500 },{ d:'12/20',p:31500 },{ d:'12/21',p:30500 },{ d:'12/22',p:31000 }] },
+    { id: 'miniso_kr_winter', label: '[한국] 미니소 코리아 <감동의 선물> 인형', short: '미니소(한)', currency: 'KRW', retail: 31900, fx: 1, fee: 0, market: 39000, sample: [{ d:'12/18',p:31900 },{ d:'12/19',p:42000 },{ d:'12/20',p:41000 },{ d:'12/21',p:38500 },{ d:'12/22',p:39000 }] },
+    { id: 'miniso_cn_blue', label: '[중국] 미니소 「礼物奇遇」 겨울 인형', short: '미니소(중)', currency: 'CNY', retail: 79.9, fx: 195, fee: 6000, market: 31900, sample: [{ d:'11/20',p:38000 },{ d:'12/01',p:35000 },{ d:'12/10',p:34000 },{ d:'12/18',p:31900 },{ d:'12/22',p:31900 }] },
+    { id: 'rubber_strap', label: '[일본] 치이카와 러버 스트랩 키링 (1개)', short: '러버 스트랩', currency: 'JPY', retail: 770, fx: 9.0, fee: 0, market: 15000, sample: [{ d:'12/18',p:13000 },{ d:'12/19',p:16500 },{ d:'12/20',p:15500 },{ d:'12/21',p:15000 },{ d:'12/22',p:15000 }] },
+    { id: 'xmas_spirit', label: '[한국] 용산점 크리스마스 정령 마스코트', short: '크리스마스 정령', currency: 'KRW', retail: 22000, fx: 1, fee: 0, market: 38000, sample: [{ d:'12/04',p:22000 },{ d:'12/08',p:42000 },{ d:'12/14',p:40000 },{ d:'12/18',p:39000 },{ d:'12/22',p:38000 }] },
+    { id: 'custom', label: '✏️ 직접 입력 (목록에 없는 상품)', short: '직접 입력', currency: 'JPY', retail: 2000, fx: 9.0, fee: 0, market: 30000, sample: [{ d:'오늘',p:30000 }] },
   ];
 
   const AUTH_ITEMS = [
@@ -911,7 +922,7 @@
     { id: 'JP', ico: '🇯🇵', label: '일본' },
     { id: 'CN', ico: '🇨🇳', label: '중국' },
   ];
-  const BOARD_CATS = ['전체', '베스트', '인기', '질문', '후기', '양도'];
+  const BOARD_CATS = ['전체', '베스트', '인기', '질문', '후기'];
   const CHARS = ['전체', '치이카와', '하치와레', '우사기', '모몽가', '쿠리만쥬', '시사', '랏코', '후루혼야'];
 
   // === STATE ===
@@ -934,10 +945,10 @@
     clearTimeout(toast._id); toast._id = setTimeout(() => t.classList.remove('show'), 2200);
   }
   function loadPosts() {
-    try { const r = localStorage.getItem('chii_v3_posts'); return r ? JSON.parse(r) : DEFAULT_POSTS; } catch { return DEFAULT_POSTS; }
+    try { const r = localStorage.getItem('chii_v4_posts'); return r ? JSON.parse(r) : DEFAULT_POSTS; } catch { return DEFAULT_POSTS; }
   }
   function savePosts(arr) {
-    try { localStorage.setItem('chii_v3_posts', JSON.stringify(arr)); } catch {}
+    try { localStorage.setItem('chii_v4_posts', JSON.stringify(arr)); } catch {}
   }
   let posts = loadPosts();
 
@@ -1242,15 +1253,21 @@
 
   // === CALC ===
   const rIn = document.getElementById('retailInput'), curSel = document.getElementById('currencySelect'), fxIn = document.getElementById('fxInput'), qIn = document.getElementById('qtyInput'), feeIn = document.getElementById('feeInput'), usdIn = document.getElementById('usdFxInput'), mIn = document.getElementById('marketInput');
+  const pSearch = document.getElementById('presetSearch'), pSel = document.getElementById('presetSelect');
+  let presetQuery = '';
   function loadPreset(pid) {
     const p = PRESETS.find(x => x.id === pid) || PRESETS[0];
     activePresetId = p.id; rIn.value = p.retail; curSel.value = p.currency; fxIn.value = p.fx; feeIn.value = p.fee; mIn.value = p.market; qIn.value = 1;
     renderPresets(); calcUpdate(); renderChart();
   }
   function renderPresets() {
-    document.getElementById('presetBar').innerHTML = PRESETS.map(p => `<button class="pill ${p.id===activePresetId?'active':''}" data-pr="${p.id}">${p.label}</button>`).join('');
+    const list = PRESETS.filter(p => p.id === 'custom' || !presetQuery || p.label.toLowerCase().includes(presetQuery) || p.short.toLowerCase().includes(presetQuery));
+    pSel.innerHTML = list.map(p => `<option value="${p.id}" ${p.id===activePresetId?'selected':''}>${p.label}</option>`).join('');
+    document.getElementById('presetBar').innerHTML = list.map(p => `<button class="pill ${p.id===activePresetId?'active':''}" data-pr="${p.id}">${p.short}</button>`).join('');
     document.querySelectorAll('[data-pr]').forEach(b => b.onclick = () => loadPreset(b.dataset.pr));
   }
+  pSearch.addEventListener('input', (e) => { presetQuery = e.target.value.trim().toLowerCase(); renderPresets(); });
+  pSel.addEventListener('change', (e) => loadPreset(e.target.value));
   function calcUpdate() {
     const retailKrw = (parseFloat(rIn.value)||0) * (parseFloat(fxIn.value)||1);
     const total = (parseFloat(mIn.value)||0) + (parseFloat(feeIn.value)||0);
