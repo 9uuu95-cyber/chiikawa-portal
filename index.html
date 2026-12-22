@@ -649,7 +649,7 @@
       <button class="nav-link" data-goto="cal">캘린더</button>
       <button class="nav-link" data-goto="items">신상품</button>
       <button class="nav-link" data-goto="board">커뮤니티<span class="nav-new">N</span></button>
-      <button class="nav-link" data-goto="calc">플미·관세</button>
+      <button class="nav-link" data-goto="calc">최근 판매가</button>
     </nav>
 
     <div class="search-wrap">
@@ -679,7 +679,7 @@
       <button class="quick-tile" data-country-jump="JP"><span class="ico-box">🇯🇵</span>일본 마켓</button>
       <button class="quick-tile" data-country-jump="CN"><span class="ico-box">🇨🇳</span>중국 미니소</button>
       <button class="quick-tile" data-goto="board"><span class="ico-box">💬</span>커뮤니티</button>
-      <button class="quick-tile" data-goto="calc"><span class="ico-box">🧮</span>플미·관세</button>
+      <button class="quick-tile" data-goto="calc"><span class="ico-box">🧮</span>최근 판매가</button>
     </div>
 
     <!-- Hot Community Board Preview -->
@@ -731,7 +731,7 @@
   <section class="view-section" id="view-calc">
     <div class="grid-2">
       <div class="card">
-        <h2 class="sec-title" style="margin-bottom:12px;">🧮 플미 · 직구 관부가세 계산기</h2>
+        <h2 class="sec-title" style="margin-bottom:12px;">🧮 최근 판매가 · 직구 관세</h2>
         <div class="form-grid" style="margin-bottom:10px;">
           <div class="field full">
             <label>상품 검색 · 전체 선택 (신상품 탭 자동 연동)</label>
@@ -896,7 +896,7 @@
   // === DATA ===
   const BANNERS = [
     { theme: 'theme-pink', country: '한국', tag: '예약 마감', ddayTarget: '2026-12-25T22:00:00+09:00', bigDate: '12.25', subDate: '밤 10시 마감', title: '용산점 네이버 예약 입장 마감 임박', desc: '예약 기간 종료 후 현장 웨이팅으로 전환 예정 · 방문 전 일정 확인 필수!', cta: '일정 보기', action: () => openDay(2026, 11, 25) },
-    { theme: 'theme-blue', country: '일본', tag: '발매 예정', ddayTarget: '2026-12-25T11:00:00+09:00', bigDate: '12.25', subDate: '일본 정식 발매', title: 'ChiiPla 치이카와·가르마 자전거 2종', desc: '치이카와 ¥1,650 · 가르마 ¥1,980 (2인승 파츠 포함) 정가·플미 계산 가능!', cta: '플미 계산', action: () => goto('calc') },
+    { theme: 'theme-blue', country: '일본', tag: '발매 예정', ddayTarget: '2026-12-25T11:00:00+09:00', bigDate: '12.25', subDate: '일본 정식 발매', title: 'ChiiPla 치이카와·가르마 자전거 2종', desc: '치이카와 ¥1,650 · 가르마 ¥1,980 (2인승 파츠 포함) 정가·최근 판매가 확인 가능!', cta: '최근 판매가', action: () => goto('calc') },
     { theme: 'theme-violet', country: '한국', tag: '팝업 진행중', ddayTarget: '2027-01-10T20:00:00+09:00', bigDate: '~01.10', subDate: '더현대 서울', title: '치이카와 클리닉 팝업스토어', desc: '팝콘D플레이 사전예약제 운영 · 굿즈 재고·대기 후기를 커뮤니티에서 나눠 보세요.', cta: '후기 보기', action: () => goto('board') },
     { theme: 'theme-mint', country: '중국', tag: '신상 점검', ddayTarget: '2027-03-01T00:00:00+09:00', bigDate: 'CN', subDate: '미니소 겨울 시리즈', title: '중국 미니소 「礼物奇遇」 시리즈', desc: '11월 중국 선발매 → 12/18 한국 미니소 유입 완료! 가격·직구 관부가세 비교해 보기', cta: '신상품 보기', action: () => { prodCountry='CN'; goto('items'); } },
   ];
@@ -919,7 +919,7 @@
 
   const DEFAULT_POSTS = [
     { id: 1, cat: '베스트', title: '[정리] 12/18 미니소 코리아 겨울 신상 매장별 체감 재고 공유', author: '치이러버', board: '한국 소식', date: '26.12.22', views: 630, likes: 18, content: '홍대점 기준으로 인형 종류 넉넉했고 스티커도 빠지는 거 없이 있었어요! 청량리 가신 분 있으면 댓글로 재고 공유 부탁해요~', comments: [{ n: '하치맘', t: '청량리는 어제 저녁에 모몽가 조금 남았어요!' }] },
-    { id: 2, cat: '인기', title: '치이카와 마켓 12월 신상 직구 관부가세 안 걸리게 담는 팁', author: '직구요정', board: '일본 마켓', date: '26.12.21', views: 927, likes: 24, content: '물품가 총액 기준 USD $150 넘으면 관부가세 붙으니 합배송 전에 꼭 환율 체크하세요! 포털 플미·관세 탭에서 수량 넣으면 바로 계산됩니다.', comments: [{ n: '쿠리만쥬', t: '꿀팁 감사합니다 ㅠㅠ 항상 헷갈렸어요' }] },
+    { id: 2, cat: '인기', title: '치이카와 마켓 12월 신상 직구 관부가세 안 걸리게 담는 팁', author: '직구요정', board: '일본 마켓', date: '26.12.21', views: 927, likes: 24, content: '물품가 총액 기준 USD $150 넘으면 관부가세 붙으니 합배송 전에 꼭 환율 체크하세요! 포털 최근 판매가 탭에서 수량 넣으면 바로 계산됩니다.', comments: [{ n: '쿠리만쥬', t: '꿀팁 감사합니다 ㅠㅠ 항상 헷갈렸어요' }] },
     { id: 3, cat: '질문', title: '중국 미니소 선발매판이랑 한국 정발판 택 차이 있나요?', author: '먼작귀뉴비', board: '중국 미니소', date: '26.12.21', views: 416, likes: 7, content: '가격 차이가 꽤 나길래 직구 고민 중인데, 택 언어 말고 봉제 퀄리티 차이도 있는지 궁금해요!', comments: [] },
     { id: 4, cat: '후기', title: '더현대 클리닉 팝업 다녀왔어요! 대기시간·동선 후기', author: '우사기파워', board: '팝업/행사', date: '26.12.20', views: 1282, likes: 31, content: '사전예약 시간 10분 전에 가니까 깔끔하게 입장했습니다. 포토존 줄이 제일 길어서 먼저 찍고 굿즈 고르는 걸 추천해요.', comments: [{ n: '시사팬', t: '오 동선 팁 유용해요!' }, { n: '랏코', t: '재고 넉넉했나요?' }] },
   ];
@@ -1285,7 +1285,7 @@
           <div style="font-weight:800; font-size:14px; margin-bottom:2px;">${p.title}</div>
           <div style="font-size:12px; color:var(--ink-muted);">${p.date}</div>
           <div class="mono" style="font-weight:800; margin:4px 0 8px;">${p.price}</div>
-          <div style="display:flex; gap:6px;"><a class="btn" href="${p.url}" target="_blank" rel="noopener">공식 ↗</a><button class="btn primary" onclick="window._jumpCalc('${p.id}')">플미 계산</button></div>
+          <div style="display:flex; gap:6px;"><a class="btn" href="${p.url}" target="_blank" rel="noopener">공식 ↗</a><button class="btn primary" onclick="window._jumpCalc('${p.id}')">최근 판매가</button></div>
         </div>
       </div>`).join('');
   }
