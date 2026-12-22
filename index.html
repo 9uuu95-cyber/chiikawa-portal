@@ -635,6 +635,13 @@
 
 
 
+  .post-body-wrap { font-size: 14px; line-height: 1.65; color: var(--ink); word-break: keep-all; }
+  .post-body-wrap mark.hl { background: #FEF08A; color: #111827; padding: 1px 5px; border-radius: 5px; font-weight: 800; }
+  .post-body-wrap strong.bd { font-weight: 800; color: #0F172A; }
+  .post-body-wrap .post-callout { background: #EFF6FF; border-left: 3.5px solid #2563EB; padding: 10px 12px; border-radius: 0 10px 10px 0; margin: 0 0 12px; font-size: 14px; font-weight: 700; color: #1E3A8A; }
+  .post-body-wrap .post-warn { background: #FEF2F2; border-left: 3.5px solid #DC2626; padding: 9px 12px; border-radius: 0 10px 10px 0; margin: 8px 0; font-size: 13px; color: #991B1B; }
+  .post-body-wrap .post-sec-title { font-weight: 800; font-size: 13px; color: #475569; margin: 12px 0 4px; }
+  .post-body-wrap a.post-link { color: #2563EB; font-weight: 700; text-decoration: underline; word-break: break-all; }
 </style>
 </head>
 <body>
@@ -928,18 +935,33 @@
     { y: 2027, m: 0, d: 10, cat: '팝업', country: 'KR', title: '더현대 클리닉 팝업 종료', desc: '마지막 날 방문 전 예약 확인', gStart: '20270110T090000Z', gEnd: '20270110T100000Z' },
   ];
 
+  function formatPostBody(raw) {
+    const esc = String(raw || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    const inline = (s) => s
+      .replace(/==([^=\n]+)==/g, '<mark class="hl">$1</mark>')
+      .replace(/\*\*([^*\n]+)\*\*/g, '<strong class="bd">$1</strong>')
+      .replace(/(https?:\/\/[^\s<]+)/g, '<a class="post-link" href="$1" target="_blank" rel="noopener">$1 ↗</a>');
+    return esc.split('\n').map(line => {
+      const t = line.trim();
+      if (!t) return '<div style="height:6px;"></div>';
+      if (t.startsWith('&gt; ')) return `<div class="post-callout">${inline(t.slice(5))}</div>`;
+      if (t.startsWith('⚠️')) return `<div class="post-warn">${inline(t)}</div>`;
+      if (t.startsWith('### ')) return `<div class="post-sec-title">${inline(t.slice(4))}</div>`;
+      return `<div>${inline(t)}</div>`;
+    }).join('');
+  }
   const DEFAULT_POSTS = [
-    { id: 1, cat: '베스트', title: '[한국] 치이카와샵 용산점 사전예약제 운영 종료 안내 (12/25)', author: '포털 소식', board: '한국 소식', date: '26.12.22', views: 0, likes: 0, content: '아이파크몰 용산점 3F 치이카와샵 네이버 사전예약제 입장 기간(12/18~25)이 2026년 12월 25일(금) 종료됩니다.\n예약 기간 종료 후(12/26부터)에는 현장 웨이팅으로 전환될 예정이니 방문 전 공식 공지를 확인하세요.\n\n네이버 예약 페이지: https://booking.naver.com/booking/12/bizes/1595334', comments: [] },
-    { id: 2, cat: '인기', title: '[일본] ChiiPla 치이카와·가르마 자전거 2종 12/25 정식 발매', author: '포털 소식', board: '일본 마켓', date: '26.12.22', views: 0, likes: 0, content: '일본 치이카와 마켓 기준 ChiiPla 프라키트 2종이 2026년 12월 25일 정식 발매됩니다.\n- 치이카와와 자전거: ¥1,650\n- 가르마와 자전거 (2인승 파츠 포함): ¥1,980\n\n발매 후 번개장터·메루카리 판매완료 시세는 [최근 판매가] 탭에 매일 오전 9시 자동 반영됩니다.', comments: [] },
-    { id: 3, cat: '인기', title: '[한국] 미니소 코리아 <감동의 선물 컬렉션> 12/18 출시 정리', author: '포털 소식', board: '한국 소식', date: '26.12.18', views: 0, likes: 0, content: '2026년 12월 18일 미니소 코리아(홍대·청량리·신세계 대전·부산 등)에 <감동의 선물 컬렉션> 인형·펜던트 등이 출시되었습니다.\n정가 기준 인형 31,900원 / 펜던트 19,900원 / 스티커 3,900원~ 입니다. 매장별 실시간 재고는 방문 전 지점 문의가 정확합니다.', comments: [] },
-    { id: 4, cat: '베스트', title: '[일본] 12/18 신상 마스코트 예약판 & 러버 스트랩 키링 발매 요약', author: '포털 소식', board: '일본 마켓', date: '26.12.18', views: 0, likes: 0, content: '일본 치이카와 마켓 12월 18일 오픈 주요 라인업입니다.\n- 복의 신 밤만쥬·오카메 마스코트 세트 (예약판): ¥3,080 (2027년 4월 하순 순차 발송)\n- 다정해진 토끼와 부적 세트 (예약판): ¥2,750\n- 러버 스트랩 키링 8종: 각 ¥770 (오픈 후 품절)', comments: [] },
-    { id: 5, cat: '인기', title: '[중국] 미니소 「礼物奇遇」 겨울 시리즈 선발매 & 한국 유입 정리', author: '포털 소식', board: '중국 미니소', date: '26.12.18', views: 0, likes: 0, content: '중국 미니소에서 11월 6일 선발매된 「礼物奇遇」 겨울 시리즈 봉제 인형(79.9위안)·잠옷 키링 등이 12월 18일 한국 미니소 <감동의 선물 컬렉션>으로 유입되었습니다.\n직구 시 물품가 합계 USD $150 초과 여부를 [최근 판매가] 탭의 관부가세 체크로 미리 확인하세요.', comments: [] },
-    { id: 6, cat: '질문', title: '[FAQ] 치이카와 마켓(일본 공홈) 한국 직배송 되나요? 배송비·결제 총정리', author: '포털 안내', board: '직구 FAQ', date: '26.12.22', views: 0, likes: 0, content: '네, 일본 공식 치이카와 마켓(chiikawamarket.jp)은 Global-e를 통해 한국 직배송이 가능합니다. (배대지 불필요 / 기존 WorldShopping은 2025-12-15 종료)\n\n• 배송사: DHL\n• 국제 배송비: 정액표 없음 — 상품 무게·부피·유가 등에 따라 결제(체크아웃) 화면에서 자동 계산됩니다.\n• 일본 내 배송비 참고: ¥11,000(세금 포함) 이상 무료 / 미만 시 지역별 ¥990~¥4,070 (배대지 이용 시)\n• 발송 소요: 재고 상품은 주문 다음 날부터, 예약 상품은 출고 예정일부터 7영업일 이내\n• 원화 표시가: 일본 엔화 시장 환산가보다 약 15~20% 높게 표시될 수 있으니 배대지와 총액을 비교해 보세요.\n• 주의사항: 주문 확정 후 취소·주소 변경 불가 / 예약 상품과 일반 상품 합주문(합배송) 불가 / 해외 배송 불가(해외NG) 상품은 한국 설정 시 목록에서 숨겨집니다.\n• 준비물: 무료 회원가입, 본인 명의 해외 결제 카드(VISA·Master·JCB·AMEX 등), 개인통관고유부호\n\n출처: chiikawamarket.jp/ko/pages/faq · 공지사항', comments: [] },
-    { id: 7, cat: '질문', title: '[FAQ] 직구 관부가세 면세 한도는 얼마인가요? (USD $150 기준)', author: '포털 안내', board: '직구 FAQ', date: '26.12.22', views: 0, likes: 0, content: '일본·중국에서 들어오는 개인 직구 물품은 물품가 총액 기준 USD $150 이하일 때 보통 면세됩니다.\n\n• USD $150 초과 시 관세·부가세가 부과될 수 있습니다.\n• 같은 날 서로 다른 주문이 동시에 입항하면 합산과세 대상이 될 수 있으니 주의하세요.\n• Global-e 결제 시 체크아웃 화면에 관부가세 포함/별도 표시 여부를 꼭 확인하세요.\n• 포털 [최근 판매가] 탭의 관부가세 체크에서 수량별 달러 환산액을 미리 확인할 수 있습니다.', comments: [] },
-    { id: 8, cat: '질문', title: '[FAQ] 용산 치이카와샵은 예약 없이 그냥 가면 못 들어가나요?', author: '포털 안내', board: '매장 FAQ', date: '26.12.22', views: 0, likes: 0, content: '방문 날짜의 입장 방식에 따라 다릅니다.\n\n• 평소: 매장 현장 카카오톡 웨이팅 (1인 1등록, 대리 등록 불가)\n• 신상 입고·특수 기간: 네이버 사전예약 확정 고객만 입장 가능\n  (이번 회차 12/18~12/25 · 종료 후 12/26부터 현장 웨이팅 전환 예정)\n• 위치: 아이파크몰 용산점 리빙파크 3층 도파민 스테이션\n• 운영시간: 매일 10:30~22:00 / 결제: 카드 전용\n• 네이버 예약: https://booking.naver.com/booking/12/bizes/1595334', comments: [] },
-    { id: 9, cat: '질문', title: '[FAQ] 한국 정발판 vs 일본판 vs 중국 미니소판 차이가 뭔가요?', author: '포털 안내', board: '구매 FAQ', date: '26.12.22', views: 0, likes: 0, content: '발매처·택 언어·출시 시기·가격이 서로 다릅니다.\n\n• 중국 미니소 선발매품이 한국 미니소로 유입되는 경우가 많습니다. (예: 11/6 중국 「礼物奇遇」 → 12/18 한국 <감동의 선물 컬렉션>)\n• 한국에 정식 발매되지 않는 일본 한정/예약판은 치이카와 마켓 직구(또는 배대지)를 이용해야 합니다.\n• 구매 전 리셀 시세와 정가 차이는 [최근 판매가] 탭에서 확인하세요.', comments: [] },
-    { id: 10, cat: '질문', title: '[예시] 일본 치이카와 마켓 직구 합배송 시 관부가세 기준이 궁금해요', author: '포털 안내', board: '질문 예시', date: '26.12.22', views: 0, likes: 0, content: '이 글은 게시판 이용 안내용 예시 글입니다.\n궁금한 굿즈 정보, 직구/관세 질문, 매장 재고 문의를 자유롭게 남겨 보세요!\n(예: "마스코트 3개 합배송하면 USD $150 넘나요?")', comments: [] },
-    { id: 11, cat: '후기', title: '[예시] 팝업스토어·오프라인 매장 방문 후기를 이렇게 공유해 보세요', author: '포털 안내', board: '후기 예시', date: '26.12.22', views: 0, likes: 0, content: '이 글은 게시판 이용 안내용 예시 글입니다.\n방문하신 팝업·매장의 입장 대기 시간, 구매한 굿즈 후기, 품절 정보 등을 함께 나눠 주세요!\n(예: 방문 일자 / 지점 / 대기 시간 / 체감 재고)', comments: [] },
+    { id: 1, cat: '베스트', title: '[한국] 치이카와샵 용산점 사전예약제 종료 안내 (12/25)', author: '포털 소식', board: '한국 소식', date: '26.12.22', views: 0, likes: 0, content: '> **핵심:** ==12월 25일(금)==까지만 네이버 예약자 입장! ==12/26부터 현장 웨이팅== 전환 예정\n\n### 📅 일정\n• 예약 입장 기간: **12/18(금) ~ 12/25(금)**\n• 장소: 아이파크몰 용산점 리빙파크 3F 도파민 스테이션\n\n⚠️ **예약은 입장권일 뿐, 상품 재고는 보장되지 않습니다.**\n\n### 🔗 예약 페이지\nhttps://booking.naver.com/booking/12/bizes/1595334', comments: [] },
+    { id: 2, cat: '인기', title: '[일본] ChiiPla 자전거 2종 12/25 정식 발매', author: '포털 소식', board: '일본 마켓', date: '26.12.22', views: 0, likes: 0, content: '> **핵심:** ==12월 25일== 일본 치이카와 마켓 정식 발매 (프라키트)\n\n### 💰 발매가\n• 치이카와와 자전거: **¥1,650**\n• 가르마와 자전거 (2인승 파츠 포함): **¥1,980**\n\n• 발매 후 번개장터·메루카리 판매완료 시세는 **[최근 판매가]** 탭에 매일 오전 9시 자동 반영됩니다.', comments: [] },
+    { id: 3, cat: '인기', title: '[한국] 미니소 코리아 <감동의 선물 컬렉션> 출시 (12/18)', author: '포털 소식', board: '한국 소식', date: '26.12.18', views: 0, likes: 0, content: '> **핵심:** **홍대·청량리·대전·부산** 미니소에 ==겨울 신상 출시== 완료\n\n### 💰 정가\n• 겨울 봉제 인형: **31,900원**\n• 펜던트 / 키링: **19,900원**\n• 스티커: **3,900원~**\n\n⚠️ **지점별 실시간 재고는 다르니 방문 전 매장 문의가 정확합니다.**', comments: [] },
+    { id: 4, cat: '베스트', title: '[일본] 12/18 신상 마스코트·러버 스트랩 발매 요약', author: '포털 소식', board: '일본 마켓', date: '26.12.18', views: 0, likes: 0, content: '> **핵심:** **예약판 2종 구매 가능** / ==러버 스트랩 8종 품절==\n\n### 🛍️ 라인업\n• **복의 신 밤만쥬·오카메 마스코트 세트** (예약): **¥3,080** (2027년 4월 하순 발송)\n• **다정해진 토끼와 부적 세트** (예약): **¥2,750**\n• **러버 스트랩 키링 8종**: 각 **¥770** (==오픈 후 품절==)', comments: [] },
+    { id: 5, cat: '인기', title: '[중국] 미니소 「礼物奇遇」 겨울 시리즈 한국 유입 정리', author: '포털 소식', board: '중국 미니소', date: '26.12.18', views: 0, likes: 0, content: '> **핵심:** ==11/6 중국 선발매== → **12/18 한국 미니소 정발 유입** 완료\n\n• 중국 선발매가: 인형 **79.9위안** (약 15,600원)\n• 한국 정발가: 인형 **31,900원**\n\n⚠️ **해외 직구 시 물품가 USD $150 초과 여부를 [최근 판매가] 탭에서 미리 체크하세요.**', comments: [] },
+    { id: 6, cat: '질문', title: '[FAQ] 치이카와 마켓 한국 직배송 되나요? 배송비·주의사항 핵심', author: '포털 안내', board: '직구 FAQ', date: '26.12.22', views: 0, likes: 0, content: '> **한 줄 결론:** ==네, 배대지 없이 한국 직배송 가능!== (Global-e · **DHL** 발송)\n\n### 💸 배송비 핵심\n• 국제 배송비: **정액표 없음** (결제 화면에서 무게·부피로 자동 계산)\n• 원화 표시가: 엔화 환산보다 ==약 15~20% 비쌈== → 많이 살 땐 배대지 총액 비교 추천!\n• 배대지 쓸 때(일본 내 배송): **¥11,000↑ 무료** / 미만 ¥990~¥4,070\n\n### ⚠️ 결제 전 꼭 주의할 3가지\n⚠️ **주문 확정 후 취소·주소 변경 절대 불가**\n⚠️ **예약 상품 + 일반 상품 합주문(합배송) 불가** (배송비 2번 발생)\n⚠️ **해외NG 상품은 한국 설정 시 아예 안 보임** (배대지 필요)\n\n### ✅ 준비물 딱 3가지\n• 무료 회원가입 · **본인 명의 해외결제 카드** · **개인통관고유부호**\n\n출처: https://chiikawamarket.jp/ko/pages/faq', comments: [] },
+    { id: 7, cat: '질문', title: '[FAQ] 직구 관부가세 면세 한도는 얼마인가요?', author: '포털 안내', board: '직구 FAQ', date: '26.12.22', views: 0, likes: 0, content: '> **한 줄 결론:** 물품가 총액 ==USD $150 이하==면 보통 **관부가세 면세**\n\n### ⚠️ 꼭 주의할 점\n⚠️ **서로 다른 주문 2개가 같은 날 입항하면 합산과세**로 세금 붙을 수 있음!\n• Global-e 결제 시 화면에 **세금 포함/별도** 표시를 꼭 확인하세요.\n• **[최근 판매가]** 탭에서 수량 넣으면 $150 초과 여부를 바로 계산해 줍니다.', comments: [] },
+    { id: 8, cat: '질문', title: '[FAQ] 용산 치이카와샵, 예약 없이 그냥 가도 되나요?', author: '포털 안내', board: '매장 FAQ', date: '26.12.22', views: 0, likes: 0, content: '> **한 줄 결론:** **평소는 현장 웨이팅 OK** / ==12/18~25는 예약자만 입장==\n\n### 🏪 매장 핵심 정보\n• **12/26부터:** 현장 카카오톡 웨이팅 전환 예정 (1인 1등록·대리 불가)\n• **위치:** 아이파크몰 용산점 리빙파크 3F 도파민 스테이션\n• **시간 / 결제:** 매일 **10:30~22:00** / ==카드 결제만 가능==\n\nhttps://booking.naver.com/booking/12/bizes/1595334', comments: [] },
+    { id: 9, cat: '질문', title: '[FAQ] 한국 정발 vs 일본판 vs 중국 미니소판 차이', author: '포털 안내', board: '구매 FAQ', date: '26.12.22', views: 0, likes: 0, content: '> **한 줄 결론:** ==발매처 · 가격 · 출시 시기==가 다름!\n\n• **중국 미니소:** 선발매 가격이 가장 싼 경우가 많음 → 이후 한국 유입\n• **한국 미니소:** 국내 매장에서 바로 구매 가능 (택 언어·가격 다름)\n• **일본 치이카와 마켓:** ==일본 한정·예약판==은 직구 또는 배대지 필수', comments: [] },
+    { id: 10, cat: '질문', title: '[예시] 일본 치이카와 마켓 직구 합배송 시 관부가세 기준이 궁금해요', author: '포털 안내', board: '질문 예시', date: '26.12.22', views: 0, likes: 0, content: '> 이 글은 게시판 이용 안내용 **예시 글**입니다.\n\n궁금한 굿즈 정보, 직구/관세 질문, 매장 재고 문의를 자유롭게 남겨 보세요!\n(예: "마스코트 3개 합배송하면 USD $150 넘나요?")', comments: [] },
+    { id: 11, cat: '후기', title: '[예시] 팝업스토어·오프라인 매장 방문 후기를 이렇게 공유해 보세요', author: '포털 안내', board: '후기 예시', date: '26.12.22', views: 0, likes: 0, content: '> 이 글은 게시판 이용 안내용 **예시 글**입니다.\n\n방문하신 팝업·매장의 **입장 대기 시간 · 구매 후기 · 품절 정보**를 함께 나눠 주세요!\n(예: 방문 일자 / 지점 / 대기 시간 / 체감 재고)', comments: [] },
   ];
 
   const PRODUCTS = [
@@ -1002,10 +1024,10 @@
     clearTimeout(toast._id); toast._id = setTimeout(() => t.classList.remove('show'), 2200);
   }
   function loadPosts() {
-    try { const r = localStorage.getItem('chii_v66_posts'); return r ? JSON.parse(r) : DEFAULT_POSTS; } catch { return DEFAULT_POSTS; }
+    try { const r = localStorage.getItem('chii_v67_posts'); return r ? JSON.parse(r) : DEFAULT_POSTS; } catch { return DEFAULT_POSTS; }
   }
   function savePosts(arr) {
-    try { localStorage.setItem('chii_v66_posts', JSON.stringify(arr)); } catch {}
+    try { localStorage.setItem('chii_v67_posts', JSON.stringify(arr)); } catch {}
   }
   let posts = loadPosts();
 
@@ -1116,7 +1138,7 @@
     badge.className = 'post-badge ' + p.cat; badge.textContent = p.cat;
     document.getElementById('postModalTitle').textContent = p.title;
     document.getElementById('postModalMeta').textContent = `${p.author} · ${p.board} · ${p.date} · 조회 ${p.views}`;
-    document.getElementById('postModalContent').textContent = p.content;
+    document.getElementById('postModalContent').innerHTML = `<div class="post-body-wrap">${formatPostBody(p.content)}</div>`;
     document.getElementById('postModalLikes').textContent = p.likes;
     renderComments(p);
     document.getElementById('postModal').classList.add('open');
