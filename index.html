@@ -1601,19 +1601,18 @@
       '#치이카와 #마스코트도감 #치이카와포털'
     ].join('\n');
   }
-  document.getElementById('dexCopyBtn').onclick = async () => {
+  document.getElementById('dexCopyBtn').onclick = () => {
     const text = dexShareText();
     const wrap = document.getElementById('dexShareWrap'), box = document.getElementById('dexShareBox');
     box.value = text; wrap.style.display = 'block';
     let ok = false;
-    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); ok = true; } } catch {}
-    if (!ok) {
+    try {
       const ta = document.createElement('textarea');
       ta.value = text; ta.className = 'dex-copy-hidden';
       document.body.appendChild(ta); ta.select();
-      try { ok = document.execCommand('copy'); } catch {}
+      ok = document.execCommand('copy');
       document.body.removeChild(ta);
-    }
+    } catch {}
     try { box.focus(); box.select(); } catch {}
     toast(ok ? '도감 자랑 카드를 복사했어요!' : '아래 텍스트를 길게 눌러 복사해 주세요!');
   };
