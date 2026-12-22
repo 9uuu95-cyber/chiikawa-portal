@@ -1,0 +1,1330 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>치이카와 포털</title>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --bg-soft: #F6F8FB;
+    --surface: #FFFFFF;
+    --surface-hover: #F2F5F9;
+    --ink: #191F28;
+    --ink-sub: #6B7684;
+    --ink-muted: #8B95A1;
+    --line: #E5E8EB;
+    --line-strong: #D1D6DB;
+
+    --primary: #3182F6;
+    --primary-bg: #EBF3FE;
+    --primary-ink: #1B64DA;
+
+    /* Category & Tag colors */
+    --tag-reserve: #0F9D58;
+    --tag-reserve-bg: #E6F6EE;
+    --tag-release: #3182F6;
+    --tag-release-bg: #EBF3FE;
+    --tag-popup: #7C5CFC;
+    --tag-popup-bg: #F1EDFF;
+    --tag-restock: #E85D75;
+    --tag-restock-bg: #FEECEF;
+    --tag-collab: #F59F00;
+    --tag-collab-bg: #FFF4DF;
+
+    --kr: #E85D75;
+    --kr-bg: #FEECEF;
+    --jp: #3182F6;
+    --jp-bg: #EBF3FE;
+    --cn: #0F9D58;
+    --cn-bg: #E6F6EE;
+
+    --good: #0F9D58;
+    --good-bg: #E6F6EE;
+    --warn: #D97706;
+    --warn-bg: #FEF3C7;
+    --hot: #E11D48;
+    --hot-bg: #FFE4E6;
+
+    --radius: 14px;
+    --shadow: 0 4px 18px rgba(25, 31, 40, 0.06);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+  body {
+    padding-bottom: calc(48px + env(safe-area-inset-bottom));
+  }
+  .mono { font-family: "JetBrains Mono", Pretendard, monospace; font-variant-numeric: tabular-nums; }
+  .display { font-family: Jua, Pretendard, sans-serif; font-weight: 400; }
+
+  /* Sticky White Top Navbar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 16px;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 20px;
+    color: var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    border: 0;
+    background: transparent;
+    padding: 0;
+  }
+  .brand-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: linear-gradient(135deg, #3182F6, #E85D75);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-width: 0;
+    flex: 1;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-link {
+    flex-shrink: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink-sub);
+    font-size: 14.5px;
+    font-weight: 700;
+    padding: 8px 11px;
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.12s, color 0.12s;
+  }
+  .nav-link:hover { background: var(--bg-soft); color: var(--ink); }
+  .nav-link.active { color: var(--primary-ink); background: var(--primary-bg); }
+  .nav-new {
+    position: absolute; top: 3px; right: 2px;
+    font-size: 9px; font-weight: 800;
+    background: var(--hot); color: #fff;
+    padding: 1px 4px; border-radius: 999px; line-height: 1.1;
+  }
+
+  .search-wrap {
+    position: relative;
+    flex: 0 1 250px;
+    min-width: 140px;
+  }
+  .search-wrap input {
+    width: 100%;
+    height: 38px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-soft);
+    padding: 0 36px 0 14px;
+    font-size: 13.5px;
+    color: var(--ink);
+    outline: none;
+  }
+  .search-wrap input:focus { border-color: var(--primary); background: #fff; }
+  .search-ico {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    width: 15px; height: 15px; color: var(--ink-muted); pointer-events: none;
+  }
+  .btn-write-top {
+    flex-shrink: 0;
+    height: 36px;
+    padding: 0 13px;
+    border-radius: 10px;
+    border: 0;
+    background: var(--ink);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  @media (max-width: 760px) {
+    .topbar-inner { flex-wrap: wrap; padding: 8px 12px; gap: 8px; }
+    .nav-links { order: 3; width: 100%; flex: 1 0 100%; padding-bottom: 2px; }
+    .search-wrap { flex: 1; min-width: 100px; }
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 16px 24px;
+  }
+  .view-section { display: none; }
+  .view-section.active { display: block; }
+
+  /* Hero Banner Carousel */
+  .banner-shell {
+    position: relative;
+    margin-bottom: 20px;
+  }
+  .banner-track {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+  }
+  .banner-track::-webkit-scrollbar { display: none; }
+  .banner-slide {
+    flex: 0 0 88%;
+    scroll-snap-align: center;
+    min-height: 185px;
+    border-radius: 20px;
+    padding: 24px 28px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  @media (min-width: 820px) {
+    .banner-slide { flex: 0 0 72%; min-height: 205px; padding: 28px 34px; }
+  }
+  .banner-slide.theme-blue { background: linear-gradient(125deg, #2563EB 0%, #3B82F6 55%, #60A5FA 100%); }
+  .banner-slide.theme-pink { background: linear-gradient(125deg, #BE185D 0%, #E11D48 55%, #FB7185 100%); }
+  .banner-slide.theme-mint { background: linear-gradient(125deg, #047857 0%, #059669 55%, #34D399 100%); }
+  .banner-slide.theme-violet { background: linear-gradient(125deg, #4F46E5 0%, #7C3AED 55%, #A78BFA 100%); }
+
+  .banner-meta { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+  .banner-pill {
+    font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    background: rgba(255,255,255,0.22); backdrop-filter: blur(4px);
+  }
+  .banner-dday {
+    font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    background: #FFE066; color: #191F28;
+  }
+  .banner-title { margin: 0 0 6px; font-size: 24px; line-height: 1.25; font-weight: 800; }
+  .banner-desc { margin: 0 0 14px; font-size: 14px; opacity: 0.92; }
+  .banner-cta {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #FFE066; color: #191F28; border: 0;
+    padding: 9px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 800;
+    cursor: pointer; text-decoration: none;
+  }
+  .banner-right {
+    display: none;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  @media (min-width: 640px) {
+    .banner-right { display: flex; }
+  }
+  .banner-big-date { font-size: 38px; font-weight: 800; line-height: 1; opacity: 0.96; }
+  .banner-sub-date { font-size: 13px; opacity: 0.85; margin-top: 6px; font-weight: 600; }
+
+  .banner-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 38px; height: 38px; border-radius: 50%;
+    border: 1px solid var(--line); background: rgba(255,255,255,0.95);
+    color: var(--ink); font-size: 18px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; box-shadow: var(--shadow); z-index: 3;
+  }
+  .banner-arrow.prev { left: 8px; }
+  .banner-arrow.next { right: 8px; }
+  .banner-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+  .banner-dot {
+    width: 7px; height: 7px; border-radius: 999px; background: var(--line-strong);
+    border: 0; padding: 0; cursor: pointer; transition: width 0.2s, background 0.2s;
+  }
+  .banner-dot.active { width: 20px; background: var(--primary); }
+
+  /* Quick Category Tiles */
+  .tile-row {
+    display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 14px;
+    scrollbar-width: none; margin-bottom: 12px;
+  }
+  .tile-row::-webkit-scrollbar { display: none; }
+  .quick-tile {
+    flex: 0 0 112px;
+    height: 92px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--bg-soft);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    cursor: pointer; color: var(--ink); font-size: 12.5px; font-weight: 700;
+    transition: transform 0.12s, border-color 0.12s, background 0.12s;
+  }
+  .quick-tile:hover { transform: translateY(-2px); border-color: var(--primary); background: var(--primary-bg); }
+  .quick-tile .ico-box {
+    width: 36px; height: 36px; border-radius: 12px; background: #fff;
+    border: 1px solid var(--line); display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  /* Section Headers */
+  .sec-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 12px; flex-wrap: wrap;
+  }
+  .sec-title { margin: 0; font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+  .sec-more {
+    border: 0; background: transparent; color: var(--ink-sub); font-size: 13.5px; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+  }
+
+  /* Hot Community Board (Screenshot 2 vibe) */
+  .board-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 28px;
+  }
+  .pill-bar { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-bottom: 12px; align-items: center; }
+  .pill-bar::-webkit-scrollbar { display: none; }
+  .pill {
+    flex-shrink: 0; height: 34px; padding: 0 13px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--bg-soft); color: var(--ink-sub);
+    font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .pill.active { background: var(--primary-bg); color: var(--primary-ink); border-color: #BDD8FF; }
+  .post-list { border-top: 1px solid var(--line); }
+  .post-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 14px;
+    align-items: center;
+    padding: 12px 6px;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  .post-row:hover { background: var(--surface-hover); }
+  .post-main { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .post-badge {
+    flex-shrink: 0; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px;
+  }
+  .post-badge.베스트 { background: var(--warn-bg); color: var(--warn); }
+  .post-badge.인기 { background: var(--hot-bg); color: var(--hot); }
+  .post-badge.질문 { background: var(--primary-bg); color: var(--primary-ink); }
+  .post-badge.후기 { background: var(--good-bg); color: var(--good); }
+  .post-badge.양도 { background: var(--tag-popup-bg); color: var(--tag-popup); }
+  .post-title {
+    font-size: 14px; font-weight: 600; color: var(--ink);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .post-cmt { font-size: 12.5px; font-weight: 700; color: var(--primary); flex-shrink: 0; }
+  .post-meta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 12px; color: var(--ink-muted); white-space: nowrap;
+  }
+  @media (max-width: 680px) {
+    .post-row { grid-template-columns: 1fr; gap: 4px; }
+    .post-meta { padding-left: 2px; font-size: 11.5px; }
+  }
+  .board-note {
+    margin-top: 10px; padding: 9px 12px; border-radius: 10px;
+    background: var(--bg-soft); color: var(--ink-sub); font-size: 12px;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+
+  /* Full-Grid Calendar (Screenshot 3 layout on White!) */
+  .cal-section {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+    margin-bottom: 24px;
+  }
+  .cal-toolbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap; margin-bottom: 14px;
+  }
+  .cal-toggle {
+    display: inline-flex; background: var(--bg-soft); padding: 3px; border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  .cal-toggle button {
+    border: 0; background: transparent; padding: 6px 14px; border-radius: 8px;
+    font-size: 13px; font-weight: 700; color: var(--ink-sub); cursor: pointer;
+  }
+  .cal-toggle button.active { background: var(--primary); color: #fff; }
+
+  .cat-strip {
+    display: flex; align-items: center; gap: 10px; overflow-x: auto;
+    padding: 4px 2px 10px; scrollbar-width: none; border-bottom: 1px solid var(--line);
+    margin-bottom: 14px;
+  }
+  .cat-strip::-webkit-scrollbar { display: none; }
+  .cat-btn {
+    flex-shrink: 0; border: 0; background: transparent; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    color: var(--ink-sub); font-size: 11.5px; font-weight: 700; min-width: 58px;
+  }
+  .cat-circle {
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1.5px solid var(--line); background: var(--bg-soft);
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+    transition: border-color 0.12s, background 0.12s;
+  }
+  .cat-btn.active { color: var(--primary-ink); }
+  .cat-btn.active .cat-circle { border-color: var(--primary); background: var(--primary-bg); }
+  .cat-sep { width: 1px; height: 34px; background: var(--line); flex-shrink: 0; }
+
+  .cal-nav {
+    display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 12px;
+  }
+  .cal-nav h3 { margin: 0; font-size: 20px; font-weight: 800; }
+  .cal-nav button {
+    width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line);
+    background: #fff; color: var(--ink); cursor: pointer; font-weight: 800;
+  }
+
+  .cal-scroll { overflow-x: auto; }
+  .cal-table {
+    min-width: 660px;
+    border-top: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .cal-wrow {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    background: var(--bg-soft);
+  }
+  .cal-wrow div {
+    padding: 9px 10px; font-size: 12.5px; font-weight: 700; color: var(--ink-sub);
+    border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    text-align: center;
+  }
+  .cal-wrow div:first-child { color: var(--hot); }
+  .cal-wrow div:last-child { color: var(--primary); }
+
+  .cal-days {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+  }
+  .cday {
+    min-height: 112px;
+    padding: 7px 6px;
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: #fff;
+    display: flex; flex-direction: column; gap: 4px;
+    cursor: pointer;
+    transition: background 0.12s;
+  }
+  .cday:hover { background: #F9FBFF; }
+  .cday.other { background: #FAFAFB; color: var(--ink-muted); cursor: default; }
+  .cday.today {
+    box-shadow: inset 0 0 0 2px var(--primary);
+    background: #F4F9FF;
+  }
+  .cday-num {
+    font-size: 12.5px; font-weight: 800; margin-bottom: 2px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .cday.sun .cday-num { color: var(--hot); }
+  .cday.sat .cday-num { color: var(--primary); }
+  .cday.today .cday-badge {
+    background: var(--primary); color: #fff; padding: 1px 6px; border-radius: 6px; font-size: 11px;
+  }
+  .ev-chip {
+    display: flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 600; color: var(--ink);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    padding: 2px 3px; border-radius: 5px;
+    background: var(--bg-soft);
+  }
+  .ev-tag {
+    flex-shrink: 0; font-size: 10px; font-weight: 800;
+    padding: 1px 4px; border-radius: 4px;
+  }
+  .ev-tag.사전예약 { background: var(--tag-reserve-bg); color: var(--tag-reserve); }
+  .ev-tag.발매 { background: var(--tag-release-bg); color: var(--tag-release); }
+  .ev-tag.팝업 { background: var(--tag-popup-bg); color: var(--tag-popup); }
+  .ev-tag.재입고 { background: var(--tag-restock-bg); color: var(--tag-restock); }
+  .ev-tag.콜라보 { background: var(--tag-collab-bg); color: var(--tag-collab); }
+  .ev-more { font-size: 11px; color: var(--ink-muted); font-weight: 700; padding-left: 2px; }
+
+  /* List View of Calendar */
+  .cal-list { display: flex; flex-direction: column; gap: 8px; }
+  .cal-list-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff;
+    flex-wrap: wrap;
+  }
+
+  /* Products */
+  .prod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .prod-card {
+    border: 1px solid var(--line); border-radius: 16px; background: #fff;
+    padding: 14px; display: flex; gap: 12px;
+    transition: box-shadow 0.15s, border-color 0.15s;
+  }
+  .prod-card:hover { box-shadow: var(--shadow); border-color: var(--line-strong); }
+  .prod-thumb {
+    width: 78px; height: 78px; border-radius: 12px; flex-shrink: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: var(--ink-sub); border: 1px solid var(--line);
+  }
+  .prod-thumb.KR { background: var(--kr-bg); }
+  .prod-thumb.JP { background: var(--jp-bg); }
+  .prod-thumb.CN { background: var(--cn-bg); }
+  .badge {
+    font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px;
+    display: inline-flex; align-items: center;
+  }
+  .badge.KR { background: var(--kr-bg); color: var(--kr); }
+  .badge.JP { background: var(--jp-bg); color: var(--jp); }
+  .badge.CN { background: var(--cn-bg); color: var(--cn); }
+  .badge.open { background: var(--good-bg); color: var(--good); }
+  .badge.sold { background: var(--hot-bg); color: var(--hot); }
+  .badge.soon { background: var(--warn-bg); color: var(--warn); }
+  .btn {
+    height: 32px; padding: 0 11px; border-radius: 8px; border: 1px solid var(--line-strong);
+    background: #fff; color: var(--ink); font-size: 12px; font-weight: 700;
+    text-decoration: none; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .btn:hover { background: var(--bg-soft); }
+  .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* Calc & Auth cards */
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 820px) { .grid-2 { grid-template-columns: 1.1fr 0.9fr; } }
+  .card { border: 1px solid var(--line); border-radius: 16px; background: #fff; padding: 18px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .field label { display: block; font-size: 12px; font-weight: 700; color: var(--ink-sub); margin-bottom: 4px; }
+  .field input, .field select, .field textarea {
+    width: 100%; border-radius: 10px; border: 1px solid var(--line-strong);
+    background: var(--bg-soft); padding: 9px 11px; font-size: 14px; color: var(--ink);
+  }
+  .field.full { grid-column: 1 / -1; }
+  .result-box {
+    margin-top: 14px; padding: 14px; border-radius: 14px;
+    background: var(--bg-soft); border: 1px solid var(--line);
+  }
+  .verdict { font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+  .verdict.good { background: var(--good-bg); color: var(--good); }
+  .verdict.warn { background: var(--warn-bg); color: var(--warn); }
+  .verdict.hot { background: var(--hot-bg); color: var(--hot); }
+  .customs-bar { height: 8px; border-radius: 999px; background: #E5E8EB; overflow: hidden; margin: 6px 0; }
+  .customs-fill { height: 100%; border-radius: 999px; transition: width 0.2s; }
+
+  .check-item {
+    display: flex; align-items: flex-start; gap: 10px; padding: 10px;
+    border-radius: 10px; border: 1px solid var(--line); background: #fff;
+    cursor: pointer; margin-bottom: 8px;
+  }
+  .check-item.checked { background: var(--good-bg); border-color: #9EE0BC; }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(25, 31, 40, 0.48);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px; z-index: 60;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 540px; max-height: 85vh; overflow-y: auto;
+    background: #fff; border-radius: 18px; padding: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .modal-close { border: 0; background: var(--bg-soft); width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-weight: 800; }
+  .cmt-item { padding: 10px; border-radius: 10px; background: var(--bg-soft); margin-bottom: 8px; font-size: 13.5px; }
+
+  .footer {
+    margin-top: 28px; padding: 18px; border-radius: 14px;
+    background: var(--bg-soft); color: var(--ink-muted); font-size: 12px; text-align: center; line-height: 1.6;
+  }
+  .toast {
+    position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+    background: var(--ink); color: #fff; padding: 9px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 80;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="brand display" data-goto="home">
+      <svg width="24" height="24" viewBox="0 0 64 64" fill="none"><circle cx="19" cy="18" r="8" fill="#FFF" stroke="#CBD5E1" stroke-width="3"/><circle cx="45" cy="18" r="8" fill="#FFF" stroke="#CBD5E1" stroke-width="3"/><ellipse cx="32" cy="36" rx="22" ry="19" fill="#FFF" stroke="#CBD5E1" stroke-width="3"/><circle cx="24" cy="34" r="3" fill="#334155"/><circle cx="40" cy="34" r="3" fill="#334155"/><ellipse cx="32" cy="39" rx="2.5" ry="2" fill="#F472B6"/></svg>치이카와 포털
+    </button>
+
+    <nav class="nav-links" aria-label="카테고리">
+      <button class="nav-link active" data-goto="home">홈</button>
+      <button class="nav-link" data-goto="cal">캘린더</button>
+      <button class="nav-link" data-goto="items">신상품</button>
+      <button class="nav-link" data-goto="board">커뮤니티<span class="nav-new">N</span></button>
+      <button class="nav-link" data-goto="calc">플미·관세</button>
+      <button class="nav-link" data-goto="auth">정품체크</button>
+    </nav>
+
+    <div class="search-wrap">
+      <input id="globalSearch" type="search" placeholder="굿즈·일정·게시글 검색" />
+      <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </div>
+
+    <button class="btn-write-top" id="openWriteBtn">글쓰기</button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HOME VIEW -->
+  <section class="view-section active" id="view-home">
+    <!-- Hero Upcoming Banner Carousel -->
+    <div class="banner-shell">
+      <button class="banner-arrow prev" id="bannerPrev" aria-label="이전 배너">‹</button>
+      <div class="banner-track" id="bannerTrack"></div>
+      <button class="banner-arrow next" id="bannerNext" aria-label="다음 배너">›</button>
+      <div class="banner-dots" id="bannerDots"></div>
+    </div>
+
+    <!-- Quick Category Tiles -->
+    <div class="tile-row">
+      <button class="quick-tile" data-goto="cal"><span class="ico-box">📅</span>전체 캘린더</button>
+      <button class="quick-tile" data-country-jump="KR"><span class="ico-box">🇰🇷</span>한국 소식</button>
+      <button class="quick-tile" data-country-jump="JP"><span class="ico-box">🇯🇵</span>일본 마켓</button>
+      <button class="quick-tile" data-country-jump="CN"><span class="ico-box">🇨🇳</span>중국 미니소</button>
+      <button class="quick-tile" data-goto="board"><span class="ico-box">💬</span>커뮤니티</button>
+      <button class="quick-tile" data-goto="calc"><span class="ico-box">🧮</span>플미·관세</button>
+      <button class="quick-tile" data-goto="auth"><span class="ico-box">✅</span>정품 체크</button>
+    </div>
+
+    <!-- Hot Community Board Preview -->
+    <div class="board-card">
+      <div class="sec-head">
+        <h2 class="sec-title">🔥 지금 핫한 게시판</h2>
+        <button class="sec-more" data-goto="board">전체 보기 ›</button>
+      </div>
+      <div class="pill-bar" id="homeBoardFilters"></div>
+      <div class="post-list" id="homePostList"></div>
+      <div class="board-note">
+        <span>현재 시안은 내 기기에 글·댓글이 저장돼요. <strong>Cloudflare D1 / Supabase(무료)</strong>를 연결하면 여러 유저가 실시간으로 함께 쓰고 댓글 달 수 있어요!</span>
+        <button class="btn dark" id="openWriteBtn2">새 글 쓰기</button>
+      </div>
+    </div>
+
+    <!-- Home Calendar Preview -->
+    <div id="homeCalMount"></div>
+  </section>
+
+  <!-- CALENDAR VIEW -->
+  <section class="view-section" id="view-cal">
+    <div id="fullCalMount"></div>
+  </section>
+
+  <!-- PRODUCTS VIEW -->
+  <section class="view-section" id="view-items">
+    <div class="sec-head">
+      <h2 class="sec-title">🛍️ 한·일·중 신상품</h2>
+      <div class="pill-bar" style="margin:0;" id="prodCountryBar"></div>
+    </div>
+    <div class="pill-bar" id="charFilterBar"></div>
+    <div class="prod-grid" id="prodGrid"></div>
+  </section>
+
+  <!-- COMMUNITY BOARD VIEW -->
+  <section class="view-section" id="view-board">
+    <div class="board-card">
+      <div class="sec-head">
+        <h2 class="sec-title">💬 커뮤니티 · 지금 핫한</h2>
+        <button class="btn primary" id="openWriteBtn3">+ 글쓰기</button>
+      </div>
+      <div class="pill-bar" id="fullBoardFilters"></div>
+      <div class="post-list" id="fullPostList"></div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR VIEW -->
+  <section class="view-section" id="view-calc">
+    <div class="grid-2">
+      <div class="card">
+        <h2 class="sec-title" style="margin-bottom:12px;">🧮 플미 · 직구 관부가세 계산기</h2>
+        <div class="pill-bar" id="presetBar"></div>
+        <div class="form-grid">
+          <div class="field"><label>출시가 (1개 정가)</label><input id="retailInput" type="number" value="3080" /></div>
+          <div class="field"><label>국가 / 통화</label>
+            <select id="currencySelect"><option value="JPY">일본 (¥)</option><option value="KRW">한국 (₩)</option><option value="CNY">중국 (¥)</option></select>
+          </div>
+          <div class="field"><label>환율 (1단위당 원)</label><input id="fxInput" type="number" step="0.1" value="9.0" /></div>
+          <div class="field"><label>수량 (합배송 체크)</label><input id="qtyInput" type="number" min="1" value="1" /></div>
+          <div class="field"><label>배송·대행비 (원)</label><input id="feeInput" type="number" value="0" /></div>
+          <div class="field"><label>USD 환율 기준</label><input id="usdFxInput" type="number" step="10" value="1400" /></div>
+          <div class="field full"><label>현재 시세 / 구매하려는 가격 (원)</label><input id="marketInput" type="number" value="49000" /></div>
+        </div>
+        <div class="result-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:13px; color:var(--ink-sub); font-weight:700;">플미율</span>
+            <span class="verdict warn" id="verdictBadge">소폭 플미</span>
+          </div>
+          <div class="mono" id="premiumPct" style="font-size:28px; font-weight:800; margin:4px 0;">+76.8%</div>
+          <div class="mono" id="premiumDiff" style="font-size:13px; color:var(--ink-sub);">정가보다 +21,280원 비쌈</div>
+          <div style="margin-top:10px; padding-top:10px; border-top:1px dashed var(--line-strong);">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="font-size:12.5px; font-weight:800;">직구 관부가세 ($150 면세 체크)</span>
+              <span class="verdict good" id="customsBadge">면세 안전</span>
+            </div>
+            <div class="customs-bar"><div class="customs-fill" id="customsFill" style="width:15%; background:var(--good);"></div></div>
+            <div class="mono" id="customsDetail" style="font-size:12px; color:var(--ink-sub);">물품가 약 $19.8 / $150</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sec-head"><h3 style="margin:0; font-size:16px;" id="chartTitle">시세 추이</h3><span style="font-size:12px; color:var(--ink-muted);">예시 데이터 · 점선=정가</span></div>
+        <svg id="priceChart" viewBox="0 0 360 200" style="width:100%; height:200px;"></svg>
+        <div id="chartTip" style="font-size:12.5px; color:var(--ink-sub); margin-top:6px;">점을 누르면 날짜별 가격이 보여요.</div>
+        <div style="display:flex; gap:8px; margin-top:12px;">
+          <input id="newPointPrice" type="number" placeholder="오늘 시세 입력 (예: 52000)" style="flex:1; height:40px; border-radius:10px; border:1px solid var(--line-strong); padding:0 12px;" />
+          <button class="btn primary" id="addPointBtn" style="height:40px; padding:0 16px;">기록</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTHENTICITY CHECK VIEW -->
+  <section class="view-section" id="view-auth">
+    <div class="card">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">✅ 정품·가품 구별 체크리스트</h2>
+          <div style="font-size:13px; color:var(--ink-sub);" id="authScore">0 / 8개 확인됨</div>
+        </div>
+        <button class="btn" id="resetAuthBtn">초기화</button>
+      </div>
+      <div id="authList"></div>
+      <div style="font-size:12px; color:var(--ink-muted); margin-top:8px;">※ 커뮤니티 일반 확인 기준의 비공식 참고 자료입니다.</div>
+    </div>
+  </section>
+
+  <div class="footer">
+    치이카와 포털 (비공식 팬 정보 사이트 프로토타입 v3) · 공식 브랜드와 무관합니다.<br />
+    시세 그래프와 예상 세액은 참고용 예시/추정치이며, 실제 일정과 금액은 각 공식 채널과 관세청을 확인하세요.
+  </div>
+</main>
+
+<!-- SHARED CALENDAR TEMPLATE (mounted into home or cal view) -->
+<template id="calTemplate">
+  <div class="cal-section">
+    <div class="cal-toolbar">
+      <h2 class="sec-title">📅 한·일·중 굿즈 캘린더</h2>
+      <div class="cal-toggle">
+        <button class="active" data-cmode="grid">캘린더</button>
+        <button data-cmode="list">리스트</button>
+      </div>
+    </div>
+    <div class="cat-strip" data-role="catStrip"></div>
+    <div class="cal-nav">
+      <button data-mshift="-1">‹</button>
+      <h3 data-role="monthLabel">2026년 12월</h3>
+      <button data-mshift="1">›</button>
+    </div>
+    <div data-role="calBody"></div>
+  </div>
+</template>
+
+<!-- Day Detail Modal -->
+<div class="modal-bg" id="dayModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 style="margin:0; font-size:18px;" id="dayModalTitle">12월 22일 일정</h3>
+      <button class="modal-close" data-close="dayModal">×</button>
+    </div>
+    <div id="dayModalBody"></div>
+  </div>
+</div>
+
+<!-- Post Detail + Comment Modal -->
+<div class="modal-bg" id="postModal">
+  <div class="modal">
+    <div class="modal-head">
+      <span id="postModalBadge" class="post-badge 베스트">베스트</span>
+      <button class="modal-close" data-close="postModal">×</button>
+    </div>
+    <h3 style="margin:0 0 6px; font-size:18px;" id="postModalTitle"></h3>
+    <div style="font-size:12.5px; color:var(--ink-muted); margin-bottom:14px;" id="postModalMeta"></div>
+    <div style="font-size:14.5px; line-height:1.6; white-space:pre-wrap; margin-bottom:16px;" id="postModalContent"></div>
+    <div style="display:flex; gap:8px; margin-bottom:18px;">
+      <button class="btn primary" id="likePostBtn">👍 추천 <span id="postModalLikes">0</span></button>
+    </div>
+    <h4 style="margin:0 0 8px; font-size:14px;">댓글 <span id="cmtCount">0</span></h4>
+    <div id="cmtList"></div>
+    <form id="cmtForm" style="display:flex; gap:6px; margin-top:10px;">
+      <input id="cmtNick" placeholder="닉네임" style="width:92px; height:38px; border-radius:8px; border:1px solid var(--line-strong); padding:0 9px;" />
+      <input id="cmtText" placeholder="댓글을 입력하세요" required style="flex:1; height:38px; border-radius:8px; border:1px solid var(--line-strong); padding:0 10px;" />
+      <button class="btn dark" type="submit" style="height:38px;">등록</button>
+    </form>
+  </div>
+</div>
+
+<!-- Write Post Modal -->
+<div class="modal-bg" id="writeModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 style="margin:0; font-size:18px;">새 글 쓰기</h3>
+      <button class="modal-close" data-close="writeModal">×</button>
+    </div>
+    <form id="writeForm" class="form-grid">
+      <div class="field"><label>분류</label>
+        <select id="wCat"><option>후기</option><option>질문</option><option>양도</option><option>인기</option></select>
+      </div>
+      <div class="field"><label>닉네임</label><input id="wNick" placeholder="예: 우사기덕후" required /></div>
+      <div class="field full"><label>제목</label><input id="wTitle" placeholder="제목을 입력하세요" required /></div>
+      <div class="field full"><label>내용</label><textarea id="wContent" rows="5" placeholder="정보, 후기, 질문을 자유롭게 남겨 보세요!" required></textarea></div>
+      <div class="field full" style="display:flex; justify-content:flex-end; gap:8px;">
+        <button class="btn" type="button" data-close="writeModal">취소</button>
+        <button class="btn primary" type="submit">등록하기</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  // === ORIGINAL MASCOT SVG LOGOS (copyright-safe generic animals) ===
+  const ANIMAL_SVG = {
+    hamster: `<svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="19" cy="18" r="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/><circle cx="19" cy="18" r="4" fill="#FFD6E0"/><circle cx="45" cy="18" r="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/><circle cx="45" cy="18" r="4" fill="#FFD6E0"/><ellipse cx="32" cy="36" rx="22" ry="19" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2.5"/><ellipse cx="19" cy="39" rx="4.5" ry="3" fill="#FFC2D1" opacity=".8"/><ellipse cx="45" cy="39" rx="4.5" ry="3" fill="#FFC2D1" opacity=".8"/><circle cx="24" cy="33" r="2.6" fill="#334155"/><circle cx="40" cy="33" r="2.6" fill="#334155"/><ellipse cx="32" cy="37" rx="2.4" ry="1.8" fill="#F472B6"/><path d="M29 40.5c1.2 1.4 4.8 1.4 6 0" stroke="#334155" stroke-width="2" stroke-linecap="round"/></svg>`,
+    cat: `<svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 28 13 11l14 10h10l14-10-3 17" fill="#60A5FA" stroke="#2563EB" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="32" cy="37" rx="22" ry="18" fill="#EFF6FF" stroke="#2563EB" stroke-width="2.5"/><path d="M12 29c5-9 13-11 20-5 7-6 15-4 20 5-7-3-14-3-20 1-6-4-13-4-20-1Z" fill="#60A5FA"/><circle cx="24" cy="35" r="2.6" fill="#1E293B"/><circle cx="40" cy="35" r="2.6" fill="#1E293B"/><path d="M30 39h4l-2 2.5-2-2.5Z" fill="#3B82F6"/><path d="M27 42.5c2 1.6 3.5 1 5-1 1.5 2 3 2.6 5 1" stroke="#1E293B" stroke-width="1.9" stroke-linecap="round"/><path d="M10 38h6M10 42h5M48 38h6M49 42h5" stroke="#64748B" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+    rabbit: `<svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="23" cy="17" rx="6" ry="13" fill="#FEF08A" stroke="#CA8A04" stroke-width="2.5"/><ellipse cx="23" cy="17" rx="3" ry="8" fill="#FDE047"/><ellipse cx="41" cy="17" rx="6" ry="13" fill="#FEF08A" stroke="#CA8A04" stroke-width="2.5"/><ellipse cx="41" cy="17" rx="3" ry="8" fill="#FDE047"/><ellipse cx="32" cy="40" rx="20" ry="16" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2.5"/><ellipse cx="20" cy="42" rx="4" ry="2.6" fill="#FDBA74" opacity=".6"/><ellipse cx="44" cy="42" rx="4" ry="2.6" fill="#FDBA74" opacity=".6"/><circle cx="24.5" cy="37" r="2.5" fill="#422006"/><circle cx="39.5" cy="37" r="2.5" fill="#422006"/><ellipse cx="32" cy="41" rx="2.4" ry="1.8" fill="#EAB308"/><path d="M29 44.5c1.5 1.8 4.5 1.8 6 0" stroke="#422006" stroke-width="2" stroke-linecap="round"/></svg>`,
+    all: `<svg width="40" height="40" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="20" cy="34" r="11" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/><circle cx="32" cy="24" r="11" fill="#DBEAFE" stroke="#3B82F6" stroke-width="2"/><circle cx="44" cy="34" r="11" fill="#FEF9C3" stroke="#CA8A04" stroke-width="2"/></svg>`
+  };
+  function logoForChar(chars, size) {
+    let key = 'all';
+    if (chars && chars.length === 1) {
+      if (chars[0] === '치이카와') key = 'hamster';
+      else if (chars[0] === '하치와레') key = 'cat';
+      else if (chars[0] === '우사기') key = 'rabbit';
+    } else if (chars && chars.includes('치이카와') && !chars.includes('하치와레') && !chars.includes('우사기')) {
+      key = 'hamster';
+    } else if (chars && chars.includes('하치와레') && !chars.includes('치이카와')) {
+      key = 'cat';
+    } else if (chars && chars.includes('우사기') && !chars.includes('치이카와')) {
+      key = 'rabbit';
+    }
+    const raw = ANIMAL_SVG[key];
+    return size ? raw.replace(/width="\d+" height="\d+"/, `width="${size}" height="${size}"`) : raw;
+  }
+
+  // === DATA ===
+  const BANNERS = [
+    { theme: 'theme-pink', country: '한국', tag: '예약 마감', ddayTarget: '2026-12-25T22:00:00+09:00', bigDate: '12.25', subDate: '밤 10시 마감', title: '용산점 네이버 예약 입장 마감 임박', desc: '예약 기간 종료 후 현장 웨이팅으로 전환 예정 · 방문 전 일정 확인 필수!', cta: '일정 보기', action: () => openDay(2026, 11, 25) },
+    { theme: 'theme-blue', country: '일본', tag: '발매 예정', ddayTarget: '2026-12-25T11:00:00+09:00', bigDate: '12.25', subDate: '일본 정식 발매', title: 'ChiiPla 치이카와·가르마 자전거 2종', desc: '치이카와 ¥1,650 · 가르마 ¥1,980 (2인승 파츠 포함) 정가·플미 계산 가능!', cta: '플미 계산', action: () => goto('calc') },
+    { theme: 'theme-violet', country: '한국', tag: '팝업 진행중', ddayTarget: '2027-01-10T20:00:00+09:00', bigDate: '~01.10', subDate: '더현대 서울', title: '치이카와 클리닉 팝업스토어', desc: '팝콘D플레이 사전예약제 운영 · 굿즈 재고·대기 후기를 커뮤니티에서 나눠 보세요.', cta: '후기 보기', action: () => goto('board') },
+    { theme: 'theme-mint', country: '중국', tag: '신상 점검', ddayTarget: '2027-03-01T00:00:00+09:00', bigDate: 'CN', subDate: '미니소 겨울 시리즈', title: '중국 미니소 「礼物奇遇」 시리즈', desc: '11월 중국 선발매 → 12/18 한국 미니소 유입 완료! 가격·직구 관부가세 비교해 보기', cta: '신상품 보기', action: () => { prodCountry='CN'; goto('items'); } },
+  ];
+
+  const EVENTS = [
+    { y: 2026, m: 11, d: 3, cat: '콜라보', country: 'KR', title: '캐리비안 베이 윈터 스파 오픈', desc: '~2027/03/01 겨울 콜라보', gStart: '20261203T010000Z', gEnd: '20261203T020000Z' },
+    { y: 2026, m: 11, d: 4, cat: '재입고', country: 'KR', title: '용산점 크리스마스 입고', desc: '정령·트리 토끼 마스코트', gStart: '20261204T013000Z', gEnd: '20261204T023000Z' },
+    { y: 2026, m: 11, d: 11, cat: '발매', country: 'JP', title: '치이카와 클리닉 2탄', desc: '일본 치이카와 마켓 11시 오픈', gStart: '20261211T020000Z', gEnd: '20261211T030000Z' },
+    { y: 2026, m: 11, d: 14, cat: '사전예약', country: 'KR', title: '용산점 네이버 예약 오픈', desc: '오후 3시 · 12/18~25 입장분', gStart: '20261214T060000Z', gEnd: '20261214T063000Z' },
+    { y: 2026, m: 11, d: 18, cat: '재입고', country: 'KR', title: '용산점 한복·크리스마스', desc: '아이파크몰 용산점 3F 예약제', gStart: '20261218T013000Z', gEnd: '20261218T023000Z' },
+    { y: 2026, m: 11, d: 18, cat: '콜라보', country: 'KR', title: '미니소 감동의 선물 출시', desc: '홍대·청량리·대전·부산', gStart: '20261218T013000Z', gEnd: '20261218T023000Z' },
+    { y: 2026, m: 11, d: 18, cat: '발매', country: 'JP', title: '일본 마켓 12월 신상', desc: '마스코트 2종·러버 스트랩·치이프라', gStart: '20261218T020000Z', gEnd: '20261218T030000Z' },
+    { y: 2026, m: 11, d: 19, cat: '팝업', country: 'KR', title: '에버랜드 홀리데이 위시', desc: '~2027/03/24 겨울 콜라보', gStart: '20261219T010000Z', gEnd: '20261219T020000Z' },
+    { y: 2026, m: 11, d: 20, cat: '팝업', country: 'CN', title: '중국 미니소 겨울 점검', desc: '선물 기연·블루화이트 시리즈', gStart: '20261220T020000Z', gEnd: '20261220T030000Z' },
+    { y: 2026, m: 11, d: 22, cat: '재입고', country: 'KR', title: '예약·재고 정기 체크', desc: '용산점 입장 D-3 / 일본 예약판 체크', gStart: '20261222T020000Z', gEnd: '20261222T023000Z' },
+    { y: 2026, m: 11, d: 25, cat: '사전예약', country: 'KR', title: '용산점 예약 입장 마감', desc: '종료 후 현장 웨이팅 전환 예정', gStart: '20261225T130000Z', gEnd: '20261225T133000Z' },
+    { y: 2026, m: 11, d: 25, cat: '발매', country: 'JP', title: '치이프라 자전거 2종 발매', desc: '치이카와 ¥1,650 / 가르마 ¥1,980', gStart: '20261225T020000Z', gEnd: '20261225T023000Z' },
+    { y: 2027, m: 0, d: 10, cat: '팝업', country: 'KR', title: '더현대 클리닉 팝업 종료', desc: '마지막 날 방문 전 예약 확인', gStart: '20270110T090000Z', gEnd: '20270110T100000Z' },
+  ];
+
+  const DEFAULT_POSTS = [
+    { id: 1, cat: '베스트', title: '[정리] 12/18 미니소 코리아 겨울 신상 매장별 체감 재고 공유', author: '치이러버', board: '한국 소식', date: '26.12.22', views: 630, likes: 18, content: '홍대점 기준으로 인형 종류 넉넉했고 스티커도 빠지는 거 없이 있었어요! 청량리 가신 분 있으면 댓글로 재고 공유 부탁해요~', comments: [{ n: '하치맘', t: '청량리는 어제 저녁에 모몽가 조금 남았어요!' }] },
+    { id: 2, cat: '인기', title: '치이카와 마켓 12월 신상 직구 관부가세 안 걸리게 담는 팁', author: '직구요정', board: '일본 마켓', date: '26.12.21', views: 927, likes: 24, content: '물품가 총액 기준 USD $150 넘으면 관부가세 붙으니 합배송 전에 꼭 환율 체크하세요! 포털 플미·관세 탭에서 수량 넣으면 바로 계산됩니다.', comments: [{ n: '쿠리만쥬', t: '꿀팁 감사합니다 ㅠㅠ 항상 헷갈렸어요' }] },
+    { id: 3, cat: '질문', title: '중국 미니소 선발매판이랑 한국 정발판 택 차이 있나요?', author: '먼작귀뉴비', board: '중국 미니소', date: '26.12.21', views: 416, likes: 7, content: '가격 차이가 꽤 나길래 직구 고민 중인데, 택 언어 말고 봉제 퀄리티 차이도 있는지 궁금해요!', comments: [] },
+    { id: 4, cat: '후기', title: '더현대 클리닉 팝업 다녀왔어요! 대기시간·동선 후기', author: '우사기파워', board: '팝업/행사', date: '26.12.20', views: 1282, likes: 31, content: '사전예약 시간 10분 전에 가니까 깔끔하게 입장했습니다. 포토존 줄이 제일 길어서 먼저 찍고 굿즈 고르는 걸 추천해요.', comments: [{ n: '시사팬', t: '오 동선 팁 유용해요!' }, { n: '랏코', t: '재고 넉넉했나요?' }] },
+    { id: 5, cat: '양도', title: '복의 신 밤만쥬·오카메 마스코트 세트 정가 양도 구합니다', author: '밤만쥬찾아', board: '양도/교환', date: '26.12.19', views: 346, likes: 5, content: '예약판 놓쳐서 구해 봐요! 안전결제 가능하신 분 댓글 주세요.', comments: [] },
+  ];
+
+  const PRODUCTS = [
+    { id: 'kurimanju_set', country: 'JP', tag: '마스코트', title: '복의 신 밤만쥬·오카메 마스코트 세트 (예약판)', date: '2026-12-18 (2027-04 배송)', price: '¥3,080 (약 27,720원)', status: 'open', statusLabel: '예약중', chars: ['쿠리만쥬'], url: 'https://chiikawamarket.jp/ko/collections/newitems/products/4571609413806-01' },
+    { id: 'usagi_omamori', country: 'JP', tag: '마스코트', title: '다정해진 토끼와 부적 세트 (예약판)', date: '2026-12-18 (2027-04 배송)', price: '¥2,750 (약 24,750원)', status: 'open', statusLabel: '예약중', chars: ['우사기'], url: 'https://chiikawamarket.jp/ko/collections/newitems/products/4571609413790-01' },
+    { id: 'chiipla_chiikawa', country: 'JP', tag: '프라키트', title: 'ChiiPla 치이카와와 자전거', date: '2026-12-25 발매', price: '¥1,650 (약 14,850원)', status: 'soon', statusLabel: '발매예정', chars: ['치이카와'], url: 'https://chiikawamarket.jp/ko/collections/newitems/products/4571609412267' },
+    { id: 'chiipla_hachiware', country: 'JP', tag: '프라키트', title: 'ChiiPla 가르마와 자전거 (2인승)', date: '2026-12-25 발매', price: '¥1,980 (약 17,820원)', status: 'soon', statusLabel: '발매예정', chars: ['하치와레'], url: 'https://chiikawamarket.jp/ko/collections/newitems/products/4571609412274' },
+    { id: 'miniso_kr_winter', country: 'KR', tag: '콜라보', title: '미니소 코리아 <감동의 선물> 인형', date: '2026-12-18 출시', price: '31,900원', status: 'open', statusLabel: '판매중', chars: ['치이카와','하치와레','우사기','모몽가'], url: 'https://tobeolguide.com/popups/' },
+    { id: 'miniso_cn_blue', country: 'CN', tag: '중국한정', title: '중국 미니소 「礼物奇遇」 겨울 인형', date: '2026-11-06 선발매', price: '79.9위안 (약 15,600원)', status: 'open', statusLabel: '판매중', chars: ['치이카와','하치와레','우사기','모몽가'], url: 'https://unayaha.com/events/cn-2026-11-miniso-chiikawa-winter/' },
+    { id: 'rubber_strap', country: 'JP', tag: '키링', title: '치이카와 러버 스트랩 키링 8종', date: '2026-12-18 오픈', price: '각 ¥770 (약 6,930원)', status: 'sold', statusLabel: '품절', chars: ['치이카와','하치와레','우사기','모몽가','쿠리만쥬','시사','랏코','후루혼야'], url: 'https://chiikawamarket.jp/ko/collections/newitems' },
+  ];
+
+  const PRESETS = [
+    { id: 'kurimanju_set', label: '복의 신 세트', currency: 'JPY', retail: 3080, fx: 9.0, fee: 0, market: 49000, sample: [{ d:'12/18',p:42000 },{ d:'12/19',p:55000 },{ d:'12/20',p:51000 },{ d:'12/21',p:48000 },{ d:'12/22',p:49000 }] },
+    { id: 'chiipla_chiikawa', label: '치이프라 자전거', currency: 'JPY', retail: 1650, fx: 9.0, fee: 0, market: 26000, sample: [{ d:'12/18',p:24000 },{ d:'12/19',p:27000 },{ d:'12/20',p:26500 },{ d:'12/21',p:25500 },{ d:'12/22',p:26000 }] },
+    { id: 'miniso_kr_winter', label: '미니소(한)', currency: 'KRW', retail: 31900, fx: 1, fee: 0, market: 39000, sample: [{ d:'12/18',p:31900 },{ d:'12/19',p:42000 },{ d:'12/20',p:41000 },{ d:'12/21',p:38500 },{ d:'12/22',p:39000 }] },
+    { id: 'miniso_cn_blue', label: '미니소(중)', currency: 'CNY', retail: 79.9, fx: 195, fee: 6000, market: 31900, sample: [{ d:'11/20',p:38000 },{ d:'12/01',p:35000 },{ d:'12/10',p:34000 },{ d:'12/18',p:31900 },{ d:'12/22',p:31900 }] },
+  ];
+
+  const AUTH_ITEMS = [
+    { id:'a1', title:'종이 택 ©nagano / chiikawa committee 표기', sub:'철자 오타, 흐릿한 인쇄 확인' },
+    { id:'a2', title:'바코드(JAN) 49 / 45 시작 + 공식 상품명 일치', sub:'판매 페이지 정보와 스티커 대조' },
+    { id:'a3', title:'천 택(케어라벨) 인쇄 선명도 & 판매원 표기', sub:'Gray Parka Service 등 공식 표기' },
+    { id:'a4', title:'중국 정품 홀로그램 스티커/정품 인증 라벨', sub:'미니소·상하이 플래그십 정식 상품' },
+    { id:'a5', title:'자수(눈·입·볼터치) 마감 & 좌우 대칭', sub:'과도한 본드 자국·쏠림 주의' },
+    { id:'a6', title:'시세 대비 지나치게 싼 가격 경계', sub:'인기 품절템 정가 이하 다량 판매 주의' },
+    { id:'a7', title:'판매자 실사(택 뒷면·구매내역) 인증 가능', sub:'공식 캡처만 올린 매물은 보류' },
+    { id:'a8', title:'중고거래 시 안전결제·판매자 후기 확인', sub:'고액 플미 거래일수록 필수' },
+  ];
+
+  const CAT_LIST = [
+    { id: 'ALL', ico: '⊞', label: '전체' },
+    { id: '사전예약', ico: '🔔', label: '사전예약' },
+    { id: '발매', ico: '🚀', label: '발매' },
+    { id: '팝업', ico: '🎪', label: '팝업' },
+    { id: '재입고', ico: '🔄', label: '재입고' },
+    { id: '콜라보', ico: '⭐', label: '콜라보' },
+  ];
+  const COUNTRY_LIST = [
+    { id: 'KR', ico: '🇰🇷', label: '한국' },
+    { id: 'JP', ico: '🇯🇵', label: '일본' },
+    { id: 'CN', ico: '🇨🇳', label: '중국' },
+  ];
+  const BOARD_CATS = ['전체', '베스트', '인기', '질문', '후기', '양도'];
+  const CHARS = ['전체', '치이카와', '하치와레', '우사기', '모몽가', '쿠리만쥬', '시사', '랏코', '후루혼야'];
+
+  // === STATE ===
+  let currentView = 'home';
+  let searchQuery = '';
+  let boardCat = '전체';
+  let calYear = 2026, calMonth = 11; // Dec 2026 (0-indexed)
+  let calMode = 'grid';
+  let calCat = 'ALL';
+  let calCountry = 'ALL';
+  let prodCountry = 'ALL';
+  let prodChar = '전체';
+  let activePostId = null;
+  let activePresetId = 'kurimanju_set';
+
+  const fmt = (n) => Math.round(n).toLocaleString('ko-KR');
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._id); toast._id = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+  function loadPosts() {
+    try { const r = localStorage.getItem('chii_v3_posts'); return r ? JSON.parse(r) : DEFAULT_POSTS; } catch { return DEFAULT_POSTS; }
+  }
+  function savePosts(arr) {
+    try { localStorage.setItem('chii_v3_posts', JSON.stringify(arr)); } catch {}
+  }
+  let posts = loadPosts();
+
+  function getAuth() {
+    try { const r = localStorage.getItem('chii_v3_auth'); return r ? JSON.parse(r) : {}; } catch { return {}; }
+  }
+  function setAuth(o) { try { localStorage.setItem('chii_v3_auth', JSON.stringify(o)); } catch {} }
+
+  // === NAV ===
+  function goto(view) {
+    currentView = view;
+    document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === 'view-' + view));
+    document.querySelectorAll('.nav-link').forEach(b => b.classList.toggle('active', b.dataset.goto === view));
+    if (view === 'home') mountCalendar('homeCalMount');
+    if (view === 'cal') mountCalendar('fullCalMount');
+    if (view === 'items') renderProducts();
+    if (view === 'board') renderBoards();
+    if (view === 'calc') renderChart();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.querySelectorAll('[data-goto]').forEach(el => el.addEventListener('click', () => goto(el.dataset.goto)));
+  document.querySelectorAll('[data-country-jump]').forEach(el => el.addEventListener('click', () => {
+    prodCountry = el.dataset.countryJump; goto('items');
+  }));
+
+  document.getElementById('globalSearch').addEventListener('input', (e) => {
+    searchQuery = e.target.value.trim().toLowerCase();
+    renderBoards();
+    renderProducts();
+    renderMountedCalendar();
+  });
+
+  // === BANNERS ===
+  function ddayText(iso) {
+    const diff = new Date(iso).getTime() - Date.now();
+    if (diff <= 0) return '진행/종료';
+    const d = Math.floor(diff / 86400000);
+    return d === 0 ? 'D-DAY' : `D-${d}`;
+  }
+  function renderBanners() {
+    const track = document.getElementById('bannerTrack');
+    const dots = document.getElementById('bannerDots');
+    track.innerHTML = BANNERS.map((b, i) => `
+      <div class="banner-slide ${b.theme}">
+        <div>
+          <div class="banner-meta">
+            <span class="banner-pill">${b.country} · ${b.tag}</span>
+            <span class="banner-dday mono">${ddayText(b.ddayTarget)}</span>
+          </div>
+          <h2 class="banner-title">${b.title}</h2>
+          <p class="banner-desc">${b.desc}</p>
+          <button class="banner-cta" data-bidx="${i}">${b.cta} →</button>
+        </div>
+        <div class="banner-right">
+          <div class="banner-big-date mono">${b.bigDate}</div>
+          <div class="banner-sub-date">${b.subDate}</div>
+        </div>
+      </div>`).join('');
+    dots.innerHTML = BANNERS.map((_, i) => `<button class="banner-dot ${i===0?'active':''}" data-dot="${i}"></button>`).join('');
+    track.querySelectorAll('[data-bidx]').forEach(btn => btn.addEventListener('click', () => BANNERS[Number(btn.dataset.bidx)].action()));
+    const slides = () => track.querySelectorAll('.banner-slide');
+    let idx = 0;
+    const go = (n) => {
+      idx = (n + BANNERS.length) % BANNERS.length;
+      slides()[idx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      dots.querySelectorAll('.banner-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+    };
+    document.getElementById('bannerPrev').onclick = () => go(idx - 1);
+    document.getElementById('bannerNext').onclick = () => go(idx + 1);
+    dots.querySelectorAll('.banner-dot').forEach(d => d.onclick = () => go(Number(d.dataset.dot)));
+  }
+
+  // === BOARD ===
+  function renderBoards() {
+    ['homeBoardFilters', 'fullBoardFilters'].forEach(id => {
+      const el = document.getElementById(id);
+      el.innerHTML = BOARD_CATS.map(c => `<button class="pill ${c===boardCat?'active':''}" data-bcat="${c}">${c}</button>`).join('');
+      el.querySelectorAll('.pill').forEach(b => b.onclick = () => { boardCat = b.dataset.bcat; renderBoards(); });
+    });
+    const filtered = posts.filter(p =>
+      (boardCat === '전체' || p.cat === boardCat) &&
+      (!searchQuery || p.title.toLowerCase().includes(searchQuery) || p.content.toLowerCase().includes(searchQuery))
+    );
+    const makeHtml = (arr) => arr.length ? arr.map(p => `
+      <div class="post-row" data-pid="${p.id}">
+        <div class="post-main">
+          <span class="post-badge ${p.cat}">${p.cat}</span>
+          <span class="post-title">${p.title}</span>
+          <span class="post-cmt">[${(p.comments||[]).length}]</span>
+        </div>
+        <div class="post-meta">
+          <span>${p.author}</span><span>${p.board}</span><span>${p.date}</span><span>조회 ${p.views}</span><span>👍 ${p.likes}</span>
+        </div>
+      </div>`).join('') : `<div style="padding:20px; text-align:center; color:var(--ink-muted);">검색 결과가 없어요.</div>`;
+    ['homePostList', 'fullPostList'].forEach(id => {
+      const el = document.getElementById(id);
+      el.innerHTML = makeHtml(filtered);
+      el.querySelectorAll('.post-row').forEach(r => r.onclick = () => openPost(Number(r.dataset.pid)));
+    });
+  }
+
+  function openPost(id) {
+    const p = posts.find(x => x.id === id); if (!p) return;
+    activePostId = id;
+    p.views = (p.views || 0) + 1; savePosts(posts);
+    const badge = document.getElementById('postModalBadge');
+    badge.className = 'post-badge ' + p.cat; badge.textContent = p.cat;
+    document.getElementById('postModalTitle').textContent = p.title;
+    document.getElementById('postModalMeta').textContent = `${p.author} · ${p.board} · ${p.date} · 조회 ${p.views}`;
+    document.getElementById('postModalContent').textContent = p.content;
+    document.getElementById('postModalLikes').textContent = p.likes;
+    renderComments(p);
+    document.getElementById('postModal').classList.add('open');
+    renderBoards();
+  }
+  function renderComments(p) {
+    const arr = p.comments || [];
+    document.getElementById('cmtCount').textContent = arr.length;
+    document.getElementById('cmtList').innerHTML = arr.length
+      ? arr.map(c => `<div class="cmt-item"><strong>${c.n}</strong> · ${c.t}</div>`).join('')
+      : `<div style="font-size:13px; color:var(--ink-muted); margin-bottom:8px;">첫 댓글을 남겨 보세요!</div>`;
+  }
+  document.getElementById('likePostBtn').onclick = () => {
+    const p = posts.find(x => x.id === activePostId); if (!p) return;
+    p.likes = (p.likes || 0) + 1; savePosts(posts);
+    document.getElementById('postModalLikes').textContent = p.likes;
+    renderBoards();
+  };
+  document.getElementById('cmtForm').onsubmit = (e) => {
+    e.preventDefault();
+    const p = posts.find(x => x.id === activePostId); if (!p) return;
+    const n = document.getElementById('cmtNick').value.trim() || '익명';
+    const t = document.getElementById('cmtText').value.trim(); if (!t) return;
+    p.comments = p.comments || []; p.comments.push({ n, t }); savePosts(posts);
+    document.getElementById('cmtText').value = '';
+    renderComments(p); renderBoards(); toast('댓글 등록 완료!');
+  };
+
+  ['openWriteBtn', 'openWriteBtn2', 'openWriteBtn3'].forEach(id => {
+    document.getElementById(id).onclick = () => document.getElementById('writeModal').classList.add('open');
+  });
+  document.getElementById('writeForm').onsubmit = (e) => {
+    e.preventDefault();
+    const now = new Date();
+    const ds = `${String(now.getFullYear()).slice(2)}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`;
+    const np = {
+      id: Date.now(),
+      cat: document.getElementById('wCat').value,
+      author: document.getElementById('wNick').value.trim(),
+      board: '자유',
+      title: document.getElementById('wTitle').value.trim(),
+      content: document.getElementById('wContent').value.trim(),
+      date: ds, views: 1, likes: 0, comments: []
+    };
+    posts.unshift(np); savePosts(posts);
+    document.getElementById('writeForm').reset();
+    document.getElementById('writeModal').classList.remove('open');
+    renderBoards(); toast('새 글이 등록됐어요!');
+  };
+
+  // === FULL-GRID CALENDAR ===
+  let currentCalMount = 'homeCalMount';
+  function mountCalendar(mountId) {
+    currentCalMount = mountId;
+    document.getElementById('homeCalMount').innerHTML = '';
+    document.getElementById('fullCalMount').innerHTML = '';
+    const tpl = document.getElementById('calTemplate').content.cloneNode(true);
+    document.getElementById(mountId).appendChild(tpl);
+    renderMountedCalendar();
+  }
+  function renderMountedCalendar() {
+    const root = document.getElementById(currentCalMount);
+    if (!root || !root.querySelector('[data-role="monthLabel"]')) return;
+
+    root.querySelectorAll('[data-cmode]').forEach(b => {
+      b.classList.toggle('active', b.dataset.cmode === calMode);
+      b.onclick = () => { calMode = b.dataset.cmode; renderMountedCalendar(); };
+    });
+    root.querySelectorAll('[data-mshift]').forEach(b => {
+      b.onclick = () => {
+        calMonth += Number(b.dataset.mshift);
+        if (calMonth < 0) { calMonth = 11; calYear--; }
+        if (calMonth > 11) { calMonth = 0; calYear++; }
+        renderMountedCalendar();
+      };
+    });
+
+    const catStrip = root.querySelector('[data-role="catStrip"]');
+    catStrip.innerHTML = CAT_LIST.map(c => `<button class="cat-btn ${calCat===c.id?'active':''}" data-cat="${c.id}"><span class="cat-circle">${c.ico}</span><span>${c.label}</span></button>`).join('')
+      + `<div class="cat-sep"></div>`
+      + COUNTRY_LIST.map(c => `<button class="cat-btn ${calCountry===c.id?'active':''}" data-cty="${c.id}"><span class="cat-circle">${c.ico}</span><span>${c.label}</span></button>`).join('');
+    catStrip.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { calCat = b.dataset.cat; renderMountedCalendar(); });
+    catStrip.querySelectorAll('[data-cty]').forEach(b => b.onclick = () => { calCountry = (calCountry===b.dataset.cty?'ALL':b.dataset.cty); renderMountedCalendar(); });
+
+    root.querySelector('[data-role="monthLabel"]').textContent = `${calYear}년 ${calMonth+1}월`;
+
+    const body = root.querySelector('[data-role="calBody"]');
+    const evs = EVENTS.filter(ev =>
+      ev.y === calYear && ev.m === calMonth &&
+      (calCat === 'ALL' || ev.cat === calCat) &&
+      (calCountry === 'ALL' || ev.country === calCountry) &&
+      (!searchQuery || ev.title.toLowerCase().includes(searchQuery) || ev.desc.toLowerCase().includes(searchQuery))
+    );
+
+    if (calMode === 'list') {
+      body.innerHTML = evs.length ? `<div class="cal-list">${evs.map(ev => `
+        <div class="cal-list-row">
+          <div>
+            <span class="ev-tag ${ev.cat}">${ev.cat}</span>
+            <span class="badge ${ev.country}" style="margin-left:4px;">${ev.country==='KR'?'한국':ev.country==='JP'?'일본':'중국'}</span>
+            <strong style="margin-left:6px;">${ev.m+1}/${ev.d} · ${ev.title}</strong>
+            <div style="font-size:12.5px; color:var(--ink-sub); margin-top:2px;">${ev.desc}</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <a class="btn" href="${gCalUrl(ev)}" target="_blank" rel="noopener">구글 캘린더</a>
+            <button class="btn" onclick="window._ics(${EVENTS.indexOf(ev)})">알림(.ics)</button>
+          </div>
+        </div>`).join('')}</div>` : `<div style="padding:20px; text-align:center; color:var(--ink-muted);">해당 조건의 일정이 없어요.</div>`;
+      return;
+    }
+
+    const firstDow = new Date(calYear, calMonth, 1).getDay();
+    const dim = new Date(calYear, calMonth + 1, 0).getDate();
+    let html = `<div class="cal-scroll"><div class="cal-table"><div class="cal-wrow"><div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div></div><div class="cal-days">`;
+    for (let i = 0; i < firstDow; i++) html += `<div class="cday other"></div>`;
+    for (let d = 1; d <= dim; d++) {
+      const dow = (firstDow + d - 1) % 7;
+      const isToday = (calYear === 2026 && calMonth === 11 && d === 22);
+      const dayEvs = evs.filter(e => e.d === d);
+      const shown = dayEvs.slice(0, 3).map(e => `<div class="ev-chip"><span class="ev-tag ${e.cat}">${e.cat}</span><span>${e.title}</span></div>`).join('');
+      const more = dayEvs.length > 3 ? `<div class="ev-more">+${dayEvs.length - 3}</div>` : '';
+      html += `<div class="cday ${dow===0?'sun':dow===6?'sat':''} ${isToday?'today':''}" data-day="${d}">
+        <div class="cday-num"><span class="${isToday?'cday-badge':''}">${d}</span></div>${shown}${more}
+      </div>`;
+    }
+    const rem = (7 - ((firstDow + dim) % 7)) % 7;
+    for (let i = 0; i < rem; i++) html += `<div class="cday other"></div>`;
+    html += `</div></div></div>`;
+    body.innerHTML = html;
+    body.querySelectorAll('[data-day]').forEach(cell => cell.onclick = () => openDay(calYear, calMonth, Number(cell.dataset.day)));
+  }
+
+  function gCalUrl(ev) {
+    return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('[치이카와] '+ev.title)}&dates=${ev.gStart}/${ev.gEnd}&details=${encodeURIComponent(ev.desc)}`;
+  }
+  window._ics = (idx) => {
+    const ev = EVENTS[idx]; if (!ev) return;
+    const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Chiikawa Portal//KO','BEGIN:VEVENT',`DTSTART:${ev.gStart}`,`DTEND:${ev.gEnd}`,`SUMMARY:[치이카와] ${ev.title}`,`DESCRIPTION:${ev.desc}`,'BEGIN:VALARM','TRIGGER:-PT10M','ACTION:DISPLAY','DESCRIPTION:10분 전 알림','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar'})); a.download = `chiikawa-${ev.m+1}-${ev.d}.ics`; a.click();
+    toast('10분 전 알림(.ics) 저장했어요!');
+  };
+  function openDay(y, m, d) {
+    document.getElementById('dayModalTitle').textContent = `${m+1}월 ${d}일 일정`;
+    const list = EVENTS.filter(e => e.y===y && e.m===m && e.d===d);
+    document.getElementById('dayModalBody').innerHTML = list.length ? list.map(ev => `
+      <div style="border:1px solid var(--line); border-radius:12px; padding:12px; margin-bottom:10px;">
+        <div style="margin-bottom:4px;"><span class="ev-tag ${ev.cat}">${ev.cat}</span> <span class="badge ${ev.country}">${ev.country==='KR'?'한국':ev.country==='JP'?'일본':'중국'}</span></div>
+        <div style="font-weight:800; font-size:15px;">${ev.title}</div>
+        <div style="font-size:13px; color:var(--ink-sub); margin:4px 0 10px;">${ev.desc}</div>
+        <div style="display:flex; gap:6px;">
+          <a class="btn primary" href="${gCalUrl(ev)}" target="_blank" rel="noopener">구글 캘린더 추가</a>
+          <button class="btn" onclick="window._ics(${EVENTS.indexOf(ev)})">폰 알림(.ics)</button>
+        </div>
+      </div>`).join('') : `<div style="color:var(--ink-muted);">이 날짜에는 등록된 일정이 없어요.</div>`;
+    document.getElementById('dayModal').classList.add('open');
+  }
+
+  // === PRODUCTS ===
+  function renderProducts() {
+    document.getElementById('prodCountryBar').innerHTML = ['ALL','KR','JP','CN'].map(c =>
+      `<button class="pill ${prodCountry===c?'active':''}" data-pc="${c}">${c==='ALL'?'전체':c==='KR'?'한국':c==='JP'?'일본':'중국'}</button>`
+    ).join('');
+    document.querySelectorAll('[data-pc]').forEach(b => b.onclick = () => { prodCountry = b.dataset.pc; renderProducts(); });
+
+    document.getElementById('charFilterBar').innerHTML = CHARS.map(ch => {
+      const mini = ch==='치이카와' ? ANIMAL_SVG.hamster.replace(/width="\d+" height="\d+"/, 'width="18" height="18"')
+        : ch==='하치와레' ? ANIMAL_SVG.cat.replace(/width="\d+" height="\d+"/, 'width="18" height="18"')
+        : ch==='우사기' ? ANIMAL_SVG.rabbit.replace(/width="\d+" height="\d+"/, 'width="18" height="18"')
+        : '';
+      return `<button class="pill ${prodChar===ch?'active':''}" data-ch="${ch}" style="display:inline-flex;align-items:center;gap:5px;">${mini}${ch}</button>`;
+    }).join('');
+    document.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { prodChar = b.dataset.ch; renderProducts(); });
+
+    const arr = PRODUCTS.filter(p =>
+      (prodCountry==='ALL' || p.country===prodCountry) &&
+      (prodChar==='전체' || p.chars.includes(prodChar)) &&
+      (!searchQuery || p.title.toLowerCase().includes(searchQuery))
+    );
+    document.getElementById('prodGrid').innerHTML = arr.map(p => `
+      <div class="prod-card">
+        <div class="prod-thumb ${p.country}">${logoForChar(p.chars, 46)}<span>${p.tag}</span></div>
+        <div style="flex:1; min-width:0;">
+          <div style="display:flex; gap:4px; margin-bottom:4px;"><span class="badge ${p.country}">${p.country==='KR'?'한국':p.country==='JP'?'일본':'중국'}</span><span class="badge ${p.status}">${p.statusLabel}</span></div>
+          <div style="font-weight:800; font-size:14px; margin-bottom:2px;">${p.title}</div>
+          <div style="font-size:12px; color:var(--ink-muted);">${p.date}</div>
+          <div class="mono" style="font-weight:800; margin:4px 0 8px;">${p.price}</div>
+          <div style="display:flex; gap:6px;"><a class="btn" href="${p.url}" target="_blank" rel="noopener">공식 ↗</a><button class="btn primary" onclick="window._jumpCalc('${p.id}')">플미 계산</button></div>
+        </div>
+      </div>`).join('');
+  }
+  window._jumpCalc = (id) => { loadPreset(id); goto('calc'); };
+
+  // === CALC ===
+  const rIn = document.getElementById('retailInput'), curSel = document.getElementById('currencySelect'), fxIn = document.getElementById('fxInput'), qIn = document.getElementById('qtyInput'), feeIn = document.getElementById('feeInput'), usdIn = document.getElementById('usdFxInput'), mIn = document.getElementById('marketInput');
+  function loadPreset(pid) {
+    const p = PRESETS.find(x => x.id === pid) || PRESETS[0];
+    activePresetId = p.id; rIn.value = p.retail; curSel.value = p.currency; fxIn.value = p.fx; feeIn.value = p.fee; mIn.value = p.market; qIn.value = 1;
+    renderPresets(); calcUpdate(); renderChart();
+  }
+  function renderPresets() {
+    document.getElementById('presetBar').innerHTML = PRESETS.map(p => `<button class="pill ${p.id===activePresetId?'active':''}" data-pr="${p.id}">${p.label}</button>`).join('');
+    document.querySelectorAll('[data-pr]').forEach(b => b.onclick = () => loadPreset(b.dataset.pr));
+  }
+  function calcUpdate() {
+    const retailKrw = (parseFloat(rIn.value)||0) * (parseFloat(fxIn.value)||1);
+    const total = (parseFloat(mIn.value)||0) + (parseFloat(feeIn.value)||0);
+    const diff = total - retailKrw, pct = retailKrw ? diff/retailKrw*100 : 0;
+    document.getElementById('premiumPct').textContent = `${pct>=0?'+':''}${pct.toFixed(1)}%`;
+    document.getElementById('premiumDiff').textContent = diff>=0 ? `정가보다 +${fmt(diff)}원 비쌈` : `정가보다 ${fmt(Math.abs(diff))}원 저렴`;
+    const vb = document.getElementById('verdictBadge');
+    vb.className = 'verdict ' + (pct<=0?'good':pct<=70?'warn':'hot');
+    vb.textContent = pct<=0?'정가 이하':pct<=30?'소폭 플미':pct<=70?'플미 주의':'과열 플미';
+    const cb = document.getElementById('customsBadge'), cf = document.getElementById('customsFill'), cd = document.getElementById('customsDetail');
+    if (curSel.value === 'KRW') { cb.className='verdict good'; cb.textContent='국내 구매'; cf.style.width='0%'; cd.textContent='국내 정발 상품은 관부가세 대상이 아니에요.'; }
+    else {
+      const qty = Math.max(1, parseInt(qIn.value,10)||1);
+      const orderKrw = retailKrw * qty, usd = orderKrw / (parseFloat(usdIn.value)||1400);
+      cf.style.width = Math.min(100, usd/150*100) + '%';
+      if (usd <= 150) { cb.className='verdict good'; cb.textContent='면세 안전'; cf.style.background='var(--good)'; cd.textContent=`${qty}개 약 $${usd.toFixed(1)} (${fmt(orderKrw)}원) / $150 한도 내`; }
+      else { cb.className='verdict hot'; cb.textContent='과세 주의'; cf.style.background='var(--hot)'; cd.textContent=`${qty}개 약 $${usd.toFixed(1)} 초과! 예상 세금 약 ${fmt(orderKrw*0.188)}원 추정`; }
+    }
+  }
+  function getPts(pid) { try { return JSON.parse(localStorage.getItem('chii_pts_'+pid)||'[]'); } catch { return []; } }
+  function renderChart() {
+    const p = PRESETS.find(x => x.id === activePresetId) || PRESETS[0];
+    document.getElementById('chartTitle').textContent = `${p.label} 시세 추이`;
+    const pts = p.sample.concat(getPts(p.id));
+    const retailKrw = (parseFloat(rIn.value)||0)*(parseFloat(fxIn.value)||1);
+    const vals = pts.map(x=>x.p).concat(retailKrw>0?[retailKrw]:[]);
+    const minV = Math.min(...vals)*0.9, maxV = Math.max(...vals)*1.08, range = Math.max(maxV-minV, 1000);
+    const W=360, H=200, pL=48, pR=16, pT=18, pB=28;
+    const xOf = i => pts.length===1 ? pL+(W-pL-pR)/2 : pL+(i/(pts.length-1))*(W-pL-pR);
+    const yOf = v => pT+(1-(v-minV)/range)*(H-pT-pB);
+    let s = '';
+    for (let t=0;t<=2;t++){ const v=minV+range*t/2, y=yOf(v); s+=`<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="#E5E8EB"/><text x="${pL-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#8B95A1">${Math.round(v/1000)}k</text>`; }
+    if (retailKrw>0){ const ry=yOf(retailKrw); s+=`<line x1="${pL}" y1="${ry}" x2="${W-pR}" y2="${ry}" stroke="#0F9D58" stroke-dasharray="4 4"/>`; }
+    s += `<path d="${pts.map((pt,i)=>`${i?'L':'M'} ${xOf(i)} ${yOf(pt.p)}`).join(' ')}" fill="none" stroke="#3182F6" stroke-width="2.5"/>`;
+    pts.forEach((pt,i)=>{ s+=`<circle cx="${xOf(i)}" cy="${yOf(pt.p)}" r="5" fill="#fff" stroke="#3182F6" stroke-width="2.5" data-ci="${i}" style="cursor:pointer"/><text x="${xOf(i)}" y="${H-8}" text-anchor="middle" font-size="10" fill="#8B95A1">${pt.d}</text>`; });
+    const el = document.getElementById('priceChart'); el.innerHTML = s;
+    el.querySelectorAll('[data-ci]').forEach(c => c.onclick = () => { const pt = pts[Number(c.dataset.ci)]; document.getElementById('chartTip').textContent = `${pt.d} · ${fmt(pt.p)}원`; });
+  }
+  document.getElementById('addPointBtn').onclick = () => {
+    const v = parseFloat(document.getElementById('newPointPrice').value); if (!v||v<=0) return;
+    const now = new Date(), d = `${now.getMonth()+1}/${now.getDate()}`;
+    const arr = getPts(activePresetId); arr.push({d, p:Math.round(v)});
+    try { localStorage.setItem('chii_pts_'+activePresetId, JSON.stringify(arr)); } catch {}
+    mIn.value = Math.round(v); document.getElementById('newPointPrice').value = '';
+    calcUpdate(); renderChart(); toast('시세 기록 완료!');
+  };
+  [rIn, fxIn, qIn, feeIn, usdIn, mIn, curSel].forEach(el => el.addEventListener('input', () => { calcUpdate(); renderChart(); }));
+
+  // === AUTH ===
+  function renderAuth() {
+    const st = getAuth(); let done = 0;
+    document.getElementById('authList').innerHTML = AUTH_ITEMS.map(it => {
+      const ck = !!st[it.id]; if (ck) done++;
+      return `<label class="check-item ${ck?'checked':''}"><input type="checkbox" data-ai="${it.id}" ${ck?'checked':''} style="width:18px;height:18px;accent-color:#0F9D58;" /><div><div style="font-weight:700;font-size:14px;">${it.title}</div><div style="font-size:12px;color:var(--ink-sub);">${it.sub}</div></div></label>`;
+    }).join('');
+    document.getElementById('authScore').textContent = `${done} / ${AUTH_ITEMS.length}개 확인됨`;
+    document.querySelectorAll('[data-ai]').forEach(cb => cb.onchange = () => { const n = getAuth(); n[cb.dataset.ai] = cb.checked; setAuth(n); renderAuth(); });
+  }
+  document.getElementById('resetAuthBtn').onclick = () => { setAuth({}); renderAuth(); toast('초기화했어요.'); };
+
+  // Close Modals
+  document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => document.getElementById(b.dataset.close).classList.remove('open'));
+  document.querySelectorAll('.modal-bg').forEach(bg => bg.onclick = (e) => { if (e.target === bg) bg.classList.remove('open'); });
+
+  // Init
+  renderBanners();
+  renderBoards();
+  mountCalendar('homeCalMount');
+  renderProducts();
+  renderPresets();
+  calcUpdate();
+  renderChart();
+  renderAuth();
+})();
+</script>
+</body>
+</html>
