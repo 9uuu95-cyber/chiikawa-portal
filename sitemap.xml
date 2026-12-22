@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 도메인을 연결하면 아래 loc의 도메인(https://chiikawa-portal.9uuu95.workers.dev)만 교체하세요. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://chiikawa-portal.9uuu95.workers.dev/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

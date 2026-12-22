@@ -810,6 +810,41 @@
   .pm-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .pm-credit { position: absolute; right: 8px; bottom: 8px; font-size: 10.5px; color: var(--ink-muted); background: rgba(255,255,255,.85); padding: 2px 6px; border-radius: 6px; }
   .pm-summary { margin-top: 2px; }
+  /* === v9.3.0 캐릭터 소개 탭 === */
+  .char-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .char-pill-bar { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+  .char-sort { height: 38px; border-radius: 999px; border: 1px solid var(--line-strong); background: #fff; padding: 0 12px; font-size: 12.5px; font-weight: 700; color: var(--ink-sub); }
+  .char-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+  .char-card { position: relative; border: 1px solid var(--line); border-radius: 18px; background: #fff; padding: 15px 8px 12px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; min-height: 44px; transition: box-shadow .15s, transform .15s, border-color .15s; overflow: hidden; font-family: inherit; color: inherit; }
+  .char-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); border-color: var(--line-strong); }
+  .char-card:active { transform: scale(.98); }
+  .char-card:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+  .char-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--ch-color, var(--primary)); }
+  .char-thumb { width: 88px; height: 88px; border-radius: 50%; background: var(--ch-soft, var(--primary-bg)); display: flex; align-items: center; justify-content: center; overflow: hidden; border: 2px solid var(--ch-soft, var(--primary-bg)); margin-top: 2px; }
+  .char-thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .char-thumb .char-emoji { font-size: 40px; line-height: 1; }
+  .char-name { font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.25; word-break: keep-all; }
+  .char-meta { font-size: 11px; font-weight: 700; color: var(--ink-muted); }
+  .char-newdot { position: absolute; top: 8px; right: 8px; font-size: 10px; font-weight: 800; background: linear-gradient(90deg, #F3EEFF, #E3F3FF); color: #6D28D9; padding: 2px 6px; border-radius: 999px; }
+  .char-empty { grid-column: 1 / -1; padding: 28px; text-align: center; color: var(--ink-muted); }
+  .cm-headline { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; flex-wrap: wrap; }
+  .cm-name { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.2; }
+  .cm-sub { font-size: 12.5px; color: var(--ink-muted); font-weight: 700; margin-bottom: 10px; }
+  .cm-color { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--bg-soft); color: var(--ink-sub); border: 1px solid var(--line); }
+  .cm-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,.08); }
+  .cm-media { position: relative; border-radius: 14px; overflow: hidden; background: var(--bg-soft); aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; border: 1px solid var(--line); }
+  .cm-media img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .cm-fallback { display: none; width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #fff; font-weight: 800; }
+  .cm-fallback .big { font-size: 54px; line-height: 1; }
+  .cm-intro { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; padding: 12px 13px; font-size: 14px; line-height: 1.6; font-weight: 600; color: var(--ink); margin-bottom: 12px; word-break: keep-all; }
+  .cm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .cm-chip { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--line-strong); color: var(--ink-sub); }
+  .cm-chip strong { color: var(--ink); font-weight: 800; margin-right: 3px; }
+  .cm-facts { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .cm-facts th, .cm-facts td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; line-height: 1.5; }
+  .cm-facts th { width: 92px; color: var(--ink-muted); font-weight: 800; white-space: nowrap; }
+  .cm-facts td { color: var(--ink); word-break: keep-all; }
+  .cm-foot { margin-top: 10px; font-size: 11px; color: var(--ink-muted); line-height: 1.5; }
 </style>
 </head>
 <body>
@@ -826,6 +861,7 @@
       <button class="nav-link" data-goto="popup">팝업/카페</button>
       <button class="nav-link" data-goto="items">신상품</button>
       <button class="nav-link" data-goto="board">커뮤니티<span class="nav-new">N</span></button>
+      <button class="nav-link" data-goto="chars">캐릭터 소개</button>
     </nav>
 
     <div class="search-wrap">
@@ -923,6 +959,22 @@
     </div>
   </section>
 
+  <!-- CHARACTERS VIEW (v9.3.0) -->
+  <section class="view-section" id="view-chars">
+    <div class="sec-head">
+      <h2 class="sec-title" id="charsTitle">🎀 산리오 캐릭터 소개</h2>
+    </div>
+    <div style="font-size:12.5px; color:var(--ink-sub); margin:-4px 0 12px;" id="charsSub">카드를 누르면 공식 프로필이 열려요 · 산리오 공식 캐릭터 페이지 기준</div>
+    <div class="char-toolbar">
+      <div class="char-pill-bar" id="charEraBar"></div>
+      <select id="charSort" class="char-sort" aria-label="정렬">
+        <option value="debut">데뷔순</option>
+        <option value="name">가나다순</option>
+      </select>
+    </div>
+    <div class="char-grid" id="charGrid"></div>
+  </section>
+
   <!-- CALCULATOR VIEW -->
   <section class="view-section" id="view-calc">
     <div class="grid-2">
@@ -980,7 +1032,7 @@
 
   <div class="footer">
     <div class="disclaimer">산리오.zip은 팬이 운영하는 비공식 정보 사이트로, 원작자 및 권리사와 관련이 없습니다. 작품과 캐릭터의 모든 권리는 원작자와 권리사에 있으며, 권리자 요청 시 즉시 수정·삭제합니다.</div>
-    산리오.zip (산리오 캐릭터즈 비공식 팬 정보 사이트 v9.0)<br />
+    산리오.zip (산리오 캐릭터즈 비공식 팬 정보 사이트 v9.3.0)<br />
     실제 일정·재고·금액은 각 공식 채널과 관세청을 확인하세요.
   </div>
 </main>
@@ -1053,6 +1105,27 @@
     <a class="btn primary pm-link" id="productModalLink" href="#" target="_blank" rel="noopener">공식 페이지 바로가기 ↗</a>
     <div class="pm-media" id="productModalMedia"></div>
     <div class="post-body-wrap pm-summary" id="productModalSummary"></div>
+  </div>
+</div>
+
+<!-- Character Profile Modal (v9.3.0) -->
+<div class="modal-bg" id="charModal">
+  <div class="modal" id="charModalBox">
+    <div class="modal-head">
+      <span style="font-size:12.5px; font-weight:800; color:var(--ink-muted);">🎀 캐릭터 프로필</span>
+      <button class="modal-close" data-close="charModal">×</button>
+    </div>
+    <div class="cm-headline">
+      <h3 class="cm-name" id="charModalName"></h3>
+      <span class="cm-color" id="charModalColor"></span>
+    </div>
+    <div class="cm-sub" id="charModalSub"></div>
+    <a class="btn primary pm-link" id="charModalLink" href="#" target="_blank" rel="noopener">공식 캐릭터 페이지 ↗</a>
+    <div class="cm-media" id="charModalMedia"></div>
+    <div class="cm-chips" id="charModalChips"></div>
+    <div class="cm-intro" id="charModalIntro"></div>
+    <table class="cm-facts" id="charModalFacts"></table>
+    <div class="cm-foot" id="charModalFoot"></div>
   </div>
 </div>
 
@@ -1168,6 +1241,70 @@
   ];
 
   const EVENTS = [
+  {
+    "y": 2026,
+    "m": 9,
+    "d": 16,
+    "cat": "발매",
+    "country": "KR",
+    "title": "다이소 산리오캐릭터즈 프룻프렌드 양치컵 전 5종 발매",
+    "desc": "각 1,500원 · 사과(헬로키티&케로케로케로피) · 딸기(포차코&마이멜로디) · 블루베리(쿠로미&배드바츠마루) · 머스캣(폼폼푸린&시나모롤) · 레몬(턱시도샘&한교동) · 전국 다이소 매장·다이소몰 · 다이소 공식 블로그 2026-10-16 공개",
+    "gStart": "20261016T000000Z",
+    "gEnd": "20261016T010000Z",
+    "url": "https://m.blog.naver.com/daisoblog/224443398004",
+    "urlLabel": "다이소 공식 블로그 ↗",
+    "short": "다이소 프룻 양치컵",
+    "img": "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMTZfMjU3/MDAxNzkyMTA5NDI2Nzcy.099tEFD50u9jBNw5TSGJsRfaGLVch5ownf_v1g0UVEYg.QctPHhazam-JPwb43ksQzF1a6YLFJ_DaliT2QakoLsQg.JPEG/%EC%9D%B4%EB%8B%AC%EC%8B%A0_2-2.jpg?type=w800",
+    "credit": "© DAISO / © SANRIO"
+  },
+  {
+    "y": 2026,
+    "m": 10,
+    "d": 4,
+    "cat": "발매",
+    "country": "KR",
+    "title": "다이소 × 폼폼푸린 30주년 기념 랜덤 굿즈 발매",
+    "desc": "2026-11-04 12:00 다이소몰 판매 시작 · 11-03 매장 순차 입고 · 랜덤 스트링 파우치(363033209)·랜덤 링 파우치(363033210) 각 전 6종 랜덤 · 액세서리 케이스(363033327) · 각 1,500원",
+    "gStart": "20261104T030000Z",
+    "gEnd": "20261104T040000Z",
+    "url": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=363033209",
+    "urlLabel": "다이소몰 상품 페이지 ↗",
+    "short": "다이소 푸린 30주년",
+    "img": "https://cdn.sanity.io/images/3pe6cvt2/production/9c612b79751831b7cdfe6ce115b1f892eb4ea8c6-1639x2048.jpg?w=800&q=80&auto=format",
+    "credit": "© DAISO Korea / © SANRIO"
+  },
+  {
+    "y": 2026,
+    "m": 10,
+    "d": 16,
+    "cat": "발매",
+    "country": "JP",
+    "title": "다이소 산리오캐릭터즈 플라모데자인 시리즈 발매",
+    "desc": "전 품목 각 110엔(세금 포함) · 미니 러버 키홀더·플랫 파우치 S·체인 달린 지퍼 케이스·카드 미러·스티커(각 전 8종 블라인드) · 소물 케이스 2P 4종 · 헬로키티·마이멜로디·쿠로미·시나모롤·포차코·폼폼푸린·한교동·배드바츠마루",
+    "gStart": "20261116T000000Z",
+    "gEnd": "20261116T010000Z",
+    "url": "https://www.daiso-sangyo.co.jp/item/52029",
+    "urlLabel": "DAISO 공식 신상품 ↗",
+    "short": "다이소 플라모데자인",
+    "img": "https://www.daiso-sangyo.co.jp/wp-content/uploads/2026/11/3765ac4a5f5b870c4034977681feb1e7.jpg",
+    "credit": "© DAISO / © 2026 SANRIO CO., LTD."
+  },
+  {
+    "y": 2026,
+    "m": 11,
+    "d": 13,
+    "cat": "발매",
+    "country": "JP",
+    "title": "다이소 산리오캐릭터즈 레트로 시리즈 발매",
+    "desc": "각 110엔(세금 포함), 슬라이드 캔 220엔 · 미니 앨범 키홀더·플랫 파우치 S·클리어 파일 A6·메모 패드·러버 클립·스티커·아크릴 마커 참 + 슬라이드 캔 · 전 8캐릭터 블라인드(헬로키티·마이멜로디·포차코·케로케로케로피·턱시도샘·리틀트윈스타즈·마로크림·아히루노페클)",
+    "gStart": "20261213T000000Z",
+    "gEnd": "20261213T010000Z",
+    "url": "https://www.daiso-sangyo.co.jp/item/52563",
+    "urlLabel": "DAISO 공식 신상품 ↗",
+    "short": "다이소 레트로",
+    "img": "https://www.daiso-sangyo.co.jp/wp-content/uploads/2026/12/5a88517a7d955d0b3fb29de4261199dd.jpg",
+    "credit": "© DAISO / © 2026 SANRIO CO., LTD."
+  },
   {
     "y": 2026,
     "m": 11,
@@ -2198,6 +2335,102 @@
 ];
 
   const PRODUCTS = [
+  {
+    "id": "daiso_kr_fruit_cup",
+    "country": "KR",
+    "tag": "다이소",
+    "isNew": false,
+    "title": "다이소 산리오캐릭터즈 프룻프렌드 양치컵 (전 5종)",
+    "date": "2026-10-16 다이소 공식 블로그 공개 · 전국 다이소 매장·다이소몰",
+    "price": "각 1,500원",
+    "status": "open",
+    "statusLabel": "판매중(매장 재고별)",
+    "chars": [
+      "헬로키티",
+      "케로케로케로피",
+      "포차코",
+      "마이멜로디",
+      "쿠로미",
+      "배드바츠마루",
+      "폼폼푸린",
+      "시나모롤",
+      "턱시도샘",
+      "한교동"
+    ],
+    "url": "https://m.blog.naver.com/daisoblog/224443398004",
+    "img": "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMTZfMjU3/MDAxNzkyMTA5NDI2Nzcy.099tEFD50u9jBNw5TSGJsRfaGLVch5ownf_v1g0UVEYg.QctPHhazam-JPwb43ksQzF1a6YLFJ_DaliT2QakoLsQg.JPEG/%EC%9D%B4%EB%8B%AC%EC%8B%A0_2-2.jpg?type=w800",
+    "credit": "© DAISO / © SANRIO",
+    "summary": "> **핵심:** ==각 1,500원== — 산리오캐릭터즈 프룻프렌드 양치컵 전 5종\n\n### 🪥 구성\n• 사과(363033145) — 헬로키티 & 케로케로케로피\n• 딸기(363033146) — 포차코 & 마이멜로디\n• 블루베리(363033147) — 쿠로미 & 배드바츠마루\n• 머스캣(363033148) — 폼폼푸린 & 시나모롤\n• 레몬(363033149) — 턱시도샘 & 한교동\n\n### 📅 확인\n• 2026-10-16 다이소 공식 블로그 「10월 다이소 가을 신상」에서 공개\n• 전국 다이소 매장 및 다이소몰 판매\n\nhttps://m.blog.naver.com/daisoblog/224443398004"
+  },
+  {
+    "id": "daiso_kr_purin30",
+    "country": "KR",
+    "tag": "다이소",
+    "isNew": false,
+    "title": "다이소 × 폼폼푸린 30주년 기념 랜덤 굿즈 — 스트링 파우치·링 파우치·액세서리 케이스",
+    "date": "2026-11-04 12:00 다이소몰 판매 시작 · 11-03 매장 순차 입고",
+    "price": "각 1,500원 (랜덤)",
+    "status": "sold",
+    "statusLabel": "다이소몰 품절(12/22 확인)·매장 재고 확인",
+    "chars": [
+      "폼폼푸린"
+    ],
+    "url": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=363033209",
+    "img": "https://cdn.sanity.io/images/3pe6cvt2/production/9c612b79751831b7cdfe6ce115b1f892eb4ea8c6-1639x2048.jpg?w=800&q=80&auto=format",
+    "credit": "© DAISO Korea / © SANRIO",
+    "summary": "> **핵심:** ==폼폼푸린 30주년 한정== — 랜덤 스트링 파우치·랜덤 링 파우치(각 전 6종) + 액세서리 케이스, 각 1,500원\n\n### 🎁 구성\n• 랜덤 스트링 파우치(363033209) — 전 6종 랜덤\n• 랜덤 링 파우치(363033210) — 전 6종 랜덤, 투명 링 파우치\n• 액세서리 케이스(363033327) — 30주년 왕관 의상 폼폼푸린 디자인\n\n### 📅 일정·구매처\n• 2026-11-03 전국 다이소 매장 순차 입고 · 2026-11-04 12:00 다이소몰 판매 시작\n• 다이소몰 상품 페이지(363033209)는 2026-12-22 현재 ‘현재 구매할 수 없는 상품’으로 표시됨 → 매장 재고 확인 필요\n\n⚠️ **랜덤 상품은 디자인 선택 불가. 온라인·매장 재고는 수시로 변동됩니다.**\nhttps://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=363033209"
+  },
+  {
+    "id": "daiso_jp_plamo",
+    "country": "JP",
+    "tag": "다이소",
+    "isNew": false,
+    "title": "다이소 산리오캐릭터즈 플라모데자인 시리즈 (전 8캐릭터)",
+    "date": "2026-11-16 DAISO 공식 신상품 공개 · 전국 다이소 점포",
+    "price": "각 110엔(세금 포함)",
+    "status": "open",
+    "statusLabel": "판매중(점포별)",
+    "chars": [
+      "헬로키티",
+      "마이멜로디",
+      "쿠로미",
+      "시나모롤",
+      "포차코",
+      "폼폼푸린",
+      "한교동",
+      "배드바츠마루"
+    ],
+    "url": "https://www.daiso-sangyo.co.jp/item/52029",
+    "img": "https://www.daiso-sangyo.co.jp/wp-content/uploads/2026/11/3765ac4a5f5b870c4034977681feb1e7.jpg",
+    "credit": "© DAISO / © 2026 SANRIO CO., LTD.",
+    "summary": "> **핵심:** ==전 품목 110엔(세금 포함)== — 산리오캐릭터즈 ‘플라모데자인’ 시리즈\n\n### 🧩 라인업\n• 미니 러버 키홀더(4573630332576) · 플랫 파우치 S(4573630332583) · 체인 달린 지퍼 케이스(4573630332590) · 카드 미러(4573630332613) · 스티커(4573630332606) — 각 전 8종 블라인드\n• 소물 케이스 2P(4573630332620 / 4573630333375 / 4573630332637 / 4573630333382) — 헬로키티·시나모롤·마이멜로디·쿠로미 4종\n\n### 🎨 캐릭터\n• 헬로키티 · 마이멜로디 · 쿠로미 · 시나모롤 · 포차코 · 폼폼푸린 · 한교동 · 배드바츠마루 (8종)\n\n### 📅 확인\n• 2026-11-16 다이소 공식 「화제의 신상품」 공개\n\nhttps://www.daiso-sangyo.co.jp/item/52029"
+  },
+  {
+    "id": "daiso_jp_retro",
+    "country": "JP",
+    "tag": "다이소",
+    "isNew": false,
+    "title": "다이소 산리오캐릭터즈 레트로 시리즈 (전 8캐릭터·8종)",
+    "date": "2026-12-13 DAISO 공식 신상품 공개 · 전국 다이소 점포",
+    "price": "각 110엔 / 슬라이드 캔 220엔(세금 포함)",
+    "status": "open",
+    "statusLabel": "판매중(점포별)",
+    "chars": [
+      "헬로키티",
+      "마이멜로디",
+      "포차코",
+      "케로케로케로피",
+      "턱시도샘",
+      "리틀윈스타",
+      "키키&라라",
+      "마로크림",
+      "아히루노페클"
+    ],
+    "url": "https://www.daiso-sangyo.co.jp/item/52563",
+    "img": "https://www.daiso-sangyo.co.jp/wp-content/uploads/2026/12/5a88517a7d955d0b3fb29de4261199dd.jpg",
+    "credit": "© DAISO / © 2026 SANRIO CO., LTD.",
+    "summary": "> **핵심:** ==레트로 디자인 블라인드 전 8캐릭터== — 대부분 110엔(세금 포함), 슬라이드 캔 220엔\n\n### 📦 라인업\n• 미니 앨범 키홀더(4580841643582) · 플랫 파우치 S(4580841643599) · 클리어 파일 A6(4580841643605) · 메모 패드(4580841643612) · 러버 클립(4580841643629) · 스티커(4580841643636) · 아크릴 마커 참(4580841643643) — 각 110엔\n• 슬라이드 캔(4580841644442) — 220엔\n\n### 🎨 캐릭터\n• 헬로키티 · 마이멜로디 · 포차코 · 케로케로케로피 · 턱시도샘 · 리틀트윈스타즈 · 마로크림 · 아히루노페클 (8종)\n\n### 📅 확인\n• 2026-12-13 다이소 공식 「화제의 신상품」 공개\n\nhttps://www.daiso-sangyo.co.jp/item/52563"
+  },
   {
     "id": "sbux_plush",
     "country": "KR",
@@ -3465,6 +3698,1328 @@
   "디어다니엘",
   "마이스위트피아노"
 ];
+  // === v9.3.0 산리오 공식 캐릭터 프로필 (2026-12-22 sanrio.co.jp 확인) ===
+  const CHARACTERS = [
+   {
+    "id": "hellokitty",
+    "ko": "헬로키티",
+    "ja": "ハローキティ",
+    "en": "Hello Kitty",
+    "color": "#E63946",
+    "colorName": "레드",
+    "era": "1970",
+    "year": 1974,
+    "debut": "1974년",
+    "birthday": "11월 1일",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-hellokitty.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/mv-hellokitty.png",
+    "page": "https://www.sanrio.co.jp/characters/hellokitty/",
+    "credit": "© SANRIO",
+    "emoji": "🎀",
+    "aliases": [
+     "Hello Kitty",
+     "키티"
+    ],
+    "facts": [
+     {
+      "k": "성격",
+      "v": "밝고 다정해요"
+     },
+     {
+      "k": "특기",
+      "v": "음악과 영어 (잘하는 과목)"
+     },
+     {
+      "k": "취미",
+      "v": "쿠키 굽기, 피아노 치기"
+     },
+     {
+      "k": "좋아하는 음식",
+      "v": "엄마가 만든 애플파이"
+     },
+     {
+      "k": "꿈",
+      "v": "피아니스트 또는 시인"
+     },
+     {
+      "k": "보물",
+      "v": "동화책, 추억이 가득한 앨범, 숲에서 찾은 열쇠"
+     },
+     {
+      "k": "출생·소속",
+      "v": "영국 런던 근교 출생 · 본명 키티 화이트"
+     }
+    ],
+    "intro": "영국 런던 근교 태생에 키는 사과 다섯 개, 몸무게는 사과 세 개. 쿠키 굽기와 피아노를 좋아하고, 쌍둥이 동생 미미와 사이좋게 지내요.",
+    "debutNote": "디자인 제작 연도"
+   },
+   {
+    "id": "mymelody",
+    "ko": "마이멜로디",
+    "ja": "マイメロディ",
+    "en": "My Melody",
+    "color": "#FF6B9D",
+    "colorName": "핑크",
+    "era": "1970",
+    "year": 1975,
+    "debut": "1975년",
+    "birthday": "1월 18일",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-mymelody.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-mymelody.png",
+    "page": "https://www.sanrio.co.jp/characters/mymelody/",
+    "credit": "© SANRIO",
+    "emoji": "🎀",
+    "aliases": [
+     "My Melody",
+     "마멜"
+    ],
+    "facts": [
+     {
+      "k": "성격",
+      "v": "순수하고 밝아요 · 남동생을 아끼는 누나"
+     },
+     {
+      "k": "취미",
+      "v": "쿠키 굽기"
+     },
+     {
+      "k": "좋아하는 음식",
+      "v": "아몬드 파운드케이크"
+     },
+     {
+      "k": "꿈",
+      "v": "제과점 사장님"
+     },
+     {
+      "k": "보물",
+      "v": "할머니가 만들어 준 귀여운 두건"
+     }
+    ],
+    "intro": "할머니가 만들어 준 귀여운 두건이 보물. 엄마와 함께 쿠키를 굽는 걸 좋아하고, 아몬드 파운드케이크를 가장 좋아해요."
+   },
+   {
+    "id": "kuromi",
+    "ko": "쿠로미",
+    "ja": "クロミ",
+    "en": "Kuromi",
+    "color": "#9775FA",
+    "colorName": "퍼플",
+    "era": "2000",
+    "year": 2005,
+    "debut": "2005년",
+    "birthday": "10월 31일",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-kuromi.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-kuromi.png",
+    "page": "https://www.sanrio.co.jp/characters/kuromi/",
+    "credit": "© SANRIO",
+    "emoji": "😈",
+    "aliases": [
+     "Kuromi"
+    ],
+    "facts": [
+     {
+      "k": "성격",
+      "v": "장난꾸러기처럼 보이지만 사실 엄청 소녀 취향!?"
+     },
+     {
+      "k": "취미",
+      "v": "일기 쓰기"
+     },
+     {
+      "k": "좋아하는 음식",
+      "v": "염교(락교)"
+     },
+     {
+      "k": "좋아하는 것",
+      "v": "잘생긴 남자, 연애소설, 검은색"
+     },
+     {
+      "k": "소속·관계",
+      "v": "마이멜로디를 자칭 라이벌로 삼음"
+     }
+    ],
+    "intro": "마이멜로디의 자칭 라이벌. 난폭해 보이지만 사실 엄청 소녀 취향이고 연애소설에 푹 빠져 있어요. 부하인 바쿠를 태우고 하늘을 날기도 한답니다."
+   },
+   {
+    "id": "cinnamon",
+    "ko": "시나모롤",
+    "ja": "シナモロール",
+    "en": "Cinnamoroll",
+    "color": "#4DABF7",
+    "colorName": "스카이 블루",
+    "era": "2000",
+    "year": 2002,
+    "debut": "2002년",
+    "birthday": "3월 6일",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-cinnamon.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/mv-cinnamon.png",
+    "page": "https://www.sanrio.co.jp/characters/cinnamon/",
+    "credit": "© SANRIO",
+    "emoji": "☁️",
+    "aliases": [
+     "Cinnamoroll",
+     "시나몬"
+    ],
+    "facts": [
+     {
+      "k": "성격",
+      "v": "조용하지만 사람을 아주 잘 따라요"
+     },
+     {
+      "k": "특기",
+      "v": "커다란 귀를 파닥파닥하며 하늘 날기"
+     },
+     {
+      "k": "취미",
+      "v": "카페 테라스에서 낮잠"
+     },
+     {
+      "k": "좋아하는 음식",
+      "v": "「카페 시나몬」 명물 시나몬롤"
+     },
+     {
+      "k": "꿈",
+      "v": "레스토랑 셰프가 되어 모두를 행복하게 하기"
+     },
+     {
+      "k": "출생·소속",
+      "v": "먼 하늘 구름 위 출생 · 카페 시나몬 간판견"
+     }
+    ],
+    "intro": "먼 하늘 구름 위에서 태어난 흰 강아지. 카페 시나몬의 언니에게 발견되어 함께 살게 되었고, 꼬리가 시나몬롤처럼 말려 있어 ‘시나몬’이라는 이름을 받았어요.",
+    "debutNote": "첫 굿즈 발매 연도"
+   },
+   {
+    "id": "pompompurin",
+    "ko": "폼폼푸린",
+    "ja": "ポムポムプリン",
+    "en": "Pompompurin",
+    "color": "#F4B942",
+    "colorName": "옐로",
+    "era": "1990",
+    "year": 1996,
+    "debut": "1996년",
+    "birthday": "4월 16일 (날씨 좋은 날)",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-pompompurin.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-pompompurin.png",
+    "page": "https://www.sanrio.co.jp/characters/pompompurin/",
+    "credit": "© SANRIO",
+    "emoji": "🍮",
+    "aliases": [
+     "Pompompurin",
+     "푸린"
+    ],
+    "facts": [
+     {
+      "k": "성격",
+      "v": "느긋한 마이페이스"
+     },
+     {
+      "k": "특기",
+      "v": "낮잠, 푸딩 체조, 누구와도 친해지기"
+     },
+     {
+      "k": "취미",
+      "v": "신발 모으기"
+     },
+     {
+      "k": "좋아하는 음식",
+      "v": "엄마가 만든 푸딩, 우유, 말랑말랑한 것"
+     },
+     {
+      "k": "꿈",
+      "v": "더 크고 커지는 것"
+     },
+     {
+      "k": "출생·소속",
+      "v": "골든 리트리버 · 주인 언니 집 현관의 푸딩 전용 바구니가 집"
+     }
+    ],
+    "intro": "진한 갈색 베레모가 트레이드마크인 골든 리트리버. ‘나가기’를 좋아하고 ‘집 보기’를 싫어해요. 가족 신발을 한 짝씩 몰래 숨기는 게 취미랍니다."
+   },
+   {
+    "id": "pochacco",
+    "ko": "포차코",
+    "ja": "ポチャッコ",
+    "en": "Pochacco",
+    "color": "#51CF66",
+    "colorName": "그린",
+    "era": "1980",
+    "year": 1989,
+    "debut": "1989년",
+    "birthday": "2월 29일 (윤년생)",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-pochacco.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-pochacco.png",
+    "page": "https://www.sanrio.co.jp/characters/pochacco/",
+    "credit": "© SANRIO",
+    "emoji": "🐶",
+    "aliases": [
+     "Pochacco"
+    ],
+    "facts": [
+     {
+      "k": "성격",
+      "v": "호기심 왕성 · 덜렁대기 · 살짝 오지랖"
+     },
+     {
+      "k": "좋아하는 음식",
+      "v": "바나나 아이스크림"
+     },
+     {
+      "k": "출생·소속",
+      "v": "후와후와 타운 끝자락 우구이스 정 출생"
+     },
+     {
+      "k": "좋아하는 꽃",
+      "v": "렌게초"
+     }
+    ],
+    "intro": "통통해서 포차코라는 이름이 붙은 강아지 소년. 돌아다니며 산책하기를 좋아해요. 키는 좋아하는 바나나 아이스크림 큰 컵 네 개, 몸무게는 당근 세 개 분이래요."
+   },
+   {
+    "id": "hangyodon",
+    "ko": "한교동",
+    "ja": "ハンギョドン",
+    "en": "Hangyodon",
+    "color": "#12B886",
+    "colorName": "에메랄드 그린",
+    "era": "1980",
+    "year": 1985,
+    "debut": "1985년",
+    "birthday": "3월 14일 · 물고기자리 · B형",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-hangyodon-1.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/mv-hangyodon-1.png",
+    "page": "https://www.sanrio.co.jp/characters/hangyodon/",
+    "credit": "© SANRIO",
+    "emoji": "🐟",
+    "aliases": [
+     "Hangyodon"
+    ],
+    "facts": [
+     {
+      "k": "성격",
+      "v": "외로움을 잘 타는 로맨티스트"
+     },
+     {
+      "k": "특기",
+      "v": "사람을 웃기기"
+     },
+     {
+      "k": "취미",
+      "v": "한교동 굿즈 모으기"
+     },
+     {
+      "k": "좋아하는 음식",
+      "v": "냉중화, 새우칩, 전골 · 온천"
+     },
+     {
+      "k": "출생·소속",
+      "v": "중국 출생 반어인"
+     }
+    ],
+    "intro": "중국 태생 반어인. 사람을 웃기는 게 특기지만 사실은 외로움을 잘 타는 로맨티스트. 영웅이 되고 싶지만 늘 뜻대로 안 된다네요. 문어 사유리와는 단짝이에요."
+   },
+   {
+    "id": "kikilala",
+    "ko": "리틀트윈스타즈",
+    "ja": "リトルツインスターズ",
+    "en": "Little Twin Stars (Kiki & Lala)",
+    "color": "#9775FA",
+    "colorName": "라벤더",
+    "era": "1970",
+    "year": 1975,
+    "debut": "1975년",
+    "birthday": "12월 24일",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-kikilala.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/mv-kikilala.png",
+    "page": "https://www.sanrio.co.jp/characters/kikilala/",
+    "credit": "© SANRIO",
+    "emoji": "⭐",
+    "aliases": [
+     "리틀윈스타",
+     "키키&라라",
+     "리틀트윈스타",
+     "Kiki & Lala",
+     "Little Twin Stars"
+    ],
+    "facts": [
+     {
+      "k": "성격",
+      "v": "키키: 호기심 왕성·덜렁대기·장난 좋아함 / 라라: 겁쟁이·울보"
+     },
+     {
+      "k": "특기",
+      "v": "키키: 등에 별로 하늘 날기 / 라라: 요리"
+     },
+     {
+      "k": "취미",
+      "v": "키키: 별 낚시, 발명 / 라라: 그림·시 쓰기"
+     },
+     {
+      "k": "좋아하는 음식",
+      "v": "단 간식 (키키는 라라가 만든 핫케이크를 특히 좋아함)"
+     },
+     {
+      "k": "꿈",
+      "v": "아빠별과 엄마별처럼 반짝이는 별이 되기"
+     },
+     {
+      "k": "보물",
+      "v": "키키: 등에 있는 별 / 라라: 별 지팡이"
+     },
+     {
+      "k": "출생·소속",
+      "v": "꿈별 성운의 ‘다정별’에서 태어난 쌍둥이 별 남매"
+     }
+    ],
+    "intro": "꿈별 성운의 다정별에서 태어난 쌍둥이 별 남매. 반짝이는 별이 되려 먼 별나라에서 왔어요. 언니 라라는 그림과 시를, 남동생 키키는 별 낚시와 발명을 좋아해요."
+   },
+   {
+    "id": "badtzmaru",
+    "ko": "배드바츠마루",
+    "ja": "バッドばつ丸",
+    "en": "Badtz-Maru",
+    "color": "#5F3DC4",
+    "colorName": "딥 퍼플",
+    "era": "1990",
+    "year": 1993,
+    "debut": "1993년",
+    "birthday": "4월 1일 (만우절)",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-badtzmaru-1.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-badtzmaru-1.png",
+    "page": "https://www.sanrio.co.jp/characters/badtzmaru/",
+    "credit": "© SANRIO",
+    "emoji": "🐧",
+    "aliases": [
+     "Badtz-Maru",
+     "Badtzmaru",
+     "바츠마루"
+    ],
+    "facts": [
+     {
+      "k": "성격",
+      "v": "장난꾸러기, 심술쟁이"
+     },
+     {
+      "k": "좋아하는 음식",
+      "v": "긴자의 고급 스시, 폴리파리라멘"
+     },
+     {
+      "k": "꿈",
+      "v": "사장님 되기"
+     },
+     {
+      "k": "취미·취향",
+      "v": "악역 스타 브로마이드 모으기"
+     },
+     {
+      "k": "출생·소속",
+      "v": "펭귄 · 아빠는 무서운 얼굴의 초낙천가, 엄마는 초교육맘"
+     }
+    ],
+    "intro": "장난을 좋아하고 고집 센 펭귄 소년. 삐딱해 보이지만 사실은 좋은 녀석? 좋아하는 음식은 긴자 고급 스시와 폴리파리라멘이고, 꿈은 사장님이래요."
+   },
+   {
+    "id": "keroppi",
+    "ko": "케로케로케로피",
+    "ja": "けろけろけろっぴ",
+    "en": "Keroppi",
+    "color": "#37B24D",
+    "colorName": "그린",
+    "era": "1980",
+    "year": 1988,
+    "debut": "1988년",
+    "birthday": "7월 10일",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-keroppi.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/mv-keroppi.png",
+    "page": "https://www.sanrio.co.jp/characters/keroppi/",
+    "credit": "© SANRIO",
+    "emoji": "🐸",
+    "aliases": [
+     "Keroppi",
+     "케로피",
+     "케로케로케로피"
+    ],
+    "facts": [
+     {
+      "k": "성격",
+      "v": "기운 넘침 · 덜렁대지만 금방 기운을 차려요"
+     },
+     {
+      "k": "특기",
+      "v": "수영(자유형), 노래 부르기"
+     },
+     {
+      "k": "취미",
+      "v": "소풍 가기, 모험하기"
+     },
+     {
+      "k": "출생·소속",
+      "v": "도넛 연못의 섬 ‘케로케로 하우스’ 거주"
+     },
+     {
+      "k": "가족",
+      "v": "아빠: 연못 위 병원 의사 / 엄마: 식당 운영 / 누나 삐끼, 남동생 꼬롯삐와 세쌍둥이"
+     }
+    ],
+    "intro": "모험을 좋아하고 기운 넘치는 도넛 연못의 인기자. 누나 삐끼, 남동생 꼬롯삐와 세쌍둥이예요. 개구리헤엄은 서툴지만 자유형이 특기이고 노래도 잘해요."
+   },
+   {
+    "id": "tuxedosam",
+    "ko": "턱시도샘",
+    "ja": "タキシードサム",
+    "en": "Tuxedosam",
+    "color": "#1C7ED6",
+    "colorName": "네이비 블루",
+    "era": "1970",
+    "year": 1979,
+    "debut": "1979년",
+    "birthday": "5월 12일",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-tuxedosam.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-tuxedosam.png",
+    "page": "https://www.sanrio.co.jp/characters/tuxedosam/",
+    "credit": "© SANRIO",
+    "emoji": "🐧",
+    "aliases": [
+     "Tuxedosam",
+     "샘"
+    ],
+    "facts": [
+     {
+      "k": "성격",
+      "v": "먹보에 살짝 덜렁이"
+     },
+     {
+      "k": "특기",
+      "v": "영어를 유창하게"
+     },
+     {
+      "k": "취미",
+      "v": "테니스, 하키, 보트 같은 스포츠"
+     },
+     {
+      "k": "좋아하는 음식",
+      "v": "새우 코키유, 멸치 뮈니에르"
+     },
+     {
+      "k": "출생·소속",
+      "v": "남극 태시도 아일랜드 출신"
+     },
+     {
+      "k": "특징",
+      "v": "나비넥타이 365개 보유 · 영국 유학 경험 · 100-100-100 사이즈"
+     }
+    ],
+    "intro": "남극 태시도 아일랜드에서 온 멋쟁이 펭귄. 먹보에 살짝 덜렁이지만 영어를 유창하게 하고 영국 유학도 다녀왔어요. 나비넥타이를 365개나 가지고 있답니다."
+   },
+   {
+    "id": "cogimyun",
+    "ko": "코기뮹",
+    "ja": "こぎみゅん",
+    "en": "Cogimyun",
+    "color": "#F783AC",
+    "colorName": "핑크",
+    "era": "2010",
+    "year": 2015,
+    "debut": "2015년",
+    "birthday": "5월 7일",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-cogimyun.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/mv-cogimyun-1.png",
+    "page": "https://www.sanrio.co.jp/characters/cogimyun/",
+    "credit": "© SANRIO",
+    "emoji": "🌾",
+    "aliases": [
+     "Cogimyun"
+    ],
+    "facts": [
+     {
+      "k": "성격",
+      "v": "작은 일에도 흩어져 버리는 아주 덧없는 성격"
+     },
+     {
+      "k": "꿈",
+      "v": "주먹밥이 되기"
+     },
+     {
+      "k": "출생·소속",
+      "v": "밀가루 정령 ‘코기무나’ 소녀 · 코기무코포 관리인 대행"
+     }
+    ],
+    "intro": "밀가루 정령 코기무나 소녀. 사실 주먹밥이 되고 싶지만 주먹밥이 뭔지는 잘 모른대요. 작은 일에도 훅 흩어져 버리는 아주 덧없는 성격이래요."
+   },
+   {
+    "id": "usahana",
+    "ko": "우사하나",
+    "ja": "ウサハナ",
+    "en": "U·SA·HA·NA",
+    "color": "#FF8787",
+    "colorName": "코랄 핑크",
+    "era": "2000",
+    "year": 2000,
+    "debut": "2000년",
+    "birthday": "8월 7일",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-usahana.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/mv-usahana.png",
+    "page": "https://www.sanrio.co.jp/characters/usahana/",
+    "credit": "© SANRIO",
+    "emoji": "🌻",
+    "aliases": [
+     "Usahana",
+     "우사하나"
+    ],
+    "facts": [
+     {
+      "k": "성격",
+      "v": "여름을 좋아하는 기운찬 토끼"
+     },
+     {
+      "k": "취미",
+      "v": "과자 만들기, 귀걸이 컬렉션"
+     },
+     {
+      "k": "좋아하는 음식",
+      "v": "오렌지 샤베트"
+     },
+     {
+      "k": "꿈",
+      "v": "발레리나"
+     },
+     {
+      "k": "출생·소속",
+      "v": "바다에 둘러싸인 작은 섬 거주"
+     },
+     {
+      "k": "매력 포인트",
+      "v": "살짝 굽은 긴 귀와 동그란 파란 눈 · 좋아하는 꽃은 해바라기"
+     }
+    ],
+    "intro": "여름을 가장 좋아하는 기운찬 토끼 소녀. 살짝 굽은 긴 귀와 동그란 파란 눈이 매력 포인트예요. 과자 만들기와 귀걸이 모으기에 빠져 있고, 꿈은 발레리나!"
+   },
+   {
+    "id": "marroncream",
+    "ko": "마로크림",
+    "ja": "マロンクリーム",
+    "en": "Marroncream",
+    "color": "#E64980",
+    "colorName": "로즈 핑크",
+    "era": "1980",
+    "year": 1985,
+    "debut": "1985년",
+    "birthday": "5월 31일",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-marroncream-1.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-marroncream-1.png",
+    "page": "https://www.sanrio.co.jp/characters/marroncream/",
+    "credit": "© SANRIO",
+    "emoji": "🌰",
+    "aliases": [
+     "Marroncream"
+    ],
+    "facts": [
+     {
+      "k": "성격",
+      "v": "밝고 긍정적"
+     },
+     {
+      "k": "특기",
+      "v": "과자 만들기, 수예"
+     },
+     {
+      "k": "출생·소속",
+      "v": "프랑스 파리 근교 출생 · 리세(프랑스 학교) 재학"
+     },
+     {
+      "k": "친구",
+      "v": "친한 친구는 쥐 시나몽"
+     }
+    ],
+    "intro": "프랑스 파리 근교에서 태어난 토끼 소녀. 과자 만들기와 수예가 특기인 아주 멋쟁이. 언제나 밝고 긍정적이에요."
+   },
+   {
+    "id": "wishmemell",
+    "ko": "위시미멜",
+    "ja": "ウィッシュミーメル",
+    "en": "Wish me mell",
+    "color": "#F03E3E",
+    "colorName": "레드",
+    "era": "2010",
+    "year": 2010,
+    "debut": "2010년",
+    "birthday": "9월 20일",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-wishmemell.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/mv-wishmemell.png",
+    "page": "https://www.sanrio.co.jp/characters/wishmemell/",
+    "credit": "© SANRIO",
+    "emoji": "💌",
+    "aliases": [
+     "Wish me mell",
+     "Wishmemell"
+    ],
+    "facts": [
+     {
+      "k": "성격",
+      "v": "살짝 엉뚱하지만 솔직하고 마음이 따뜻해요"
+     },
+     {
+      "k": "취미",
+      "v": "우표 모으기, 편지 쓰기"
+     },
+     {
+      "k": "좋아하는 음식",
+      "v": "핫케이크, 오므라이스"
+     },
+     {
+      "k": "보물",
+      "v": "편지, 룻츠에게 받은 키링"
+     },
+     {
+      "k": "출생·소속",
+      "v": "프랑스에서 온 토끼 · 메르시 힐스에서 우편 배달 도우미"
+     }
+    ],
+    "intro": "프랑스에서 온 토끼 소녀. 무지개색 꼬리가 매력 포인트예요. 소중한 편지를 전해 준 룻츠를 동경해 메르시 힐스에서 우편 배달을 돕고 있답니다."
+   },
+   {
+    "id": "pekkle",
+    "ko": "아히루노페클",
+    "ja": "あひるのペックル",
+    "en": "Ahiru no Pekkle",
+    "color": "#339AF0",
+    "colorName": "블루",
+    "era": "1980",
+    "year": 1989,
+    "debut": "1989년 캐릭터 공개 · 1990년 굿즈 발매",
+    "birthday": "7월 27일",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-pekkle.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-pekkle.png",
+    "page": "https://www.sanrio.co.jp/characters/pekkle/",
+    "credit": "© SANRIO",
+    "emoji": "🦆",
+    "aliases": [
+     "Ahiru no Pekkle",
+     "Pekkle",
+     "페클"
+    ],
+    "facts": [
+     {
+      "k": "성격",
+      "v": "착하고 마음이 여려요"
+     },
+     {
+      "k": "특기",
+      "v": "탭댄스"
+     },
+     {
+      "k": "취미",
+      "v": "노래와 춤"
+     },
+     {
+      "k": "꿈",
+      "v": "하늘 날기"
+     },
+     {
+      "k": "보물",
+      "v": "늘 들고 다니는 양동이 (파랑·빨강·회색 등 여러 색)"
+     },
+     {
+      "k": "출생·소속",
+      "v": "오리 소년"
+     }
+    ],
+    "intro": "마음씨 착한 오리 소년. 수영을 못하지만 노래와 춤을 무척 좋아해요. 피치가 박자를 맞춰 주면 나도 모르게 춤을 추고, 지금은 탭댄스를 배우는 중!",
+    "debutNote": "1989년 첫 공개 / 1990년 첫 굿즈"
+   },
+   {
+    "id": "gudetama",
+    "ko": "구데타마",
+    "ja": "ぐでたま",
+    "en": "Gudetama",
+    "color": "#FFD43B",
+    "colorName": "옐로",
+    "era": "2010",
+    "year": 2013,
+    "debut": "2013년",
+    "birthday": "매일",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-gudetama.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/mv-gudetama.png",
+    "page": "https://www.sanrio.co.jp/characters/gudetama/",
+    "credit": "© SANRIO",
+    "emoji": "🍳",
+    "aliases": [
+     "Gudetama",
+     "구데타마"
+    ],
+    "facts": [
+     {
+      "k": "성격",
+      "v": "늘어지고 의욕 없음"
+     },
+     {
+      "k": "출생·소속",
+      "v": "달걀"
+     }
+    ],
+    "intro": "삶아도 좋고 구워도 좋고 날로 먹어도 좋은 달걀. 여러 조리법이 있지만 늘어지고 의욕 없는 달걀이에요. 혹시 지금 먹으려는 그 달걀도 늘어져 있을지도?"
+   },
+   {
+    "id": "retsuko",
+    "ko": "어그레츠코",
+    "ja": "アグレッシブ烈子",
+    "en": "Aggretsuko",
+    "color": "#F76707",
+    "colorName": "오렌지",
+    "era": "2010",
+    "year": 2015,
+    "debut": "2015년",
+    "birthday": "11월 6일",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-retsuko.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/mv-retsuko.png",
+    "page": "https://www.sanrio.co.jp/characters/retsuko/",
+    "credit": "© SANRIO",
+    "emoji": "🎤",
+    "aliases": [
+     "Aggretsuko",
+     "Aggressive Retsuko",
+     "아그레츠코"
+    ],
+    "facts": [
+     {
+      "k": "출생·소속",
+      "v": "캐라리맨 상사(주) 경리부 사원 · 레서판다"
+     },
+     {
+      "k": "스트레스 해소",
+      "v": "혼자 노래방에서 데스메탈 부르기"
+     }
+    ],
+    "intro": "동경하던 상사에서 화려한 마루노우치 OL 생활을 꿈꿨지만, 현실은 무리한 업무와 이기적인 동료들에게 휘둘리는 매일. 화가 쌓이면 혼자 노래방에서 데스메탈을 불러 스트레스를 풉니다."
+   },
+   {
+    "id": "showbyrock",
+    "ko": "쇼바이락",
+    "ja": "SHOW BY ROCK!!",
+    "en": "SHOW BY ROCK!!",
+    "color": "#4C6EF5",
+    "colorName": "록 블루",
+    "era": "2010",
+    "year": 2012,
+    "debut": "2012년",
+    "birthday": "시안: 5월 24일 / 호완: 5월 1일",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-showbyrock-1.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/mv-showbyrock.png",
+    "page": "https://www.sanrio.co.jp/characters/showbyrock/",
+    "credit": "© SANRIO",
+    "emoji": "🎸",
+    "aliases": [
+     "SHOW BY ROCK",
+     "쇼바이록"
+    ],
+    "facts": [
+     {
+      "k": "출생·소속",
+      "v": "음악 도시 MIDICITY · 음악 생명체 뮤몬들이 사는 세계"
+     },
+     {
+      "k": "기념일",
+      "v": "2022년 10주년"
+     }
+    ],
+    "intro": "음악을 지배하는 자가 왕으로 군림하는 도시 MIDICITY. 톱스타를 꿈꾸는 소년소녀들의 음악 전설이에요. 전 우주의 로커들 덕분에 2022년에 10주년을 맞았어요!"
+   },
+   {
+    "id": "goropikadon",
+    "ko": "고로피카돈",
+    "ja": "ゴロピカドン",
+    "en": "Goropikadon",
+    "color": "#228BE6",
+    "colorName": "블루",
+    "era": "1980",
+    "year": 1982,
+    "debut": "1982년",
+    "birthday": "천둥력 53년 14월 25일 (8살)",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-goropikadon.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/mv-goropikadon.png",
+    "page": "https://www.sanrio.co.jp/characters/goropikadon/",
+    "credit": "© SANRIO",
+    "emoji": "⚡",
+    "aliases": [
+     "Goropikadon"
+    ],
+    "facts": [
+     {
+      "k": "성격",
+      "v": "돈(장남): 성실하고 꼼꼼 / 고로(차남): 익살스럽고 먹보 / 피카(막내): 응석받이에 수줍음"
+     },
+     {
+      "k": "특기",
+      "v": "막내 피카(분홍 머리)는 천둥 북이 특기"
+     },
+     {
+      "k": "꿈",
+      "v": "장남 돈(초록 머리)은 발명을 좋아해 노벨상 노림"
+     },
+     {
+      "k": "출생·소속",
+      "v": "천둥의 나라 출생 · 썬더 스쿨 재학"
+     }
+    ],
+    "intro": "비를 싫어하는 장난꾸러기 세쌍둥이. 파란 머리 고로는 익살스러운 먹보, 분홍 머리 피카는 응석받이지만 천둥 북을 잘 치고 동물과 대화할 수 있어요. 초록 머리 돈은 성실한 발명가 지망생!"
+   },
+   {
+    "id": "hapidanbui",
+    "ko": "하피단부이",
+    "ja": "はぴだんぶい",
+    "en": "HAPIDANBUI",
+    "color": "#FF922B",
+    "colorName": "오렌지",
+    "era": "2020",
+    "year": 2020,
+    "debut": "2020년 결성 (2025년 5주년)",
+    "birthday": "",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-hapidanbui.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2022/07/mv-hapidanbui.png",
+    "page": "https://www.sanrio.co.jp/characters/hapidanbui/",
+    "credit": "© SANRIO",
+    "emoji": "🕺",
+    "aliases": [
+     "HAPIDANBUI",
+     "하피단부이"
+    ],
+    "facts": [
+     {
+      "k": "출생·소속",
+      "v": "포차코 · 턱시도샘 · 케로케로케로피 · 배드바츠마루 · 한교동 · 아히루노페클 6인 유닛"
+     },
+     {
+      "k": "슬로건",
+      "v": "“함께라면 어떤 일도 ‘다이조부이’!”"
+     },
+     {
+      "k": "공식 팬네임",
+      "v": "단비(だんびぃ)"
+     }
+    ],
+    "intro": "2020년 “행복해지고 싶은 남자들, V자 회복을 노린다”는 뜻을 담아 결성한 6인 유닛. 5주년 이후 “함께라면 어떤 일도 괜찮아!”를 슬로건으로 활동 중이고, 공식 팬네임은 ‘단비’예요."
+   },
+   {
+    "id": "chokochilla",
+    "ko": "쵸코치라",
+    "ja": "ちょこちら",
+    "en": "Chokochilla",
+    "color": "#FF8FAB",
+    "colorName": "체리 핑크",
+    "era": "2020",
+    "year": 2026,
+    "debut": "2026년",
+    "birthday": "",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2027/11/search-chokochilla.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2027/11/mv-chokochilla.png",
+    "page": "https://www.sanrio.co.jp/characters/chokochilla/",
+    "credit": "© SANRIO",
+    "emoji": "🍓",
+    "aliases": [
+     "Chokochilla",
+     "초코치라"
+    ],
+    "facts": [
+     {
+      "k": "성격",
+      "v": "응석받이"
+     },
+     {
+      "k": "특기",
+      "v": "숨바꼭질, 딸기 품종 외우기"
+     },
+     {
+      "k": "취미",
+      "v": "카페 투어, 모래 놀이"
+     },
+     {
+      "k": "좋아하는 음식",
+      "v": "딸기"
+     },
+     {
+      "k": "꿈",
+      "v": "파티시에 되기"
+     },
+     {
+      "k": "매력 포인트",
+      "v": "복슬복슬 털과 말랑한 볼 · 친칠라 소녀"
+     }
+    ],
+    "intro": "복슬복슬 털과 말랑말랑 볼이 자랑인 친칠라 소녀. 원래 새하얀 털이었는데 좋아하는 딸기를 너무 많이 먹어 귀와 꼬리가 분홍색이 되었대요. 손바닥에 올라가 수다 떠는 걸 좋아해요."
+   },
+   {
+    "id": "grumpynivee",
+    "ko": "그란피니비",
+    "ja": "グランピーニビー",
+    "en": "Grumpynivee",
+    "color": "#F06595",
+    "colorName": "핑크",
+    "era": "2020",
+    "year": 2026,
+    "debut": "2026년",
+    "birthday": "",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2026/11/search-grumpynivee.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/11/mv-grumpynivee.png",
+    "page": "https://www.sanrio.co.jp/characters/grumpynivee/",
+    "credit": "© SANRIO",
+    "emoji": "🐰",
+    "aliases": [
+     "Grumpynivee"
+    ],
+    "facts": [
+     {
+      "k": "성격",
+      "v": "엄청 낯가림(샤이)"
+     },
+     {
+      "k": "특기",
+      "v": "풀과 꽃의 마음을 알아채기"
+     },
+     {
+      "k": "취미",
+      "v": "모자와 옷 만들기"
+     },
+     {
+      "k": "좋아하는 음식",
+      "v": "스위츠(단 과자)"
+     },
+     {
+      "k": "꿈",
+      "v": "라비콜레 디자이너"
+     }
+    ],
+    "intro": "시무룩한 얼굴이지만 어쩐지 미워할 수 없는 귀여운 토끼 니비. 시무룩한 건 엄청 낯가림이 심해서래요. 당신과도 친구가 되고 싶어 하는 것 같아요♡"
+   },
+   {
+    "id": "happilinafriends",
+    "ko": "하피리나 프렌즈",
+    "ja": "ハッピリーナフレンズ",
+    "en": "Happilinafriends",
+    "color": "#4DABF7",
+    "colorName": "스카이 블루",
+    "era": "2020",
+    "year": 2026,
+    "debut": "2026년",
+    "birthday": "",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2026/11/search-hapilinafriends.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/11/mv-hapilinafriends.png",
+    "page": "https://www.sanrio.co.jp/characters/happilinafriends/",
+    "credit": "© SANRIO",
+    "emoji": "✨",
+    "aliases": [
+     "Happilinafriends",
+     "하필리나 프렌즈"
+    ],
+    "facts": [
+     {
+      "k": "출생·소속",
+      "v": "2026년 시작한 산리오 신캐릭터 프로젝트 · 2026년도 10명 캐릭터"
+     },
+     {
+      "k": "캐치프레이즈",
+      "v": "“너의 좋아하는 걸 알려줘!”"
+     }
+    ],
+    "intro": "2026년부터 시작한 산리오의 새 캐릭터 프로젝트. 매번 다른 테마로 새로운 캐릭터들이 등장해, 다양한 ‘만남’으로 설렘과 즐거움을 전해요. 2026년도에는 10명의 캐릭터가 등장했습니다."
+   },
+   {
+    "id": "cheeristails",
+    "ko": "치어리스테일즈",
+    "ja": "チアリステイルズ",
+    "en": "CHEERISTAILS",
+    "color": "#FF6B9D",
+    "colorName": "핑크",
+    "era": "2020",
+    "year": 2026,
+    "debut": "2026년 결성",
+    "birthday": "",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2026/06/list-cheeristails.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2026/06/mv-cheeristails.png",
+    "page": "https://www.sanrio.co.jp/characters/cheeristails/",
+    "credit": "© SANRIO",
+    "emoji": "🎀",
+    "aliases": [
+     "CHEERISTAILS",
+     "치어리스타일즈"
+    ],
+    "facts": [
+     {
+      "k": "출생·소속",
+      "v": "2026년 결성 · 마로크림 · 우사하나 · 위시미멜 · 봉봉리본 4인 유닛"
+     },
+     {
+      "k": "컨셉",
+      "v": "“네 개의 꼬리와 함께 한 걸음”"
+     }
+    ],
+    "intro": "2026년 마로크림, 우사하나, 위시미멜, 봉봉리본 네 명이 결성한 유닛! ‘네 개의 꼬리와 함께 한 걸음’을 컨셉으로, 좋아하는 것을 소중히 하며 나아가는 모두의 ‘한 걸음’을 응원해요."
+   },
+   {
+    "id": "adorozatorumary",
+    "ko": "아도로자토루마리",
+    "ja": "アドローザトルマリィ",
+    "en": "Adorozatorumary",
+    "color": "#3BC9DB",
+    "colorName": "틸 블루",
+    "era": "2020",
+    "year": 2022,
+    "debut": "2022년",
+    "birthday": "3월 8일",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2023/02/list-adorozatorumary.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2023/03/mv-adorozatorumary.png",
+    "page": "https://www.sanrio.co.jp/characters/adorozatorumary/",
+    "credit": "© SANRIO",
+    "emoji": "🎶",
+    "aliases": [
+     "Adorozatorumary"
+    ],
+    "facts": [
+     {
+      "k": "성격",
+      "v": "노래하는 걸 무척 좋아하고 호기심 왕성"
+     },
+     {
+      "k": "특기",
+      "v": "뭐든지 먹기"
+     },
+     {
+      "k": "취미",
+      "v": "노래하기"
+     },
+     {
+      "k": "좋아하는 음식",
+      "v": "캔디, 스시"
+     },
+     {
+      "k": "꿈",
+      "v": "모두를 웃게 하는 노래를 부를 수 있게 되기"
+     },
+     {
+      "k": "보물",
+      "v": "Ado 씨에게 받은 커플 리본"
+     },
+     {
+      "k": "출생·소속",
+      "v": "SANRIOLABO(산리오 연구소)에서 가수 Ado와의 콜라보로 탄생한 ‘실험 이족식 창작 고유체’"
+     }
+    ],
+    "intro": "새 캐릭터를 창조하는 연구소 ‘SANRIOLABO’를 무대로, 가수 Ado와의 콜라보로 태어난 실험 이족식 창작 고유체. 노래를 가장 좋아하고 뭐든지 잘 먹어요."
+   },
+   {
+    "id": "hanamaruobake",
+    "ko": "하나마루오바케",
+    "ja": "はなまるおばけ",
+    "en": "Hanamaruobake",
+    "color": "#FFC078",
+    "colorName": "아프리콧",
+    "era": "2020",
+    "year": 2023,
+    "debut": "2023년",
+    "birthday": "8월 7일",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2023/03/list-hanamaruobake.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2023/03/mv-hanamaruobake.png",
+    "page": "https://www.sanrio.co.jp/characters/hanamaruobake/",
+    "credit": "© SANRIO",
+    "emoji": "🌸",
+    "aliases": [
+     "Hanamaruobake"
+    ],
+    "facts": [
+     {
+      "k": "성격",
+      "v": "부끄럼쟁이"
+     },
+     {
+      "k": "특기",
+      "v": "숨바꼭질"
+     },
+     {
+      "k": "취미",
+      "v": "낮잠"
+     },
+     {
+      "k": "좋아하는 음식",
+      "v": "단 것"
+     },
+     {
+      "k": "꿈",
+      "v": "훌륭한 ‘하나마루(꽃 동그라미)’를 그릴 수 있게 되기"
+     },
+     {
+      "k": "보물",
+      "v": "빨간 연필"
+     }
+    ],
+    "intro": "오늘도 힘낸 ‘당신’에게 꽃 동그라미를 선물하는 신비한 유령. 부끄럼쟁이지만 어느새 나타나 매일의 노력을 살며시 칭찬해 준대요."
+   },
+   {
+    "id": "kumamilen",
+    "ko": "쿠마미렌",
+    "ja": "クマミレン",
+    "en": "Kumamilen",
+    "color": "#E8A87C",
+    "colorName": "허니 브라운",
+    "era": "2020",
+    "year": 2022,
+    "debut": "2022년",
+    "birthday": "12월 22일 (작은곰자리 유성우가 절정인 날)",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-kumamilen.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/mv-kumamilen.png",
+    "page": "https://www.sanrio.co.jp/characters/kumamilen/",
+    "credit": "© SANRIO",
+    "emoji": "🐻",
+    "aliases": [
+     "Kumamilen"
+    ],
+    "facts": [
+     {
+      "k": "성격",
+      "v": "먹보"
+     },
+     {
+      "k": "좋아하는 음식",
+      "v": "꿀이 듬뿍 든 팬케이크"
+     },
+     {
+      "k": "출생·소속",
+      "v": "곰 생명체만 사는 행성 ‘베어스’ 출신 곰 에일리언 · 이름은 구우"
+     }
+    ],
+    "intro": "곰 같은 생명체만 사는 행성 ‘베어스’에 사는 곰 에일리언. 이름은 구우! 먹보라서 꿀이 듬뿍 든 팬케이크를 특히 좋아해요."
+   },
+   {
+    "id": "daniel",
+    "ko": "디어다니엘",
+    "ja": "ディアダニエル",
+    "en": "Dear Daniel",
+    "color": "#4DABF7",
+    "colorName": "스카이 블루",
+    "era": "1990",
+    "year": 1999,
+    "debut": "1999년",
+    "birthday": "5월 3일 (황소자리, 키티와 동갑)",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-daniel.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-daniel.png",
+    "page": "https://www.sanrio.co.jp/characters/daniel/",
+    "credit": "© SANRIO",
+    "emoji": "📷",
+    "aliases": [
+     "Dear Daniel",
+     "다니엘"
+    ],
+    "facts": [
+     {
+      "k": "성격",
+      "v": "작은 일에도 감동하는 여린 센티멘털"
+     },
+     {
+      "k": "특기",
+      "v": "춤과 피아노"
+     },
+     {
+      "k": "취미",
+      "v": "카메라로 동물 찍기"
+     },
+     {
+      "k": "좋아하는 음식",
+      "v": "치즈케이크, 요거트"
+     },
+     {
+      "k": "꿈",
+      "v": "사진작가 또는 연예계 데뷔"
+     },
+     {
+      "k": "출생·소속",
+      "v": "키티의 소꿉친구이자 남자친구 · 세로로 선 앞머리가 트레이드마크"
+     }
+    ],
+    "intro": "키티의 소꿉친구이자 남자친구. 사진작가인 아빠를 따라 아프리카에 갔다가, 세계를 돌아 뉴욕에서 키티에게 돌아왔어요. 춤과 피아노가 특기고 동물 사진 찍기를 좋아해요."
+   },
+   {
+    "id": "mysweetpiano",
+    "ko": "마이스위트피아노",
+    "ja": "マイスウィートピアノ",
+    "en": "My Sweet Piano",
+    "color": "#FCC2D7",
+    "colorName": "베이비 핑크",
+    "era": "1980",
+    "year": 1980,
+    "debut": "1980년",
+    "birthday": "7월 6일",
+    "thumb": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-mysweetpiano.png",
+    "img": "https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-mysweetpiano.png",
+    "page": "https://www.sanrio.co.jp/characters/mysweetpiano/",
+    "credit": "© SANRIO",
+    "emoji": "🎹",
+    "aliases": [
+     "My Sweet Piano",
+     "피아노"
+    ],
+    "facts": [
+     {
+      "k": "성격",
+      "v": "다정하고 응석받이"
+     },
+     {
+      "k": "특기",
+      "v": "꽃 목걸이·화관 만들기"
+     },
+     {
+      "k": "취미",
+      "v": "피아노 치기"
+     },
+     {
+      "k": "좋아하는 음식",
+      "v": "머랭 쿠키"
+     },
+     {
+      "k": "출생·소속",
+      "v": "마이멜로디의 친구 · 양 소녀"
+     }
+    ],
+    "intro": "마이멜로디의 친구로 다정하고 응석받이인 양 소녀. 베이비 핑크의 보송보송한 머리가 매력 포인트예요. 들판에서 메로디와 꽃을 꺾고 수다 떠는 걸 좋아해요."
+   },
+   {
+    "id": "icinnamoroll",
+    "ko": "아이시나모롤",
+    "ja": "アイシナモロール",
+    "en": "I.CINNAMOROLL",
+    "color": "#F5C542",
+    "colorName": "선 옐로",
+    "era": "2020",
+    "year": 2023,
+    "isNewBrand": true,
+    "debut": "2023년 6월 브랜드 발표 · 2024년 1월 11일 첫 굿즈 발매",
+    "debutNote": "2023년 6월 발표 / 2024년 1월 11일 첫 굿즈",
+    "birthday": "",
+    "thumb": "https://i-cinnamoroll.sanrio.co.jp/images/ogp.jpg",
+    "img": "https://i-cinnamoroll.sanrio.co.jp/images/ogp.jpg",
+    "page": "https://www.sanrio.co.jp/news/goods/in-202401/",
+    "pageLabel": "산리오 공식 뉴스 ↗",
+    "credit": "© SANRIO",
+    "emoji": "☕",
+    "aliases": [
+     "I.CINNAMOROLL",
+     "아이시나모롤"
+    ],
+    "facts": [
+     {
+      "k": "출생·소속",
+      "v": "‘카페 시나몬’의 언니를 만나지 못했다면?이라는 또 하나의 세계"
+     },
+     {
+      "k": "키워드",
+      "v": "‘자애(ご自愛)’ 마인드 — 남의 눈보다 내 눈이 중요"
+     },
+     {
+      "k": "공식 브랜드 사이트",
+      "v": "i-cinnamoroll.sanrio.co.jp"
+     }
+    ],
+    "intro": "만약 그날 ‘카페 시나몬’의 언니를 만나지 못했다면…? 또 하나의 세계를 그린 시나모롤의 새 브랜드. 남의 눈보다 내 눈이 중요하다는 ‘자애’ 마인드를 가진 조금 어른스러운 시나모예요."
+   }
+  ];
   const FAN_FALLBACK_SVG = "<svg viewBox=\"0 0 80 80\" width=\"54\" height=\"54\" aria-hidden=\"true\"><rect x=\"4\" y=\"4\" width=\"72\" height=\"72\" rx=\"22\" fill=\"#FFF0F6\"/><circle cx=\"40\" cy=\"34\" r=\"15\" fill=\"#FFD6E7\"/><path d=\"M40 49c-6-5.5-13-8.5-13-15a7.5 7.5 0 0 1 13-5 7.5 7.5 0 0 1 13 5c0 6.5-7 9.5-13 15Z\" fill=\"#FF6B9D\"/><path d=\"M22 62c6-6 12-8 18-8s12 2 18 8\" stroke=\"#9775FA\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"62\" cy=\"18\" r=\"5\" fill=\"#4DABF7\"/></svg>";
 
   // === STATE ===
@@ -3479,6 +5034,8 @@
   let prodChar = '전체';
   let activePostId = null;
   let activePresetId = 'kuji_vol2';
+  let charEra = 'ALL';
+  let charSort = 'debut';
 
   const fmt = (n) => Math.round(n).toLocaleString('ko-KR');
   function toast(msg) {
@@ -3509,6 +5066,7 @@
     if (view === 'popup') renderPopupView();
     if (view === 'items') renderProducts();
     if (view === 'board') renderBoards();
+    if (view === 'chars') renderChars();
     if (view === 'calc') renderChart();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -3996,9 +5554,12 @@
       "캘린더",
       "팝업/카페",
       "신상품",
-      "커뮤니티"
+      "커뮤니티",
+      "캐릭터 소개"
     ],
     "searchPh": "산리오 굿즈·일정·게시글 검색",
+    "charTitle": "🎀 산리오 캐릭터 소개",
+    "charSub": "카드를 누르면 공식 프로필이 열려요 · 산리오 공식 캐릭터 페이지 기준",
     "write": "글쓰기",
     "writeNew": "새 글 쓰기",
     "writePlus": "+ 글쓰기",
@@ -4026,9 +5587,12 @@
       "Calendar",
       "Popup/Cafe",
       "New Items",
-      "Community"
+      "Community",
+      "Characters"
     ],
     "searchPh": "Search Sanrio goods, events, posts",
+    "charTitle": "🎀 Sanrio Characters",
+    "charSub": "Tap a card to see the official profile (Sanrio official character pages)",
     "write": "Write",
     "writeNew": "New Post",
     "writePlus": "+ Write",
@@ -4056,9 +5620,12 @@
       "カレンダー",
       "ポップアップ",
       "新商品",
-      "コミュニティ"
+      "コミュニティ",
+      "キャラ紹介"
     ],
     "searchPh": "サンリオ グッズ・日程・投稿を検索",
+    "charTitle": "🎀 サンリオキャラクター紹介",
+    "charSub": "カードをタップすると公式プロフィールが開きます（サンリオ公式キャラクターページ基準）",
     "write": "投稿",
     "writeNew": "新規投稿",
     "writePlus": "+ 投稿",
@@ -4086,9 +5653,12 @@
       "日历",
       "快闪/咖啡",
       "新品",
-      "社区"
+      "社区",
+      "角色介绍"
     ],
     "searchPh": "搜索三丽鸥周边、日程、帖子",
+    "charTitle": "🎀 三丽鸥角色介绍",
+    "charSub": "点击卡片查看官方资料（以三丽鸥官方角色页面为准）",
     "write": "发帖",
     "writeNew": "发布新帖",
     "writePlus": "+ 发帖",
@@ -4136,6 +5706,8 @@
     setSec('#view-items .sec-title', t.secProd);
     setSec('#view-calc .sec-title', t.secCalc);
     setSec('#view-board .sec-title', t.secBoard);
+    const cTitleEl = document.getElementById('charsTitle'); if (cTitleEl) cTitleEl.textContent = t.charTitle;
+    const cSubEl = document.getElementById('charsSub'); if (cSubEl) cSubEl.textContent = t.charSub;
     const sel = document.getElementById('langSel');
     if (sel && sel.value !== code) sel.value = code;
     try { localStorage.setItem('sanrio_v9_lang', code); } catch {}
@@ -4457,6 +6029,69 @@
     const box = document.getElementById('productModalBox'); if (box) box.scrollTop = 0;
   };
 
+
+  // === v9.3.0 CHARACTER INTRO TAB ===
+  const CHAR_ERAS = [
+    { id: 'ALL', label: '전체' },
+    { id: '1970', label: '1970년대' },
+    { id: '1980', label: '1980년대' },
+    { id: '1990', label: '1990년대' },
+    { id: '2000', label: '2000년대' },
+    { id: '2010', label: '2010년대' },
+    { id: '2020', label: '2020년대' },
+    { id: 'NEW2026', label: '2026 신규' }
+  ];
+  function renderChars() {
+    const bar = document.getElementById('charEraBar');
+    if (bar) {
+      bar.innerHTML = CHAR_ERAS.map(e => `<button class="pill ${charEra === e.id ? 'active' : ''}" data-cera="${e.id}">${e.label}</button>`).join('');
+      bar.querySelectorAll('[data-cera]').forEach(b => b.onclick = () => { charEra = b.dataset.cera; renderChars(); });
+    }
+    const sortEl = document.getElementById('charSort');
+    if (sortEl) {
+      sortEl.value = charSort;
+      sortEl.onchange = () => { charSort = sortEl.value; renderChars(); };
+    }
+    let arr = CHARACTERS.filter(c => charEra === 'ALL' || (charEra === 'NEW2026' ? c.year === 2026 : c.era === charEra));
+    if (charSort === 'name') arr = arr.slice().sort((a, b) => a.ko.localeCompare(b.ko, 'ko'));
+    else arr = arr.slice().sort((a, b) => (a.year - b.year) || a.ko.localeCompare(b.ko, 'ko'));
+    const grid = document.getElementById('charGrid');
+    if (!grid) return;
+    if (!arr.length) { grid.innerHTML = `<div class="char-empty">조건에 맞는 캐릭터가 없어요.</div>`; return; }
+    grid.innerHTML = arr.map(c => `
+      <button class="char-card" type="button" style="--ch-color:${c.color}; --ch-soft:${c.color}22;" onclick="window._openChar('${escHtml(c.id)}')" aria-label="${escHtml(c.ko)} 프로필 보기">
+        ${c.year === 2026 ? '<span class="char-newdot">✨ NEW</span>' : ''}
+        <span class="char-thumb">
+          <img src="${escHtml(c.thumb)}" alt="${escHtml(c.ko)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';" />
+          <span class="char-emoji" style="display:none;">${c.emoji || '🎀'}</span>
+        </span>
+        <span class="char-name">${escHtml(c.ko)}</span>
+        <span class="char-meta">${c.year}년</span>
+      </button>`).join('');
+  }
+
+  window._openChar = (id) => {
+    const c = CHARACTERS.find(x => String(x.id) === String(id)); if (!c) return;
+    document.getElementById('charModalName').textContent = c.ko;
+    document.getElementById('charModalSub').textContent = `${c.ja} · ${c.en}`;
+    document.getElementById('charModalColor').innerHTML = `<span class="cm-dot" style="background:${c.color};"></span>${escHtml(c.colorName || '대표 컬러')}`;
+    const link = document.getElementById('charModalLink');
+    link.href = c.page;
+    link.textContent = (c.pageLabel || '공식 캐릭터 페이지') + ' ↗';
+    const media = document.getElementById('charModalMedia');
+    media.innerHTML = `<img src="${escHtml(c.img)}" alt="${escHtml(c.ko)} 공식 캐릭터 이미지" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="cm-fallback" style="display:none; background:${c.color};"><span class="big">${c.emoji || '🎀'}</span><span>${escHtml(c.ko)}</span></div>`;
+    const chips = [`<span class="cm-chip"><strong>데뷔</strong> ${escHtml(c.debut)}</span>`];
+    chips.push(c.birthday ? `<span class="cm-chip"><strong>생일</strong> ${escHtml(c.birthday)}</span>` : `<span class="cm-chip"><strong>생일</strong> 미공개</span>`);
+    if (c.debutNote) chips.push(`<span class="cm-chip"><strong>기준</strong> ${escHtml(c.debutNote)}</span>`);
+    chips.push(`<span class="cm-chip"><strong>대표 컬러</strong> ${escHtml(c.colorName || '-')}</span>`);
+    document.getElementById('charModalChips').innerHTML = chips.join('');
+    document.getElementById('charModalIntro').textContent = c.intro;
+    document.getElementById('charModalFacts').innerHTML = (c.facts || []).map(f => `<tr><th>${escHtml(f.k)}</th><td>${escHtml(f.v)}</td></tr>`).join('');
+    document.getElementById('charModalFoot').innerHTML = `${escHtml(c.credit || '© SANRIO')} · 프로필 출처: 산리오 공식 캐릭터 페이지 (2026-12-22 확인)`;
+    document.getElementById('charModal').classList.add('open');
+    const box = document.getElementById('charModalBox'); if (box) box.scrollTop = 0;
+  };
+
   function renderProducts() {
     document.getElementById('prodCountryBar').innerHTML = ['ALL','KR','JP','CN'].map(c =>
       `<button class="pill ${prodCountry===c?'active':''}" data-pc="${c}">${c==='ALL'?'전체':c==='KR'?'한국':c==='JP'?'일본':'중국'}</button>`
@@ -4604,6 +6239,7 @@
   renderBoards();
   mountCalendar('homeCalMount');
   renderProducts();
+  renderChars();
   loadPreset(activePresetId);
 })();
 </script>
