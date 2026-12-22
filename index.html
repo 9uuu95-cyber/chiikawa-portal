@@ -640,6 +640,7 @@
 
 
 
+  #langSel { height: 34px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font-size: 12px; font-weight: 800; padding: 0 6px; cursor: pointer; }
   .post-body-wrap { font-size: 14px; line-height: 1.65; color: var(--ink); word-break: keep-all; }
   .post-body-wrap mark.hl { background: #FEF08A; color: #111827; padding: 1px 5px; border-radius: 5px; font-weight: 800; }
   .post-body-wrap strong.bd { font-weight: 800; color: #0F172A; }
@@ -670,6 +671,12 @@
       <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     </div>
 
+    <select id="langSel" aria-label="Language">
+      <option value="ko">KO</option>
+      <option value="en">EN</option>
+      <option value="ja">JA</option>
+      <option value="zh">ZH</option>
+    </select>
     <button class="btn-write-top" id="openWriteBtn">글쓰기</button>
   </div>
 </header>
@@ -704,7 +711,7 @@
       <div class="pill-bar" id="homeBoardFilters"></div>
       <div class="post-list" id="homePostList"></div>
       <div class="board-note">
-        <span>현재 시안은 내 기기에 글·댓글이 저장돼요. <strong>Cloudflare D1 / Supabase(무료)</strong>를 연결하면 여러 유저가 실시간으로 함께 쓰고 댓글 달 수 있어요!</span>
+        <span id="dbStatusNote">실시간 커뮤니티 DB 연결 준비 중… (<strong>Supabase</strong>)</span>
         <button class="btn dark" id="openWriteBtn2">새 글 쓰기</button>
       </div>
     </div>
@@ -1105,6 +1112,71 @@
     dots.querySelectorAll('.banner-dot').forEach(d => d.onclick = () => go(Number(d.dataset.dot)));
   }
 
+  // === SUPABASE LIVE COMMUNITY ===
+  const SB_URL = 'https://cjcnoirdsdgphyokzktb.supabase.co';
+  const SB_KEY = 'sb_publishable_So5D2CHxAmVV8B5qzDnavA_fXy9rP7N';
+  const escHtml = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  let sbReady = false;
+
+  async function sbFetch(path, opts = {}) {
+    const res = await fetch(`${SB_URL}/rest/v1/${path}`, {
+      ...opts,
+      headers: {
+        'apikey': SB_KEY,
+        'Authorization': `Bearer ${SB_KEY}`,
+        'Content-Type': 'application/json',
+        ...(opts.headers || {})
+      }
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const txt = await res.text();
+    return txt ? JSON.parse(txt) : null;
+  }
+
+  function fmtDateShort(iso) {
+    const d = iso ? new Date(iso) : new Date();
+    return `${String(d.getFullYear()).slice(2)}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
+  }
+
+  function setDbStatus(msg, ok) {
+    const el = document.getElementById('dbStatusNote');
+    if (el) el.innerHTML = ok ? `🟢 ${msg}` : `⚪ ${msg}`;
+  }
+
+  async function syncRemotePosts() {
+    try {
+      const [rows, cmts] = await Promise.all([
+        sbFetch('posts?select=*&order=created_at.desc&limit=100'),
+        sbFetch('comments?select=*&order=created_at.asc&limit=500')
+      ]);
+      const byPost = {};
+      (cmts || []).forEach(c => {
+        (byPost[c.post_id] = byPost[c.post_id] || []).push({ n: c.author, t: c.body });
+      });
+      const remote = (rows || []).map(r => ({
+        id: 'db-' + r.id,
+        dbId: r.id,
+        remote: true,
+        cat: r.cat,
+        title: r.title,
+        author: r.author,
+        board: r.board || '자유',
+        date: fmtDateShort(r.created_at),
+        views: r.views || 0,
+        likes: r.likes || 0,
+        content: r.content,
+        comments: byPost[r.id] || []
+      }));
+      posts = [...remote, ...DEFAULT_POSTS];
+      sbReady = true;
+      setDbStatus('<strong>실시간 커뮤니티 ON</strong> — 모든 방문자가 글·댓글을 함께 보고 쓸 수 있어요!', true);
+      renderBoards();
+    } catch (err) {
+      sbReady = false;
+      setDbStatus('오프라인/권한 설정 대기 중 — 기본 소식·FAQ는 정상 표시됩니다.', false);
+    }
+  }
+
   // === BOARD ===
   function renderBoards() {
     ['homeBoardFilters', 'fullBoardFilters'].forEach(id => {
@@ -1117,27 +1189,32 @@
       (!searchQuery || p.title.toLowerCase().includes(searchQuery) || p.content.toLowerCase().includes(searchQuery))
     );
     const makeHtml = (arr) => arr.length ? arr.map(p => `
-      <div class="post-row" data-pid="${p.id}">
+      <div class="post-row" data-pid="${escHtml(p.id)}">
         <div class="post-main">
-          <span class="post-badge ${p.cat}">${p.cat}</span>
-          <span class="post-title">${p.title}</span>
+          <span class="post-badge ${escHtml(p.cat)}">${escHtml(p.cat)}</span>
+          <span class="post-title">${escHtml(p.title)}</span>
           <span class="post-cmt">[${(p.comments||[]).length}]</span>
         </div>
         <div class="post-meta">
-          <span>${p.author}</span><span>${p.board}</span><span>${p.date}</span><span>조회 ${p.views}</span><span>👍 ${p.likes}</span>
+          <span>${escHtml(p.author)}</span><span>${escHtml(p.board)}</span><span>${escHtml(p.date)}</span><span>조회 ${p.views}</span><span>👍 ${p.likes}</span>
         </div>
       </div>`).join('') : `<div style="padding:20px; text-align:center; color:var(--ink-muted);">검색 결과가 없어요.</div>`;
     ['homePostList', 'fullPostList'].forEach(id => {
       const el = document.getElementById(id);
       el.innerHTML = makeHtml(filtered);
-      el.querySelectorAll('.post-row').forEach(r => r.onclick = () => openPost(Number(r.dataset.pid)));
+      el.querySelectorAll('.post-row').forEach(r => r.onclick = () => openPost(r.dataset.pid));
     });
   }
 
   function openPost(id) {
-    const p = posts.find(x => x.id === id); if (!p) return;
-    activePostId = id;
-    p.views = (p.views || 0) + 1; savePosts(posts);
+    const p = posts.find(x => String(x.id) === String(id)); if (!p) return;
+    activePostId = p.id;
+    p.views = (p.views || 0) + 1;
+    if (p.remote && p.dbId) {
+      sbFetch('rpc/inc_post_view', { method: 'POST', body: JSON.stringify({ p_id: p.dbId }) }).catch(() => {});
+    } else {
+      savePosts(posts.filter(x => !x.remote));
+    }
     const badge = document.getElementById('postModalBadge');
     badge.className = 'post-badge ' + p.cat; badge.textContent = p.cat;
     document.getElementById('postModalTitle').textContent = p.title;
@@ -1152,21 +1229,37 @@
     const arr = p.comments || [];
     document.getElementById('cmtCount').textContent = arr.length;
     document.getElementById('cmtList').innerHTML = arr.length
-      ? arr.map(c => `<div class="cmt-item"><strong>${c.n}</strong> · ${c.t}</div>`).join('')
+      ? arr.map(c => `<div class="cmt-item"><strong>${escHtml(c.n)}</strong> · ${escHtml(c.t)}</div>`).join('')
       : `<div style="font-size:13px; color:var(--ink-muted); margin-bottom:8px;">첫 댓글을 남겨 보세요!</div>`;
   }
   document.getElementById('likePostBtn').onclick = () => {
-    const p = posts.find(x => x.id === activePostId); if (!p) return;
-    p.likes = (p.likes || 0) + 1; savePosts(posts);
+    const p = posts.find(x => String(x.id) === String(activePostId)); if (!p) return;
+    p.likes = (p.likes || 0) + 1;
+    if (p.remote && p.dbId) {
+      sbFetch('rpc/inc_post_like', { method: 'POST', body: JSON.stringify({ p_id: p.dbId }) }).catch(() => {});
+    } else {
+      savePosts(posts.filter(x => !x.remote));
+    }
     document.getElementById('postModalLikes').textContent = p.likes;
     renderBoards();
   };
-  document.getElementById('cmtForm').onsubmit = (e) => {
+  document.getElementById('cmtForm').onsubmit = async (e) => {
     e.preventDefault();
-    const p = posts.find(x => x.id === activePostId); if (!p) return;
+    const p = posts.find(x => String(x.id) === String(activePostId)); if (!p) return;
     const n = document.getElementById('cmtNick').value.trim() || '익명';
     const t = document.getElementById('cmtText').value.trim(); if (!t) return;
-    p.comments = p.comments || []; p.comments.push({ n, t }); savePosts(posts);
+    p.comments = p.comments || [];
+    if (p.remote && p.dbId) {
+      try {
+        await sbFetch('comments', { method: 'POST', body: JSON.stringify({ post_id: p.dbId, author: n, body: t }) });
+      } catch {
+        toast('댓글 저장에 실패했어요. 잠시 후 다시 시도해 주세요.');
+        return;
+      }
+    } else {
+      savePosts(posts.filter(x => !x.remote));
+    }
+    p.comments.push({ n, t });
     document.getElementById('cmtText').value = '';
     renderComments(p); renderBoards(); toast('댓글 등록 완료!');
   };
@@ -1174,24 +1267,129 @@
   ['openWriteBtn', 'openWriteBtn2', 'openWriteBtn3'].forEach(id => {
     document.getElementById(id).onclick = () => document.getElementById('writeModal').classList.add('open');
   });
-  document.getElementById('writeForm').onsubmit = (e) => {
+  document.getElementById('writeForm').onsubmit = async (e) => {
     e.preventDefault();
+    const cat = document.getElementById('wCat').value;
+    const author = document.getElementById('wNick').value.trim() || '익명';
+    const title = document.getElementById('wTitle').value.trim();
+    const content = document.getElementById('wContent').value.trim();
+    if (!title || !content) return;
     const now = new Date();
     const ds = `${String(now.getFullYear()).slice(2)}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`;
-    const np = {
-      id: Date.now(),
-      cat: document.getElementById('wCat').value,
-      author: document.getElementById('wNick').value.trim(),
-      board: '자유',
-      title: document.getElementById('wTitle').value.trim(),
-      content: document.getElementById('wContent').value.trim(),
-      date: ds, views: 1, likes: 0, comments: []
-    };
-    posts.unshift(np); savePosts(posts);
+    if (sbReady) {
+      try {
+        const res = await sbFetch('posts', {
+          method: 'POST',
+          headers: { 'Prefer': 'return=representation' },
+          body: JSON.stringify({ cat, author, board: '자유', title, content })
+        });
+        const r = Array.isArray(res) ? res[0] : res;
+        posts.unshift({
+          id: 'db-' + r.id, dbId: r.id, remote: true,
+          cat: r.cat, author: r.author, board: r.board || '자유',
+          title: r.title, content: r.content,
+          date: fmtDateShort(r.created_at), views: 0, likes: 0, comments: []
+        });
+        document.getElementById('writeForm').reset();
+        document.getElementById('writeModal').classList.remove('open');
+        renderBoards(); toast('실시간 게시판에 등록됐어요!');
+        return;
+      } catch {
+        toast('DB 저장에 실패했어요. 잠시 후 다시 시도해 주세요.');
+        return;
+      }
+    }
+    posts.unshift({ id: Date.now(), cat, author, board: '자유', title, content, date: ds, views: 1, likes: 0, comments: [] });
+    savePosts(posts.filter(x => !x.remote));
     document.getElementById('writeForm').reset();
     document.getElementById('writeModal').classList.remove('open');
-    renderBoards(); toast('새 글이 등록됐어요!');
+    renderBoards(); toast('새 글이 등록됐어요! (로컬)');
   };
+  setTimeout(syncRemotePosts, 50);
+
+  // === MULTI-LANGUAGE SWITCHER (KO / EN / JA / ZH) ===
+  const I18N = {
+    ko: {
+      nav: ['홈','캘린더','신상품','최근 판매가','커뮤니티'],
+      searchPh: '굿즈·일정·게시글 검색',
+      write: '글쓰기', writeNew: '새 글 쓰기', writePlus: '+ 글쓰기',
+      quick: ['전체 캘린더','한국 소식','일본 마켓','중국 미니소','최근 판매가'],
+      secHot: '🔥 지금 핫한 게시판',
+      secCal: '📅 치이카와 굿즈 캘린더',
+      secProd: '🛍️ 신상품 모아보기',
+      secCalc: '🧮 최근 판매가 · 직구 관세',
+      secBoard: '💬 커뮤니티 · 지금 핫한',
+      moreBtn: '전체보기 →'
+    },
+    en: {
+      nav: ['Home','Calendar','New Items','Market Price','Community'],
+      searchPh: 'Search goods, events, posts',
+      write: 'Write', writeNew: 'New Post', writePlus: '+ Write',
+      quick: ['All Events','Korea News','Japan Market','China MINISO','Market Price'],
+      secHot: '🔥 Hot Community',
+      secCal: '📅 Chiikawa Goods Calendar',
+      secProd: '🛍️ New Releases',
+      secCalc: '🧮 Recent Sold Price & Duty',
+      secBoard: '💬 Community Board',
+      moreBtn: 'See all →'
+    },
+    ja: {
+      nav: ['ホーム','カレンダー','新商品','最近相場','コミュニティ'],
+      searchPh: 'グッズ・日程・投稿を検索',
+      write: '投稿', writeNew: '新規投稿', writePlus: '+ 投稿',
+      quick: ['全体予定','韓国ニュース','日本マーケット','中国MINISO','最近相場'],
+      secHot: '🔥 注目トピック',
+      secCal: '📅 ちいかわグッズ予定',
+      secProd: '🛍️ 新商品まとめ',
+      secCalc: '🧮 最近の取引相場・関税',
+      secBoard: '💬 コミュニティ',
+      moreBtn: '一覧 →'
+    },
+    zh: {
+      nav: ['首页','日历','新品','近期成交价','社区'],
+      searchPh: '搜索周边、日程、帖子',
+      write: '发帖', writeNew: '发布新帖', writePlus: '+ 发帖',
+      quick: ['全部日历','韩国资讯','日本官网','中国名创优品','近期成交价'],
+      secHot: '🔥 热门社区',
+      secCal: '📅 吉伊卡哇周边日历',
+      secProd: '🛍️ 新品汇总',
+      secCalc: '🧮 近期成交价与税费',
+      secBoard: '💬 交流社区',
+      moreBtn: '查看全部 →'
+    }
+  };
+  function applyLang(code) {
+    const t = I18N[code] || I18N.ko;
+    document.documentElement.lang = code;
+    const navs = document.querySelectorAll('.nav-link');
+    t.nav.forEach((txt, i) => { if (navs[i]) navs[i].textContent = txt; });
+    const srch = document.getElementById('globalSearch');
+    if (srch) srch.placeholder = t.searchPh;
+    const wb1 = document.getElementById('openWriteBtn'); if (wb1) wb1.textContent = t.write;
+    const wb2 = document.getElementById('openWriteBtn2'); if (wb2) wb2.textContent = t.writeNew;
+    const wb3 = document.getElementById('openWriteBtn3'); if (wb3) wb3.textContent = t.writePlus;
+    const tiles = document.querySelectorAll('.quick-tile');
+    t.quick.forEach((txt, i) => {
+      if (tiles[i]) {
+        const ico = tiles[i].querySelector('.ico-box');
+        tiles[i].innerHTML = (ico ? ico.outerHTML : '') + txt;
+      }
+    });
+    const setSec = (sel, txt) => { const el = document.querySelector(sel); if (el) el.textContent = txt; };
+    setSec('#view-home .board-card .sec-title', t.secHot);
+    setSec('#view-calendar .sec-title', t.secCal);
+    setSec('#view-products .sec-title', t.secProd);
+    setSec('#view-calc .sec-title', t.secCalc);
+    setSec('#view-board .sec-title', t.secBoard);
+    const sel = document.getElementById('langSel');
+    if (sel && sel.value !== code) sel.value = code;
+    try { localStorage.setItem('chii_lang', code); } catch {}
+  }
+  const langEl = document.getElementById('langSel');
+  if (langEl) {
+    langEl.onchange = () => applyLang(langEl.value);
+    try { const savedL = localStorage.getItem('chii_lang'); if (savedL && I18N[savedL]) applyLang(savedL); } catch {}
+  }
 
   // === FULL-GRID CALENDAR ===
   let currentCalMount = 'homeCalMount';
