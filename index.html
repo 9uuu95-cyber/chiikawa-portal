@@ -774,10 +774,10 @@
       </div>
 
       <div class="card">
-        <div class="sec-head"><h3 style="margin:0; font-size:16px;" id="chartTitle">시세 추이</h3><span style="font-size:12px; color:var(--ink-muted);">예시 데이터 · 추후 번개장터·메루카리 판매완료 기준 자동 갱신</span></div>
+        <div class="sec-head"><h3 style="margin:0; font-size:16px;" id="chartTitle">시세 추이</h3><span style="font-size:12px; color:var(--ink-muted);">번개장터·메루카리 판매완료 중앙값 (매일 오전 9시 갱신)</span></div>
         <svg id="priceChart" viewBox="0 0 360 200" style="width:100%; height:200px;"></svg>
-        <div id="chartTip" style="font-size:12.5px; color:var(--ink-sub); margin-top:6px;">점을 누르면 날짜별 가격이 보여요.</div>
-        <div style="font-size:11.5px; color:var(--ink-muted); margin-top:8px;">시세 그래프는 읽기 전용 예시 데이터예요. 실제 판매완료가는 아래 검색에서 확인하세요.</div>
+        <div id="chartTip" style="font-size:12.5px; color:var(--ink-sub); margin-top:6px;">점을 누르면 날짜별 판매완료 중앙값이 보여요.</div>
+        <div style="font-size:11.5px; color:var(--ink-muted); margin-top:8px;">조작 방지를 위해 읽기 전용으로 운영됩니다. 오늘(12/22)부터 실거래가 추이가 매일 쌓여요.</div>
         <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
           <a class="btn" id="bunjangLink" href="https://m.bunjang.co.kr/search/products?q=" target="_blank" rel="noopener">번개장터 판매완료 검색 ↗</a>
           <a class="btn" id="mercariLink" href="https://jp.mercari.com/search?keyword=&status=sold_out" target="_blank" rel="noopener">메루카리 SOLD 검색 ↗</a>
@@ -993,15 +993,17 @@
   ];
 
   const PRESETS = [
-    { id: 'kurimanju_set', label: '[일본] 복의 신 밤만쥬·오카메 마스코트 세트', short: '복의 신 세트', currency: 'JPY', retail: 3080, fx: 9.0, fee: 0, market: 49000, sample: [{ d:'12/18',p:42000 },{ d:'12/19',p:55000 },{ d:'12/20',p:51000 },{ d:'12/21',p:48000 },{ d:'12/22',p:49000 }] },
-    { id: 'usagi_omamori', label: '[일본] 다정해진 토끼와 부적 세트', short: '토끼 부적 세트', currency: 'JPY', retail: 2750, fx: 9.0, fee: 0, market: 44000, sample: [{ d:'12/18',p:39000 },{ d:'12/19',p:47000 },{ d:'12/20',p:45000 },{ d:'12/21',p:43000 },{ d:'12/22',p:44000 }] },
-    { id: 'chiipla_chiikawa', label: '[일본] ChiiPla 치이카와와 자전거', short: '치이카와 자전거', currency: 'JPY', retail: 1650, fx: 9.0, fee: 0, market: 26000, sample: [{ d:'12/18',p:24000 },{ d:'12/19',p:27000 },{ d:'12/20',p:26500 },{ d:'12/21',p:25500 },{ d:'12/22',p:26000 }] },
-    { id: 'chiipla_hachiware', label: '[일본] ChiiPla 가르마와 자전거 (2인승)', short: '가르마 자전거', currency: 'JPY', retail: 1980, fx: 9.0, fee: 0, market: 31000, sample: [{ d:'12/18',p:28000 },{ d:'12/19',p:32500 },{ d:'12/20',p:31500 },{ d:'12/21',p:30500 },{ d:'12/22',p:31000 }] },
-    { id: 'miniso_kr_winter', label: '[한국] 미니소 코리아 <감동의 선물> 인형', short: '미니소(한)', currency: 'KRW', retail: 31900, fx: 1, fee: 0, market: 39000, sample: [{ d:'12/18',p:31900 },{ d:'12/19',p:42000 },{ d:'12/20',p:41000 },{ d:'12/21',p:38500 },{ d:'12/22',p:39000 }] },
-    { id: 'miniso_cn_blue', label: '[중국] 미니소 「礼物奇遇」 겨울 인형', short: '미니소(중)', currency: 'CNY', retail: 79.9, fx: 195, fee: 6000, market: 31900, sample: [{ d:'11/20',p:38000 },{ d:'12/01',p:35000 },{ d:'12/10',p:34000 },{ d:'12/18',p:31900 },{ d:'12/22',p:31900 }] },
-    { id: 'rubber_strap', label: '[일본] 치이카와 러버 스트랩 키링 (1개)', short: '러버 스트랩', currency: 'JPY', retail: 770, fx: 9.0, fee: 0, market: 15000, sample: [{ d:'12/18',p:13000 },{ d:'12/19',p:16500 },{ d:'12/20',p:15500 },{ d:'12/21',p:15000 },{ d:'12/22',p:15000 }] },
-    { id: 'xmas_spirit', label: '[한국] 용산점 크리스마스 정령 마스코트', short: '크리스마스 정령', currency: 'KRW', retail: 22000, fx: 1, fee: 0, market: 38000, sample: [{ d:'12/04',p:22000 },{ d:'12/08',p:42000 },{ d:'12/14',p:40000 },{ d:'12/18',p:39000 },{ d:'12/22',p:38000 }] },
-    { id: 'custom', label: '✏️ 직접 입력 (목록에 없는 상품)', short: '직접 입력', currency: 'JPY', retail: 2000, fx: 9.0, fee: 0, market: 30000, sample: [{ d:'오늘',p:30000 }] },
+    { id: 'kurimanju_set', label: '[일본] 복의 신 밤만쥬·오카메 마스코트 세트', short: '복의 신 세트', currency: 'JPY', retail: 3080, fx: 9.0, fee: 0, market: 48823, sample: [{ d:'12/22',p:48823 }] },
+    { id: 'usagi_omamori', label: '[일본] 다정해진 토끼와 부적 세트', short: '토끼 부적 세트', currency: 'JPY', retail: 2750, fx: 9.0, fee: 0, market: 40000, sample: [{ d:'12/22',p:40000 }] },
+    { id: 'chiipla_chiikawa', label: '[일본] ChiiPla 치이카와와 자전거 (미확인)', short: '치이카와 자전거', currency: 'JPY', retail: 1650, fx: 9.0, fee: 0, market: 0, sample: [] },
+    { id: 'chiipla_hachiware', label: '[일본] ChiiPla 가르마와 자전거 (미확인)', short: '가르마 자전거', currency: 'JPY', retail: 1980, fx: 9.0, fee: 0, market: 0, sample: [] },
+    { id: 'miniso_kr_winter', label: '[한국] 미니소 코리아 <감동의 선물> (참고치)', short: '미니소(한)', currency: 'KRW', retail: 31900, fx: 1, fee: 0, market: 20000, sample: [{ d:'12/22',p:20000 }] },
+    { id: 'miniso_cn_blue', label: '[중국] 미니소 「礼物奇遇」 겨울 인형', short: '미니소(중)', currency: 'CNY', retail: 79.9, fx: 195, fee: 6000, market: 21025, sample: [{ d:'12/22',p:21025 }] },
+    { id: 'rubber_strap', label: '[일본] 치이카와 러버 스트랩 키링 (1개)', short: '러버 스트랩', currency: 'JPY', retail: 770, fx: 9.0, fee: 0, market: 11384, sample: [{ d:'12/22',p:11384 }] },
+    { id: 'xmas_spirit', label: '[한국] 용산점 크리스마스 정령 마스코트', short: '크리스마스 정령', currency: 'KRW', retail: 22000, fx: 1, fee: 0, market: 25500, sample: [{ d:'12/22',p:25500 }] },
+    { id: 'tenshi_akuma', label: '[일본] 천사♡악마 마스코트 (3인 기준)', short: '천사악마 마스코트', currency: 'JPY', retail: 1650, fx: 9.0, fee: 0, market: 13628, sample: [{ d:'12/22',p:13628 }] },
+    { id: 'magical_charge', label: '[일본] 매지컬 치이카와 마법충전 마스코트', short: '매지컬 치이카와', currency: 'JPY', retail: 1760, fx: 9.0, fee: 0, market: 25500, sample: [{ d:'12/22',p:25500 }] },
+    { id: 'custom', label: '✏️ 직접 입력 (목록에 없는 상품)', short: '직접 입력', currency: 'JPY', retail: 2000, fx: 9.0, fee: 0, market: 30000, sample: [] },
   ];
 
   const DEX_ITEMS = [
@@ -1452,6 +1454,12 @@
     if (bjLink) bjLink.href = 'https://m.bunjang.co.kr/search/products?q=' + encodeURIComponent(searchQ);
     if (mcLink) mcLink.href = 'https://jp.mercari.com/search?keyword=' + encodeURIComponent(searchQ) + '&status=sold_out';
     const pts = p.sample.slice();
+    const el = document.getElementById('priceChart');
+    if (!pts.length) {
+      el.innerHTML = `<rect x="0" y="0" width="360" height="200" rx="12" fill="#F8FAFC" /><text x="180" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#64748B">아직 판매완료 실거래가가 확인되지 않았어요.</text><text x="180" y="118" text-anchor="middle" font-size="11.5" fill="#94A3B8">발매·거래가 쌓이면 매일 오전 9시에 자동 반영됩니다.</text>`;
+      document.getElementById('chartTip').textContent = '아래 검색 버튼으로 최신 매물을 직접 확인해 보세요.';
+      return;
+    }
     const retailKrw = (parseFloat(rIn.value)||0)*(parseFloat(fxIn.value)||1);
     const vals = pts.map(x=>x.p).concat(retailKrw>0?[retailKrw]:[]);
     const minV = Math.min(...vals)*0.9, maxV = Math.max(...vals)*1.08, range = Math.max(maxV-minV, 1000);
@@ -1463,8 +1471,8 @@
     if (retailKrw>0){ const ry=yOf(retailKrw); s+=`<line x1="${pL}" y1="${ry}" x2="${W-pR}" y2="${ry}" stroke="#0F9D58" stroke-dasharray="4 4"/>`; }
     s += `<path d="${pts.map((pt,i)=>`${i?'L':'M'} ${xOf(i)} ${yOf(pt.p)}`).join(' ')}" fill="none" stroke="#3182F6" stroke-width="2.5"/>`;
     pts.forEach((pt,i)=>{ s+=`<circle cx="${xOf(i)}" cy="${yOf(pt.p)}" r="5" fill="#fff" stroke="#3182F6" stroke-width="2.5" data-ci="${i}" style="cursor:pointer"/><text x="${xOf(i)}" y="${H-8}" text-anchor="middle" font-size="10" fill="#8B95A1">${pt.d}</text>`; });
-    const el = document.getElementById('priceChart'); el.innerHTML = s;
-    el.querySelectorAll('[data-ci]').forEach(c => c.onclick = () => { const pt = pts[Number(c.dataset.ci)]; document.getElementById('chartTip').textContent = `${pt.d} · ${fmt(pt.p)}원`; });
+    const el2 = document.getElementById('priceChart'); el2.innerHTML = s;
+    el2.querySelectorAll('[data-ci]').forEach(c => c.onclick = () => { const pt = pts[Number(c.dataset.ci)]; document.getElementById('chartTip').textContent = `${pt.d} · ${fmt(pt.p)}원 (판매완료 중앙값)`; });
   }
   [rIn, fxIn, qIn, feeIn, usdIn, mIn, curSel].forEach(el => el.addEventListener('input', () => { calcUpdate(); renderChart(); }));
 
