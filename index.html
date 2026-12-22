@@ -578,6 +578,64 @@
     font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 80;
   }
   .toast.show { opacity: 1; }
+
+  /* Chiikawa Mascot Dex */
+  .post-badge.도감 { background: #F1EDFF; color: #7C5CFC; }
+  .dex-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+  .dex-sub { font-size: 13.5px; color: var(--ink-sub); font-weight: 700; margin-top: 4px; }
+  .dex-note { font-size: 12px; color: var(--ink-muted); margin-top: 6px; line-height: 1.55; max-width: 780px; }
+  .dex-dash { border: 1px solid var(--line); border-radius: 18px; background: #fff; padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .dex-progress-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+  .dex-progress-pct { font-size: 30px; font-weight: 800; color: var(--primary-ink); }
+  .dex-progress-bar { height: 12px; border-radius: 999px; background: #E5E8EB; overflow: hidden; }
+  .dex-progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #3182F6, #7C5CFC); transition: width 0.25s; }
+  .dex-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+  .dex-stat { border: 1px solid var(--line); border-radius: 12px; background: var(--bg-soft); padding: 10px 12px; text-align: center; }
+  .dex-stat b { display: block; font-size: 20px; }
+  .dex-stat span { font-size: 12px; color: var(--ink-sub); font-weight: 700; }
+  .dex-breakdown { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 760px) { .dex-breakdown { grid-template-columns: 1fr 1fr; } }
+  .dex-break-box { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: #fff; min-width: 0; }
+  .dex-break-title { font-size: 12.5px; font-weight: 800; color: var(--ink-sub); margin-bottom: 8px; }
+  .dex-brow { display: grid; grid-template-columns: 78px 1fr auto; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12.5px; font-weight: 700; }
+  .dex-bbar { height: 8px; border-radius: 999px; background: #EEF1F5; overflow: hidden; }
+  .dex-bfill { height: 100%; border-radius: 999px; }
+  .dex-char-row { display: inline-flex; align-items: center; gap: 5px; }
+  .dex-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .dex-actions .btn { height: 40px; padding: 0 14px; font-size: 13px; }
+  .dex-filters { border: 1px solid var(--line); border-radius: 16px; padding: 14px; background: #fff; margin-bottom: 14px; }
+  .dex-filter-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .dex-filter-row:last-child { margin-bottom: 0; }
+  .dex-filter-label { font-size: 12px; font-weight: 800; color: var(--ink-muted); min-width: 44px; }
+  .dex-search { width: 100%; height: 42px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--bg-soft); padding: 0 14px; font-size: 14px; color: var(--ink); outline: none; margin-bottom: 10px; }
+  .dex-search:focus { border-color: var(--primary); background: #fff; }
+  .dex-pill { flex-shrink: 0; height: 36px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-soft); color: var(--ink-sub); font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+  .dex-pill.active { background: var(--primary-bg); color: var(--primary-ink); border-color: #BDD8FF; }
+  .dex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .dex-card { border: 1px solid var(--line); border-radius: 16px; background: #fff; padding: 14px; display: flex; flex-direction: column; gap: 8px; transition: box-shadow 0.15s, border-color 0.15s; }
+  .dex-card:hover { box-shadow: var(--shadow); border-color: var(--line-strong); }
+  .dex-card.owned { border-color: #9EE0BC; background: linear-gradient(180deg, #F4FCF8 0%, #fff 55%); }
+  .dex-card.wish { border-color: #FCD34D; background: linear-gradient(180deg, #FFFBEB 0%, #fff 55%); }
+  .dex-card-top { display: flex; gap: 10px; align-items: flex-start; }
+  .dex-thumb { width: 68px; height: 68px; border-radius: 14px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); }
+  .dex-thumb.JP { background: var(--jp-bg); }
+  .dex-thumb.KR { background: var(--kr-bg); }
+  .dex-thumb.CN { background: var(--cn-bg); }
+  .dex-card-badges { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; margin-bottom: 4px; }
+  .dex-cat { font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 6px; background: var(--bg-soft); color: var(--ink-sub); }
+  .dex-title { font-weight: 800; font-size: 14.5px; line-height: 1.35; }
+  .dex-jp { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; }
+  .dex-meta { font-size: 12px; color: var(--ink-sub); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .dex-price { font-weight: 800; color: var(--ink); }
+  .dex-toggle { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .dex-tbtn { height: 40px; border-radius: 10px; border: 1px solid var(--line-strong); background: #fff; font-size: 12.5px; font-weight: 800; color: var(--ink-sub); cursor: pointer; }
+  .dex-tbtn.on.owned { background: var(--good); border-color: var(--good); color: #fff; }
+  .dex-tbtn.on.wish { background: #F59F00; border-color: #F59F00; color: #fff; }
+  .dex-tbtn.on.none { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .dex-links { display: flex; gap: 6px; flex-wrap: wrap; }
+  .dex-link-wish { background: #FFF4DF; border-color: #F59F00; color: #B45309 !important; font-weight: 800; }
+  .dex-empty { padding: 32px; text-align: center; color: var(--ink-muted); }
+  .dex-copy-hidden { position: fixed; left: -9999px; top: 0; }
 </style>
 </head>
 <body>
@@ -594,7 +652,7 @@
       <button class="nav-link" data-goto="items">신상품</button>
       <button class="nav-link" data-goto="board">커뮤니티<span class="nav-new">N</span></button>
       <button class="nav-link" data-goto="calc">플미·관세</button>
-      <button class="nav-link" data-goto="auth">정품체크</button>
+      <button class="nav-link" data-goto="dex">도감</button>
     </nav>
 
     <div class="search-wrap">
@@ -625,7 +683,7 @@
       <button class="quick-tile" data-country-jump="CN"><span class="ico-box">🇨🇳</span>중국 미니소</button>
       <button class="quick-tile" data-goto="board"><span class="ico-box">💬</span>커뮤니티</button>
       <button class="quick-tile" data-goto="calc"><span class="ico-box">🧮</span>플미·관세</button>
-      <button class="quick-tile" data-goto="auth"><span class="ico-box">✅</span>정품 체크</button>
+      <button class="quick-tile" data-goto="dex"><span class="ico-box">📖</span>치이카와 도감</button>
     </div>
 
     <!-- Hot Community Board Preview -->
@@ -716,34 +774,70 @@
       </div>
 
       <div class="card">
-        <div class="sec-head"><h3 style="margin:0; font-size:16px;" id="chartTitle">시세 추이</h3><span style="font-size:12px; color:var(--ink-muted);">예시 데이터 · 점선=정가</span></div>
+        <div class="sec-head"><h3 style="margin:0; font-size:16px;" id="chartTitle">시세 추이</h3><span style="font-size:12px; color:var(--ink-muted);">예시 데이터 · 추후 번개장터·메루카리 판매완료 기준 자동 갱신</span></div>
         <svg id="priceChart" viewBox="0 0 360 200" style="width:100%; height:200px;"></svg>
         <div id="chartTip" style="font-size:12.5px; color:var(--ink-sub); margin-top:6px;">점을 누르면 날짜별 가격이 보여요.</div>
-        <div style="display:flex; gap:8px; margin-top:12px;">
-          <input id="newPointPrice" type="number" placeholder="오늘 시세 입력 (예: 52000)" style="flex:1; height:40px; border-radius:10px; border:1px solid var(--line-strong); padding:0 12px;" />
-          <button class="btn primary" id="addPointBtn" style="height:40px; padding:0 16px;">기록</button>
+        <div style="font-size:11.5px; color:var(--ink-muted); margin-top:8px;">시세 그래프는 읽기 전용 예시 데이터예요. 실제 판매완료가는 아래 검색에서 확인하세요.</div>
+        <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+          <a class="btn" id="bunjangLink" href="https://m.bunjang.co.kr/search/products?q=" target="_blank" rel="noopener">번개장터 판매완료 검색 ↗</a>
+          <a class="btn" id="mercariLink" href="https://jp.mercari.com/search?keyword=&status=sold_out" target="_blank" rel="noopener">메루카리 SOLD 검색 ↗</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- AUTHENTICITY CHECK VIEW -->
-  <section class="view-section" id="view-auth">
-    <div class="card">
-      <div class="sec-head">
-        <div>
-          <h2 class="sec-title">✅ 정품·가품 구별 체크리스트</h2>
-          <div style="font-size:13px; color:var(--ink-sub);" id="authScore">0 / 8개 확인됨</div>
-        </div>
-        <button class="btn" id="resetAuthBtn">초기화</button>
+  <!-- CHIIKAWA MASCOT DEX VIEW -->
+  <section class="view-section" id="view-dex">
+    <div class="dex-head">
+      <div>
+        <h2 class="sec-title">📖 치이카와 마스코트 도감</h2>
+        <div class="dex-sub">한·일·중 공식 마스코트 시리즈 중심</div>
+        <div class="dex-note">문구·스티커·프라키트·잡화·일반 축제는 제외하고, 공식 마스코트(키링형·쁘띠미니·한정판·콜라보)만 모은 큐레이션 아카이브예요. 2020~2026 대표 55종 · 가격은 확인된 것만 표기하고 미확인은 ‘가격 미확인’으로 표시했습니다. 실제 판매가·재고는 각 공식 채널에서 확인하세요.</div>
       </div>
-      <div id="authList"></div>
-      <div style="font-size:12px; color:var(--ink-muted); margin-top:8px;">※ 커뮤니티 일반 확인 기준의 비공식 참고 자료입니다.</div>
     </div>
+
+    <div class="dex-dash" id="dexDash">
+      <div class="dex-progress-top">
+        <div><span class="dex-progress-pct" id="dexPct">0%</span> <span style="font-size:13px; color:var(--ink-sub); font-weight:700;" id="dexCount">보유 0 / 전체 55</span></div>
+        <div style="font-size:12px; color:var(--ink-muted);">달성률은 ‘보유’만 집계</div>
+      </div>
+      <div class="dex-progress-bar"><div class="dex-progress-fill" id="dexProgressFill" style="width:0%"></div></div>
+      <div class="dex-stats">
+        <div class="dex-stat"><b id="dexOwned">0</b><span>보유</span></div>
+        <div class="dex-stat"><b id="dexWish">0</b><span>위시</span></div>
+        <div class="dex-stat"><b id="dexMissing">0</b><span>미보유</span></div>
+      </div>
+      <div class="dex-breakdown">
+        <div class="dex-break-box">
+          <div class="dex-break-title">국가별 달성률</div>
+          <div id="dexCountryBreak"></div>
+        </div>
+        <div class="dex-break-box">
+          <div class="dex-break-title">캐릭터별 보유</div>
+          <div id="dexCharBreak"></div>
+        </div>
+      </div>
+      <div class="dex-actions">
+        <button class="btn primary" id="dexCopyBtn">📋 내 도감 자랑 카드 복사</button>
+        <button class="btn" id="dexPngBtn">🖼️ 자랑 카드 이미지 저장 (PNG)</button>
+        <button class="btn dark" id="dexPostBtn">💬 커뮤니티 [도감]에 바로 자랑하기</button>
+      </div>
+    </div>
+
+    <div class="dex-filters">
+      <input class="dex-search" id="dexSearch" type="search" placeholder="마스코트 시리즈 검색 (예: 천사, 한복, 클리닉, 산리오...)" />
+      <div class="dex-filter-row"><span class="dex-filter-label">연도</span><div class="pill-bar" id="dexYearBar" style="margin:0;"></div></div>
+      <div class="dex-filter-row"><span class="dex-filter-label">국가</span><div class="pill-bar" id="dexCountryBar" style="margin:0;"></div></div>
+      <div class="dex-filter-row"><span class="dex-filter-label">상태</span><div class="pill-bar" id="dexStatusBar" style="margin:0;"></div></div>
+      <div class="dex-filter-row"><span class="dex-filter-label">캐릭터</span><div class="pill-bar" id="dexCharBar" style="margin:0;"></div></div>
+    </div>
+
+    <div class="dex-grid" id="dexGrid"></div>
   </section>
 
   <div class="footer">
-    치이카와 포털 (비공식 팬 정보 사이트 프로토타입 v3) · 공식 브랜드와 무관합니다.<br />
+    치이카와 포털 (비공식 팬 정보 사이트 프로토타입 v5) · 공식 브랜드와 무관합니다.<br />
+    마스코트 도감은 공식 마스코트 시리즈를 정리한 큐레이션 아카이브이며, 가격·재고는 각 공식 채널을 확인하세요.<br />
     시세 그래프와 예상 세액은 참고용 예시/추정치이며, 실제 일정과 금액은 각 공식 채널과 관세청을 확인하세요.
   </div>
 </main>
@@ -811,7 +905,7 @@
     </div>
     <form id="writeForm" class="form-grid">
       <div class="field"><label>분류</label>
-        <select id="wCat"><option>후기</option><option>질문</option><option>인기</option></select>
+        <select id="wCat"><option>후기</option><option>질문</option><option>인기</option><option>도감</option></select>
       </div>
       <div class="field"><label>닉네임</label><input id="wNick" placeholder="예: 우사기덕후" required /></div>
       <div class="field full"><label>제목</label><input id="wTitle" placeholder="제목을 입력하세요" required /></div>
@@ -881,6 +975,7 @@
     { id: 2, cat: '인기', title: '치이카와 마켓 12월 신상 직구 관부가세 안 걸리게 담는 팁', author: '직구요정', board: '일본 마켓', date: '26.12.21', views: 927, likes: 24, content: '물품가 총액 기준 USD $150 넘으면 관부가세 붙으니 합배송 전에 꼭 환율 체크하세요! 포털 플미·관세 탭에서 수량 넣으면 바로 계산됩니다.', comments: [{ n: '쿠리만쥬', t: '꿀팁 감사합니다 ㅠㅠ 항상 헷갈렸어요' }] },
     { id: 3, cat: '질문', title: '중국 미니소 선발매판이랑 한국 정발판 택 차이 있나요?', author: '먼작귀뉴비', board: '중국 미니소', date: '26.12.21', views: 416, likes: 7, content: '가격 차이가 꽤 나길래 직구 고민 중인데, 택 언어 말고 봉제 퀄리티 차이도 있는지 궁금해요!', comments: [] },
     { id: 4, cat: '후기', title: '더현대 클리닉 팝업 다녀왔어요! 대기시간·동선 후기', author: '우사기파워', board: '팝업/행사', date: '26.12.20', views: 1282, likes: 31, content: '사전예약 시간 10분 전에 가니까 깔끔하게 입장했습니다. 포토존 줄이 제일 길어서 먼저 찍고 굿즈 고르는 걸 추천해요.', comments: [{ n: '시사팬', t: '오 동선 팁 유용해요!' }, { n: '랏코', t: '재고 넉넉했나요?' }] },
+    { id: 5, cat: '도감', title: '[도감 인증] 내 치이카와 마스코트 도감 20% 달성!', author: '마스코트수집가', board: '도감', date: '26.12.22', views: 214, likes: 9, content: '한복 마스코트 3종이랑 천사♡악마 마스코트부터 모으는 중이에요! 도감 탭에서 보유 표시하면 달성률이랑 자랑 카드가 자동으로 만들어져요.', comments: [{ n: '치이러버', t: '자랑 카드 PNG 귀엽네요 ㅋㅋ' }] },
   ];
 
   const PRODUCTS = [
@@ -905,15 +1000,62 @@
     { id: 'custom', label: '✏️ 직접 입력 (목록에 없는 상품)', short: '직접 입력', currency: 'JPY', retail: 2000, fx: 9.0, fee: 0, market: 30000, sample: [{ d:'오늘',p:30000 }] },
   ];
 
-  const AUTH_ITEMS = [
-    { id:'a1', title:'종이 택 ©nagano / chiikawa committee 표기', sub:'철자 오타, 흐릿한 인쇄 확인' },
-    { id:'a2', title:'바코드(JAN) 49 / 45 시작 + 공식 상품명 일치', sub:'판매 페이지 정보와 스티커 대조' },
-    { id:'a3', title:'천 택(케어라벨) 인쇄 선명도 & 판매원 표기', sub:'Gray Parka Service 등 공식 표기' },
-    { id:'a4', title:'중국 정품 홀로그램 스티커/정품 인증 라벨', sub:'미니소·상하이 플래그십 정식 상품' },
-    { id:'a5', title:'자수(눈·입·볼터치) 마감 & 좌우 대칭', sub:'과도한 본드 자국·쏠림 주의' },
-    { id:'a6', title:'시세 대비 지나치게 싼 가격 경계', sub:'인기 품절템 정가 이하 다량 판매 주의' },
-    { id:'a7', title:'판매자 실사(택 뒷면·구매내역) 인증 가능', sub:'공식 캡처만 올린 매물은 보류' },
-    { id:'a8', title:'중고거래 시 안전결제·판매자 후기 확인', sub:'고액 플미 거래일수록 필수' },
+  const DEX_ITEMS = [
+    { id:'jp2020_puchi', country:'JP', year:'2020', date:'2020.12.18', cat:'푸치미니', title:'쁘띠미니 마스코트 기본 3종', jp:'ぷちミニマスコット', price:'¥1,100 (각)', chars:['치이카와','하치와레','우사기'], url:'https://chiikawamarket.jp/ko/collections/nuigurumi-mascot/products/4589468435150' },
+    { id:'jp2021_ekiin', country:'JP', year:'2021', date:'2021.02.12', cat:'마스코트', title:'역무원 마스코트 2종', jp:'駅員さんなマスコット', price:'¥1,430 (각)', chars:['치이카와','하치와레'], url:'https://chiikawamarket.jp/ko/collections/nuigurumi-mascot/products/4589468435235' },
+    { id:'jp2021_kuri_momonga', country:'JP', year:'2021', date:'2021.04.17', cat:'푸치미니', title:'쁘띠미니 마스코트 (쿠리만쥬·모몽가)', jp:'ぷちミニマスコット(栗まんじゅうさん・モモンガ)', price:'가격 미확인', chars:['쿠리만쥬','모몽가'], url:'https://chiikawamarket.jp/ko/collections/nuigurumi-mascot/products/4589468437024' },
+    { id:'jp2021_cafe_cook', country:'JP', year:'2021', date:'2021.04.29', cat:'마스코트', title:'카페 셰프 마스코트 3종', jp:'カフェのコックさんマスコット', price:'가격 미확인', chars:['치이카와','하치와레','우사기'], url:'https://chiikawamarket.jp/ko/collections/nuigurumi-mascot/products/4589468437659' },
+    { id:'jp2021_tortilla', country:'JP', year:'2021', date:'2021.04.29', cat:'마스코트', title:'3성 레스토랑 토르티야 마스코트 2종', jp:'三つ星レストランのトルティーヤなマスコット', price:'가격 미확인', chars:['치이카와','하치와레'], url:'https://chiikawamarket.jp/ko/collections/nuigurumi-mascot/products/4589468437734' },
+    { id:'jp2022_soccer', country:'JP', year:'2022', date:'2022.01.15', cat:'콜라보', title:'사커 일본 대표 버전 쁘띠미니 3종', jp:'サッカー日本代表ver. ぷちミニマスコット', price:'¥1,430 (각)', chars:['치이카와','하치와레','우사기'], url:'https://chiikawamarket.jp/ko/collections/nuigurumi-mascot/products/4589468446354' },
+    { id:'jp2022_travel', country:'JP', year:'2022', date:'2022.02.11', cat:'푸치미니', title:'여행 가고 싶어 쁘띠미니 3종', jp:'旅行いきたいぷちミニマスコット', price:'¥1,320 (각)', chars:['치이카와','하치와레','우사기'], url:'https://chiikawamarket.jp/ko/collections/nuigurumi-mascot/products/4589468449454' },
+    { id:'jp2022_prisoner', country:'JP', year:'2022', date:'2022.02.11', cat:'푸치미니', title:'수감 쁘띠미니 마스코트 3종', jp:'ぷちミニマスコット(囚人)', price:'¥1,430 (각)', chars:['치이카와','하치와레','우사기'], url:'https://chiikawamarket.jp/ko/collections/nuigurumi-mascot/products/4589468449362' },
+    { id:'jp2022_sanrio_puchi', country:'JP', year:'2022', date:'2022.08.10', cat:'콜라보', title:'산리오 캐릭터즈 쁘띠미니 마스코트', jp:'ちいかわ×サンリオキャラクターズ ぷちミニマスコット', price:'가격 미확인', chars:['치이카와','하치와레','우사기'], url:'https://kusamushirikenntei.com/nui-2022/' },
+    { id:'jp2022_hanten', country:'JP', year:'2022', date:'2022.11.18', cat:'마스코트', title:'치이카와 식당 고기만두 마스코트 3종', jp:'ちいかわ飯店 肉まんになっちゃった！マスコット', price:'가격 미확인', chars:['치이카와','하치와레','우사기'], url:'https://kusamushirikenntei.com/nui-2022/' },
+    { id:'jp2023_tenshi', country:'JP', year:'2023', date:'2023.03.30', cat:'마스코트', title:'천사♡악마 마스코트 8종', jp:'てんし♡あくま マスコット', price:'¥1,650 (각)', chars:['치이카와','하치와레','우사기','모몽가','랏코','시사','쿠리만쥬'], url:'https://chiikawamarket.jp/ko/collections/tenshitoakuma-mascot' },
+    { id:'jp2023_tenshi_baby', country:'JP', year:'2023', date:'2023.04.21', cat:'마스코트', title:'천사♡악마 아기 마스코트 6종', jp:'てんし♡あくま あかちゃんマスコット', price:'¥1,430 (각)', chars:['치이카와','하치와레','우사기','모몽가','시사','쿠리만쥬'], url:'https://kusamushirikenntei.com/nui-2023/' },
+    { id:'jp2023_aquarium', country:'JP', year:'2023', date:'2023.06.23', cat:'마스코트', title:'치이카와 수족관 마스코트', jp:'ちいかわ水族館 マスコット', price:'¥1,650~ (각)', chars:['치이카와','하치와레','우사기'], url:'https://kusamushirikenntei.com/nui-2023/' },
+    { id:'jp2023_hankyu', country:'JP', year:'2023', date:'2023.08.09', cat:'콜라보', title:'한큐전철 마스코트', jp:'阪急電車なマスコット', price:'가격 미확인', chars:['치이카와','하치와레','우사기'], url:'https://kusamushirikenntei.com/nui-2023/' },
+    { id:'jp2023_chomagical', country:'JP', year:'2023', date:'2023.08', cat:'마스코트', title:'초매지컬 치이카와 마법충전 마스코트', jp:'超まじかるちいかわ マジカルチャージマスコット', price:'¥1,100~1,760 (각)', chars:['치이카와','하치와레','우사기','랏코','후루혼야'], url:'https://chiikawamarket.jp/ko/collections/information' },
+    { id:'jp2024_tanabata', country:'JP', year:'2024', date:'2024.03.12 예약', cat:'마스코트', title:'칠석 마스코트 3종', jp:'七夕だねマスコット', price:'¥1,980 (각)', chars:['치이카와','하치와레','우사기'], url:'https://chiikawamarket.jp/ko/collections/information' },
+    { id:'jp2024_giants', country:'JP', year:'2024', date:'2024.05.23 예약', cat:'콜라보', title:'요미우리 자이언츠 쁘띠미니 마스코트 8종', jp:'ちいかわ×読売ジャイアンツ ぷちミニマスコット', price:'¥1,980 (각)', chars:['치이카와','하치와레','우사기','모몽가','쿠리만쥬','시사','랏코','후루혼야'], url:'https://prizenavi.com/14444/' },
+    { id:'jp2024_sushi', country:'JP', year:'2024', date:'2024.09.06', cat:'마스코트', title:'치이카와 스시 마스코트', jp:'ちいかわ寿司 マスコット', price:'¥1,870 (각)', chars:['치이카와','하치와레','우사기','모몽가','쿠리만쥬'], url:'https://prizenavi.com/18306/' },
+    { id:'jp2024_bakery_mochi', country:'JP', year:'2024', date:'2024', cat:'마스코트', title:'치이카와 베이커리 빵 같은 쫀득 마스코트 3종', jp:'ちいかわベーカリー パンみたいなもちもちマスコット', price:'¥1,540 (각)', chars:['치이카와','하치와레','우사기'], url:'https://chiikawamarket.jp/ko/collections/information' },
+    { id:'jp2025_setsubun', country:'JP', year:'2025', date:'2025.01.17', cat:'마스코트', title:'절분이다!! 마스코트 3종', jp:'節分だ！！マスコット', price:'¥1,870 (각)', chars:['치이카와','하치와레','우사기'], url:'https://chiikawamarket.jp/ko/collections/information' },
+    { id:'jp2025_pun', country:'JP', year:'2025', date:'2025.01.24', cat:'마스코트', title:'PUN。마스코트 5종', jp:'PUN。マスコット', price:'¥1,540 (각)', chars:['치이카와','하치와레','우사기','쿠리만쥬','모몽가'], url:'https://chiikawamarket.jp/ko/collections/information' },
+    { id:'jp2025_mlb', country:'JP', year:'2025', date:'2025.03.08', cat:'콜라보', title:'MLB 도쿄 시리즈 마스코트 6종', jp:'ちいかわ×MLB TOKYO SERIES マスコット', price:'¥1,980 (각)', chars:['치이카와','하치와레','우사기'], url:'https://hobby.dengeki.com/news/2512380/' },
+    { id:'jp2025_easter', country:'JP', year:'2025', date:'2025.03.21', cat:'마스코트', title:'곧 이스터 마스코트 3종', jp:'そろそろイースターなマスコット', price:'¥1,870 (각)', chars:['치이카와','하치와레','우사기'], url:'https://chiikawamarket.jp/ko/collections/information' },
+    { id:'jp2025_bakery_staff', country:'JP', year:'2025', date:'2025.06.13', cat:'마스코트', title:'치이카와 베이커리 스태프 마스코트 3종', jp:'ちいかわベーカリースタッフさんなマスコット', price:'¥2,200 (각)', chars:['치이카와','하치와레','우사기'], url:'https://unayaha.com/timeline/2025/' },
+    { id:'jp2025_season', country:'JP', year:'2025', date:'2025.10', cat:'마스코트', title:'계절이다♫ 마스코트 8종', jp:'季節だもん♫マスコット', price:'¥1,870 (각)', chars:['치이카와','하치와레','우사기','모몽가','쿠리만쥬','시사','랏코','후루혼야'], url:'https://chiikawamarket.jp/ko/collections/information' },
+    { id:'jp2026_baby_omaru', country:'JP', year:'2026', date:'2026.01.23', cat:'마스코트', title:'Chiikawa Baby 오마루 마스코트 4종', jp:'Chiikawa Baby おまるマスコット', price:'¥2,200 (각)', chars:['치이카와','하치와레','우사기'], url:'https://chiikawafan.com/category/c03/' },
+    { id:'jp2026_marupuwa', country:'JP', year:'2026', date:'2026.02.06', cat:'마스코트', title:'마루푸와 마스코트 8종', jp:'まるぷわマスコット', price:'¥1,540 (각)', chars:['치이카와','하치와레','우사기','모몽가','쿠리만쥬','시사','랏코','후루혼야'], url:'https://chiikawafan.com/category/c03/' },
+    { id:'jp2026_movie', country:'JP', year:'2026', date:'2026.07.10', cat:'마스코트', title:'영화 치이카와 인어섬의 비밀 마스코트', jp:'映画ちいかわ マスコット', price:'¥1,870~ (각)', chars:['치이카와','하치와레','우사기','모몽가','쿠리만쥬','시사','랏코','후루혼야'], url:'https://prtimes.jp/main/html/rd/p/000000057.000168561.html' },
+    { id:'jp2026_corone', country:'JP', year:'2026', date:'2026.10.15', cat:'마스코트', title:'치이카와 베이커리 코로네 마스코트 8종', jp:'ちいかわベーカリー コロネなマスコット', price:'¥2,310 (각)', chars:['치이카와','하치와레','우사기','모몽가','쿠리만쥬','시사','랏코','후루혼야'], url:'https://chiikawafan.com/category/c03/' },
+    { id:'jp2026_ana', country:'JP', year:'2026', date:'2026.10.23', cat:'콜라보', title:'치이카와×ANA 마스코트 8종', jp:'ちいかわ×ANA マスコット', price:'¥2,310 (각)', chars:['치이카와','하치와레','우사기','모몽가','쿠리만쥬','시사','랏코','후루혼야'], url:'https://chiikawafan.com/category/c03/' },
+    { id:'jp2026_clinic_nurse', country:'JP', year:'2026', date:'2026.11.27', cat:'마스코트', title:'클리닉 간호사 마스코트 12종', jp:'ちいかわクリニック おだいじにね。マスコット', price:'¥1,980 (각·일부 1,650~1,870)', chars:['치이카와','하치와레','우사기','모몽가','쿠리만쥬','시사','랏코','후루혼야'], url:'https://chiikawamarket.jp/ko/products/4571609409847-01' },
+    { id:'jp2026_clinic_tooth', country:'JP', year:'2026', date:'2026.12.11', cat:'마스코트', title:'클리닉 이빨 친구들 마스코트 9종', jp:'ちいかわクリニック 歯なみんなのマスコット', price:'¥1,540 (각)', chars:['치이카와','하치와레','우사기','모몽가','쿠리만쥬','시사','랏코'], url:'https://chiikawamarket.jp/ko/products/4571609408673-01' },
+    { id:'jp2026_fukunokami', country:'JP', year:'2026', date:'2026.12.18', cat:'마스코트', title:'복의 신 쿠리만쥬·오카메 마스코트 세트', jp:'マスコットセット（福の神なくりまんじゅう・おかめ）', price:'¥3,080 (세트)', chars:['쿠리만쥬'], url:'https://chiikawamarket.jp/ko/products/4571609413806-01' },
+    { id:'kr2024_festa_ginger', country:'KR', year:'2024', date:'2024.12.25', cat:'팝업한정', title:'먼작귀 페스타 진저맨 마스코트', jp:'진저맨 마스코트 (수입·팝업 한정)', price:'가격 미확인', chars:['치이카와','하치와레','우사기'], url:'https://m.blog.naver.com/rji1334/223705342756' },
+    { id:'kr2026_hanbok', country:'KR', year:'2026', date:'2026.02.27', cat:'한정판', title:'한국 오리지널 한복 마스코트 3종', jp:'한복 마스코트 (한국 오리지널)', price:'28,000원 (각)', chars:['치이카와','하치와레','우사기'], url:'https://unayaha.com/goods/hanbok-mascot-3/' },
+    { id:'kr2026_clinic_nurse', country:'KR', year:'2026', date:'2026.11.27', cat:'팝업한정', title:'더현대 클리닉 간호사 마스코트 12종', jp:'푹 쉬어요 간호사 마스코트', price:'27,000원 (각·일부 22,500~25,500)', chars:['치이카와','하치와레','우사기','모몽가','쿠리만쥬','시사','랏코','후루혼야'], url:'https://zeun-e.tistory.com/8' },
+    { id:'kr2026_clinic_doctor', country:'KR', year:'2026', date:'2026.11.27', cat:'팝업한정', title:'더현대 클리닉 의사 마스코트 2종', jp:'마스코트 우리에게 맡겨주세요 (의사)', price:'27,000원 (각)', chars:['우사기','랏코'], url:'https://zeun-e.tistory.com/8' },
+    { id:'kr2026_clinic_virus', country:'KR', year:'2026', date:'2026.11.27', cat:'팝업한정', title:'클리닉 바이러스 오데 미니 마스코트 3종 세트', jp:'가글 하자! 바이러스 오데 미니 마스코트', price:'27,000원 (세트)', chars:[], url:'https://zeun-e.tistory.com/8' },
+    { id:'kr2026_clinic_goblin', country:'KR', year:'2026', date:'2026.11.27', cat:'팝업한정', title:'클리닉 세균 고블린 미니 마스코트 2종 세트', jp:'손을 씻자! 세균 고블린 미니 마스코트', price:'33,000원 (세트)', chars:[], url:'https://zeun-e.tistory.com/8' },
+    { id:'kr2026_clinic_tooth', country:'KR', year:'2026', date:'2026.12.11', cat:'팝업한정', title:'더현대 클리닉 치아 친구들 마스코트 9종', jp:'치아 친구들 마스코트', price:'21,000원 (각)', chars:['치이카와','하치와레','우사기','모몽가','쿠리만쥬','시사','랏코'], url:'https://zeun-e.tistory.com/72' },
+    { id:'kr2026_xmas_spirit', country:'KR', year:'2026', date:'2026.12.04·12.18 재입고', cat:'한정판', title:'용산 크리스마스의 정령 마스코트 3종', jp:'크리스마스의 정령 마스코트', price:'25,500원 (각)', chars:['치이카와','하치와레','우사기'], url:'https://no778.tistory.com/61' },
+    { id:'kr2026_tree_rabbit', country:'KR', year:'2026', date:'2026.12.18', cat:'한정판', title:'트리가 된 토끼 마스코트', jp:'트리가 된 토끼 마스코트', price:'22,500원', chars:['우사기'], url:'https://no778.tistory.com/61' },
+    { id:'kr2026_miniso_pendant', country:'KR', year:'2026', date:'2026.12.18', cat:'콜라보', title:'미니소 <감동의 선물> 펜던트 4종', jp:'미니소 코리아 감동의 선물 펜던트', price:'19,900원 (각)', chars:['치이카와','하치와레','우사기','모몽가'], url:'https://visualst.tistory.com/41' },
+    { id:'kr2026_miniso_wreath', country:'KR', year:'2026', date:'2026.12 (매장별)', cat:'콜라보', title:'미니소 <블루 앤 화이트 테일즈> 리스 봉제 참 4종', jp:'블루 앤 화이트 테일즈 리스 봉제 참', price:'가격 미확인', chars:['치이카와','하치와레','우사기','모몽가'], url:'https://zeun-e.tistory.com/53' },
+    { id:'kr2026_miniso_facekey', country:'KR', year:'2026', date:'2026.12 (매장별)', cat:'콜라보', title:'미니소 <블루 앤 화이트 테일즈> 얼굴 키링 4종', jp:'블루 앤 화이트 테일즈 얼굴 키링', price:'가격 미확인', chars:['치이카와','하치와레','우사기','모몽가'], url:'https://zeun-e.tistory.com/53' },
+    { id:'cn2025_qipao', country:'CN', year:'2025', date:'2025.09.27', cat:'한정판', title:'상하이 한정 레트로 치파오 봉제 키링 3종', jp:'上海限定 레트로 치파오 마스코트', price:'가격 미확인', chars:['치이카와','하치와레','우사기'], url:'https://blog.naver.com/anbo00/224463729961' },
+    { id:'cn2025_crab', country:'CN', year:'2025', date:'2025.09.27', cat:'한정판', title:'상하이 한정 대갑게(털게) 봉제 키링', jp:'上海限定 大闸蟹 마스코트', price:'가격 미확인', chars:['하치와레','우사기'], url:'https://blog.naver.com/anbo00/224463729961' },
+    { id:'cn2025_lion', country:'CN', year:'2025', date:'2025.09.27', cat:'한정판', title:'중국 한정 사자춤 봉제 키링', jp:'中国限定 獅子舞 마스코트', price:'가격 미확인', chars:['치이카와','하치와레','우사기'], url:'https://japanese.shanghai.gov.cn/ja-LatestEvents/20250930/3861d6d3d44c4bb3bed4944dd0ff36be.html' },
+    { id:'cn2025_circus', country:'CN', year:'2025', date:'2025 (할로윈 시즌)', cat:'콜라보', title:'미니소 할로윈 판타지 서커스 마스코트 7종', jp:'MINISO × CHIIKAWA 할로윈 서커스', price:'가격 미확인', chars:['치이카와','하치와레','우사기','모몽가','쿠리만쥬','시사'], url:'https://jerryinthehole.com/product/%EB%AF%B8%EB%8B%88%EC%86%8C-%EC%B9%98%EC%9D%B4%EC%B9%B4%EC%99%80-%ED%95%A0%EB%A1%9C%EC%9C%88-%EB%A7%88%EC%8A%A4%EC%BD%94%ED%8A%B8-%ED%82%A4%EB%A7%81-%EC%84%9C%EC%BB%A4%EC%8A%A4-%EC%82%90%EC%97%90%EB%A1%9C-%EC%9A%B0%EC%82%AC%EA%B8%B0-%EC%8B%9C%EC%82%AC-%EC%BF%A0%EB%A6%AC%EB%A7%8C%EC%A5%AC-%EB%A8%BC%EC%9E%91%EA%B7%80/340/' },
+    { id:'cn2026_newyear', country:'CN', year:'2026', date:'2026.01 (신년 시즌)', cat:'콜라보', title:'미니소 신년 한정 마스코트 6종', jp:'MINISO × CHIIKAWA 新年限定', price:'가격 미확인', chars:['치이카와','하치와레','우사기','모몽가','쿠리만쥬','랏코'], url:'https://pandarank.net/contents/695dd0e0f6e7dfe1977fa948' },
+    { id:'cn2026_beijing_usagi', country:'CN', year:'2026', date:'2026.10', cat:'한정판', title:'베이징 한정 복 우사기 마스코트', jp:'복을 부르는 우사기 (베이징 한정)', price:'118위안', chars:['우사기'], url:'https://m.blog.naver.com/totoro---/224449242927' },
+    { id:'cn2026_hu_chiikawa', country:'CN', year:'2026', date:'2026.10', cat:'한정판', title:'중국 한정 호피 치이카와 마스코트', jp:'중국 한정 호피 마스코트', price:'108위안', chars:['치이카와'], url:'https://m.blog.naver.com/totoro---/224449242927' },
+    { id:'cn2026_gift_keyring', country:'CN', year:'2026', date:'2026.11.06', cat:'콜라보', title:'미니소 <禮物奇遇> 잠옷 봉제 키링 4종', jp:'MINISO 禮物奇遇 봉제 키링', price:'49.9위안 (각)', chars:['치이카와','하치와레','우사기','모몽가'], url:'https://unayaha.com/goods/cn-miniso-gift-plush-keyring/' },
+    { id:'cn2026_blue_wreath', country:'CN', year:'2026', date:'2026.11.06', cat:'콜라보', title:'미니소 <藍白物語> 리스 봉제 키링 4종', jp:'MINISO 藍白物語 리스 봉제 키링', price:'59.9위안 (각)', chars:['치이카와','하치와레','우사기','모몽가'], url:'https://unayaha.com/goods/cn-miniso-blue-wreath-charm/' },
+    { id:'cn2026_relax_blue', country:'CN', year:'2026', date:'2026.11.20', cat:'콜라보', title:'미니소 <松弛蓝调> 느긋한 블루톤 마스코트', jp:'MINISO 松弛蓝调 마스코트', price:'가격 미확인', chars:['치이카와','하치와레','우사기'], url:'https://unayaha.com/events/cn-2026-11-miniso-chiikawa/' },
   ];
 
   const CAT_LIST = [
@@ -929,7 +1071,7 @@
     { id: 'JP', ico: '🇯🇵', label: '일본' },
     { id: 'CN', ico: '🇨🇳', label: '중국' },
   ];
-  const BOARD_CATS = ['전체', '베스트', '인기', '질문', '후기'];
+  const BOARD_CATS = ['전체', '베스트', '인기', '질문', '후기', '도감'];
   const CHARS = ['전체', '치이카와', '하치와레', '우사기', '모몽가', '쿠리만쥬', '시사', '랏코', '후루혼야'];
 
   // === STATE ===
@@ -944,6 +1086,7 @@
   let prodChar = '전체';
   let activePostId = null;
   let activePresetId = 'kurimanju_set';
+  let dexQuery = '', dexYear = 'ALL', dexCountry = 'ALL', dexStatus = 'ALL', dexChar = '전체';
 
   const fmt = (n) => Math.round(n).toLocaleString('ko-KR');
   function toast(msg) {
@@ -959,10 +1102,10 @@
   }
   let posts = loadPosts();
 
-  function getAuth() {
-    try { const r = localStorage.getItem('chii_v3_auth'); return r ? JSON.parse(r) : {}; } catch { return {}; }
-  }
-  function setAuth(o) { try { localStorage.setItem('chii_v3_auth', JSON.stringify(o)); } catch {} }
+  function loadDex() { try { const r = localStorage.getItem('chii_dex_state'); return r ? JSON.parse(r) : {}; } catch { return {}; } }
+  function saveDex(o) { try { localStorage.setItem('chii_dex_state', JSON.stringify(o)); } catch {} }
+  let dexState = loadDex();
+  function dexStateOf(id) { const v = dexState[id]; return v === 'owned' || v === 'wish' ? v : 'none'; }
 
   // === NAV ===
   function goto(view) {
@@ -974,6 +1117,7 @@
     if (view === 'items') renderProducts();
     if (view === 'board') renderBoards();
     if (view === 'calc') renderChart();
+    if (view === 'dex') renderDex();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   document.querySelectorAll('[data-goto]').forEach(el => el.addEventListener('click', () => goto(el.dataset.goto)));
@@ -986,6 +1130,7 @@
     renderBoards();
     renderProducts();
     renderMountedCalendar();
+    renderDex();
   });
 
   // === BANNERS ===
@@ -1295,11 +1440,14 @@
       else { cb.className='verdict hot'; cb.textContent='과세 주의'; cf.style.background='var(--hot)'; cd.textContent=`${qty}개 약 $${usd.toFixed(1)} 초과! 예상 세금 약 ${fmt(orderKrw*0.188)}원 추정`; }
     }
   }
-  function getPts(pid) { try { return JSON.parse(localStorage.getItem('chii_pts_'+pid)||'[]'); } catch { return []; } }
   function renderChart() {
     const p = PRESETS.find(x => x.id === activePresetId) || PRESETS[0];
     document.getElementById('chartTitle').textContent = `${p.label} 시세 추이`;
-    const pts = p.sample.concat(getPts(p.id));
+    const searchQ = p.short || p.label;
+    const bjLink = document.getElementById('bunjangLink'), mcLink = document.getElementById('mercariLink');
+    if (bjLink) bjLink.href = 'https://m.bunjang.co.kr/search/products?q=' + encodeURIComponent(searchQ);
+    if (mcLink) mcLink.href = 'https://jp.mercari.com/search?keyword=' + encodeURIComponent(searchQ) + '&status=sold_out';
+    const pts = p.sample.slice();
     const retailKrw = (parseFloat(rIn.value)||0)*(parseFloat(fxIn.value)||1);
     const vals = pts.map(x=>x.p).concat(retailKrw>0?[retailKrw]:[]);
     const minV = Math.min(...vals)*0.9, maxV = Math.max(...vals)*1.08, range = Math.max(maxV-minV, 1000);
@@ -1314,27 +1462,286 @@
     const el = document.getElementById('priceChart'); el.innerHTML = s;
     el.querySelectorAll('[data-ci]').forEach(c => c.onclick = () => { const pt = pts[Number(c.dataset.ci)]; document.getElementById('chartTip').textContent = `${pt.d} · ${fmt(pt.p)}원`; });
   }
-  document.getElementById('addPointBtn').onclick = () => {
-    const v = parseFloat(document.getElementById('newPointPrice').value); if (!v||v<=0) return;
-    const now = new Date(), d = `${now.getMonth()+1}/${now.getDate()}`;
-    const arr = getPts(activePresetId); arr.push({d, p:Math.round(v)});
-    try { localStorage.setItem('chii_pts_'+activePresetId, JSON.stringify(arr)); } catch {}
-    mIn.value = Math.round(v); document.getElementById('newPointPrice').value = '';
-    calcUpdate(); renderChart(); toast('시세 기록 완료!');
-  };
   [rIn, fxIn, qIn, feeIn, usdIn, mIn, curSel].forEach(el => el.addEventListener('input', () => { calcUpdate(); renderChart(); }));
 
-  // === AUTH ===
-  function renderAuth() {
-    const st = getAuth(); let done = 0;
-    document.getElementById('authList').innerHTML = AUTH_ITEMS.map(it => {
-      const ck = !!st[it.id]; if (ck) done++;
-      return `<label class="check-item ${ck?'checked':''}"><input type="checkbox" data-ai="${it.id}" ${ck?'checked':''} style="width:18px;height:18px;accent-color:#0F9D58;" /><div><div style="font-weight:700;font-size:14px;">${it.title}</div><div style="font-size:12px;color:var(--ink-sub);">${it.sub}</div></div></label>`;
-    }).join('');
-    document.getElementById('authScore').textContent = `${done} / ${AUTH_ITEMS.length}개 확인됨`;
-    document.querySelectorAll('[data-ai]').forEach(cb => cb.onchange = () => { const n = getAuth(); n[cb.dataset.ai] = cb.checked; setAuth(n); renderAuth(); });
+  // === DEX (Mascot Encyclopedia) ===
+  const DEX_YEARS = ['ALL', '2026', '2025', '2024', '2023', '2020~2022'];
+  const DEX_COUNTRIES = ['ALL', 'KR', 'JP', 'CN'];
+  const DEX_STATUSES = ['ALL', '보유', '위시', '미보유'];
+  const DEX_HERO_CHARS = ['치이카와', '하치와레', '우사기'];
+
+  function dexMatchesYear(it, y) {
+    if (y === 'ALL') return true;
+    if (y === '2020~2022') return ['2020', '2021', '2022'].includes(it.year);
+    return it.year === y;
   }
-  document.getElementById('resetAuthBtn').onclick = () => { setAuth({}); renderAuth(); toast('초기화했어요.'); };
+  function dexMiniLogo(ch, size) {
+    if (ch === '치이카와') return logoForChar(['치이카와'], size);
+    if (ch === '하치와레') return logoForChar(['하치와레'], size);
+    if (ch === '우사기') return logoForChar(['우사기'], size);
+    return '';
+  }
+  function renderDex() {
+    // Filter controls
+    document.getElementById('dexYearBar').innerHTML = DEX_YEARS.map(y =>
+      `<button class="dex-pill ${dexYear === y ? 'active' : ''}" data-dy="${y}">${y === 'ALL' ? '전체' : y}</button>`).join('');
+    document.querySelectorAll('[data-dy]').forEach(b => b.onclick = () => { dexYear = b.dataset.dy; renderDex(); });
+
+    document.getElementById('dexCountryBar').innerHTML = DEX_COUNTRIES.map(c =>
+      `<button class="dex-pill ${dexCountry === c ? 'active' : ''}" data-dc="${c}">${c === 'ALL' ? 'ALL' : c === 'KR' ? '🇰🇷 한국' : c === 'JP' ? '🇯🇵 일본' : '🇨🇳 중국'}</button>`).join('');
+    document.querySelectorAll('[data-dc]').forEach(b => b.onclick = () => { dexCountry = b.dataset.dc; renderDex(); });
+
+    document.getElementById('dexStatusBar').innerHTML = DEX_STATUSES.map(st =>
+      `<button class="dex-pill ${dexStatus === st ? 'active' : ''}" data-ds="${st}">${st}</button>`).join('');
+    document.querySelectorAll('[data-ds]').forEach(b => b.onclick = () => { dexStatus = b.dataset.ds; renderDex(); });
+
+    document.getElementById('dexCharBar').innerHTML = CHARS.map(ch =>
+      `<button class="dex-pill ${dexChar === ch ? 'active' : ''}" data-dch="${ch}" style="display:inline-flex; align-items:center; gap:4px;">${dexMiniLogo(ch, 18)}${ch}</button>`).join('');
+    document.querySelectorAll('[data-dch]').forEach(b => b.onclick = () => { dexChar = b.dataset.dch; renderDex(); });
+
+    // Dashboard summary
+    const total = DEX_ITEMS.length;
+    const owned = DEX_ITEMS.filter(it => dexStateOf(it.id) === 'owned');
+    const wish = DEX_ITEMS.filter(it => dexStateOf(it.id) === 'wish');
+    const ownedN = owned.length, wishN = wish.length;
+    const missingN = total - ownedN - wishN;
+    const pct = total ? Math.round(ownedN / total * 100) : 0;
+    document.getElementById('dexPct').textContent = pct + '%';
+    document.getElementById('dexCount').textContent = `보유 ${ownedN} / 전체 ${total}`;
+    document.getElementById('dexProgressFill').style.width = pct + '%';
+    document.getElementById('dexOwned').textContent = ownedN;
+    document.getElementById('dexWish').textContent = wishN;
+    document.getElementById('dexMissing').textContent = missingN;
+
+    document.getElementById('dexCountryBreak').innerHTML = [['KR', '한국', 'var(--kr)'], ['JP', '일본', 'var(--jp)'], ['CN', '중국', 'var(--cn)']].map(([c, label, col]) => {
+      const arr = DEX_ITEMS.filter(it => it.country === c);
+      const o = arr.filter(it => dexStateOf(it.id) === 'owned').length;
+      const p = arr.length ? Math.round(o / arr.length * 100) : 0;
+      return `<div class="dex-brow"><span>${label}</span><div class="dex-bbar"><div class="dex-bfill" style="width:${p}%; background:${col};"></div></div><span class="mono">${o}/${arr.length} (${p}%)</span></div>`;
+    }).join('');
+
+    document.getElementById('dexCharBreak').innerHTML = DEX_HERO_CHARS.map(ch => {
+      const arr = DEX_ITEMS.filter(it => it.chars.includes(ch));
+      const o = arr.filter(it => dexStateOf(it.id) === 'owned').length;
+      const p = arr.length ? Math.round(o / arr.length * 100) : 0;
+      return `<div class="dex-brow" style="grid-template-columns:92px 1fr auto;"><span class="dex-char-row">${dexMiniLogo(ch, 24)}${ch}</span><div class="dex-bbar"><div class="dex-bfill" style="width:${p}%; background:var(--primary);"></div></div><span class="mono">${o}/${arr.length}</span></div>`;
+    }).join('');
+
+    // Card grid
+    const q = (dexQuery || searchQuery).trim().toLowerCase();
+    const arr = DEX_ITEMS.filter(it => {
+      if (!dexMatchesYear(it, dexYear)) return false;
+      if (dexCountry !== 'ALL' && it.country !== dexCountry) return false;
+      const st = dexStateOf(it.id);
+      if (dexStatus === '보유' && st !== 'owned') return false;
+      if (dexStatus === '위시' && st !== 'wish') return false;
+      if (dexStatus === '미보유' && st !== 'none') return false;
+      if (dexChar !== '전체' && !it.chars.includes(dexChar)) return false;
+      if (q && !(it.title + ' ' + it.jp + ' ' + it.cat + ' ' + it.chars.join(' ') + ' ' + it.date).toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    const grid = document.getElementById('dexGrid');
+    grid.innerHTML = arr.length ? arr.map(it => {
+      const st = dexStateOf(it.id);
+      return `<div class="dex-card ${st === 'owned' ? 'owned' : st === 'wish' ? 'wish' : ''}">
+        <div class="dex-card-top">
+          <div class="dex-thumb ${it.country}">${logoForChar(it.chars, 46)}</div>
+          <div style="flex:1; min-width:0;">
+            <div class="dex-card-badges">
+              <span class="badge ${it.country}">${it.country === 'KR' ? '한국' : it.country === 'JP' ? '일본' : '중국'}</span>
+              <span class="dex-cat">${it.cat}</span>
+              <span style="font-size:11.5px; color:var(--ink-muted); font-weight:700;">${it.date}</span>
+            </div>
+            <div class="dex-title">${it.title}</div>
+            <div class="dex-jp">${it.jp}</div>
+          </div>
+        </div>
+        <div class="dex-meta"><span class="dex-price mono">${it.price}</span><span>${it.chars.length ? it.chars.join(' · ') : '기타 캐릭터'}</span></div>
+        <div class="dex-toggle">
+          <button class="dex-tbtn owned ${st === 'owned' ? 'on' : ''}" data-dst="owned" data-did="${it.id}">보유</button>
+          <button class="dex-tbtn wish ${st === 'wish' ? 'on' : ''}" data-dst="wish" data-did="${it.id}">위시</button>
+          <button class="dex-tbtn none ${st === 'none' ? 'on' : ''}" data-dst="none" data-did="${it.id}">미보유</button>
+        </div>
+        <div class="dex-links">
+          <a class="btn" href="${it.url}" target="_blank" rel="noopener">공식/참고 ↗</a>
+          ${st === 'wish' ? `<a class="btn dex-link-wish" href="${it.url}" target="_blank" rel="noopener">시세/공식 ↗</a>` : ''}
+        </div>
+      </div>`;
+    }).join('') : `<div class="dex-empty" style="grid-column:1/-1;">조건에 맞는 마스코트가 없어요.</div>`;
+
+    grid.querySelectorAll('[data-did]').forEach(b => b.onclick = () => {
+      dexState[b.dataset.did] = b.dataset.dst;
+      saveDex(dexState);
+      renderDex();
+    });
+  }
+
+  document.getElementById('dexSearch').addEventListener('input', (e) => { dexQuery = e.target.value; renderDex(); });
+
+  function dexSummary() {
+    const total = DEX_ITEMS.length;
+    const owned = DEX_ITEMS.filter(it => dexStateOf(it.id) === 'owned');
+    const wish = DEX_ITEMS.filter(it => dexStateOf(it.id) === 'wish');
+    const pct = total ? Math.round(owned.length / total * 100) : 0;
+    const byC = (c) => { const a = DEX_ITEMS.filter(it => it.country === c); return { o: a.filter(it => dexStateOf(it.id) === 'owned').length, t: a.length }; };
+    return { total, owned, wish, pct, kr: byC('KR'), jp: byC('JP'), cn: byC('CN') };
+  }
+  function dexShareText() {
+    const s = dexSummary();
+    const hi = s.owned.slice(0, 6).map(it => it.title);
+    return [
+      `[내 치이카와 마스코트 도감 인증] 달성률 ${s.pct}% (${s.owned.length}/${s.total})`,
+      `🇰🇷 한국 ${s.kr.o}/${s.kr.t} · 🇯🇵 일본 ${s.jp.o}/${s.jp.t} · 🇨🇳 중국 ${s.cn.o}/${s.cn.t} · 위시 ${s.wish.length}개`,
+      hi.length ? `보유 하이라이트: ${hi.join(', ')}` : '아직 보유한 마스코트가 없어요!',
+      '#치이카와 #마스코트도감 #치이카와포털'
+    ].join('\n');
+  }
+  document.getElementById('dexCopyBtn').onclick = async () => {
+    const text = dexShareText();
+    let ok = false;
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); ok = true; } } catch {}
+    if (!ok) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.className = 'dex-copy-hidden';
+      document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand('copy'); } catch {}
+      document.body.removeChild(ta);
+    }
+    toast(ok ? '도감 자랑 카드를 복사했어요!' : '복사가 안 되면 길게 눌러 복사해 주세요.');
+  };
+
+  document.getElementById('dexPostBtn').onclick = () => {
+    const s = dexSummary();
+    const hi = s.owned.slice(0, 6).map(it => it.title);
+    document.getElementById('wCat').value = '도감';
+    document.getElementById('wTitle').value = `[도감 인증] 내 치이카와 마스코트 도감 ${s.pct}% 달성!`;
+    document.getElementById('wContent').value = `보유 ${s.owned.length}/${s.total} (${s.pct}%) · 위시 ${s.wish.length}개\n한국 ${s.kr.o}/${s.kr.t} · 일본 ${s.jp.o}/${s.jp.t} · 중국 ${s.cn.o}/${s.cn.t}\n보유 하이라이트: ${hi.length ? hi.join(', ') : '아직 없음'}\n\n#치이카와 #마스코트도감 #치이카와포털`;
+    document.getElementById('writeModal').classList.add('open');
+    toast('커뮤니티 [도감] 인증 글을 준비했어요!');
+  };
+
+  // Canvas share card
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function drawDexHamster(ctx, cx, cy, r) {
+    ctx.save(); ctx.translate(cx, cy); ctx.lineWidth = Math.max(3, r * 0.09); ctx.strokeStyle = '#CBD5E1';
+    [-0.58, 0.58].forEach(sx => {
+      ctx.beginPath(); ctx.arc(sx * r, -0.66 * r, 0.28 * r, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(sx * r, -0.66 * r, 0.13 * r, 0, Math.PI * 2); ctx.fillStyle = '#FFD6E0'; ctx.fill();
+    });
+    ctx.beginPath(); ctx.ellipse(0, 0.08 * r, 0.82 * r, 0.7 * r, 0, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,194,209,.85)';
+    [-0.48, 0.48].forEach(sx => { ctx.beginPath(); ctx.ellipse(sx * r, 0.26 * r, 0.16 * r, 0.1 * r, 0, 0, Math.PI * 2); ctx.fill(); });
+    ctx.fillStyle = '#334155';
+    [-0.27, 0.27].forEach(sx => { ctx.beginPath(); ctx.arc(sx * r, 0.06 * r, 0.075 * r, 0, Math.PI * 2); ctx.fill(); });
+    ctx.fillStyle = '#F472B6'; ctx.beginPath(); ctx.ellipse(0, 0.2 * r, 0.08 * r, 0.06 * r, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#334155'; ctx.lineWidth = Math.max(2.5, r * 0.06); ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-0.12 * r, 0.34 * r); ctx.quadraticCurveTo(0, 0.44 * r, 0.12 * r, 0.34 * r); ctx.stroke();
+    ctx.restore();
+  }
+  function drawDexCat(ctx, cx, cy, r) {
+    ctx.save(); ctx.translate(cx, cy); ctx.lineWidth = Math.max(3, r * 0.09); ctx.lineJoin = 'round';
+    ctx.fillStyle = '#60A5FA'; ctx.strokeStyle = '#2563EB';
+    ctx.beginPath(); ctx.moveTo(-0.72 * r, -0.2 * r); ctx.lineTo(-0.82 * r, -0.92 * r); ctx.lineTo(-0.2 * r, -0.55 * r); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0.72 * r, -0.2 * r); ctx.lineTo(0.82 * r, -0.92 * r); ctx.lineTo(0.2 * r, -0.55 * r); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(0, 0.12 * r, 0.82 * r, 0.66 * r, 0, 0, Math.PI * 2); ctx.fillStyle = '#EFF6FF'; ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#60A5FA'; ctx.beginPath(); ctx.moveTo(-0.8 * r, -0.12 * r); ctx.quadraticCurveTo(-0.2 * r, -0.58 * r, 0, -0.22 * r); ctx.quadraticCurveTo(0.2 * r, -0.58 * r, 0.8 * r, -0.12 * r); ctx.quadraticCurveTo(0.3 * r, 0, 0, 0.06 * r); ctx.quadraticCurveTo(-0.3 * r, 0, -0.8 * r, -0.12 * r); ctx.fill();
+    ctx.fillStyle = '#1E293B';
+    [-0.27, 0.27].forEach(sx => { ctx.beginPath(); ctx.arc(sx * r, 0.12 * r, 0.075 * r, 0, Math.PI * 2); ctx.fill(); });
+    ctx.fillStyle = '#3B82F6'; ctx.beginPath(); ctx.moveTo(-0.07 * r, 0.24 * r); ctx.lineTo(0.07 * r, 0.24 * r); ctx.lineTo(0, 0.32 * r); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#1E293B'; ctx.lineWidth = Math.max(2.5, r * 0.055); ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-0.16 * r, 0.36 * r); ctx.quadraticCurveTo(-0.06 * r, 0.44 * r, 0, 0.35 * r); ctx.quadraticCurveTo(0.06 * r, 0.44 * r, 0.16 * r, 0.36 * r); ctx.stroke();
+    ctx.strokeStyle = '#64748B'; ctx.lineWidth = Math.max(2, r * 0.045);
+    [-1, 1].forEach(s => { ctx.beginPath(); ctx.moveTo(s * 0.64 * r, 0.2 * r); ctx.lineTo(s * 0.94 * r, 0.16 * r); ctx.moveTo(s * 0.64 * r, 0.3 * r); ctx.lineTo(s * 0.92 * r, 0.32 * r); ctx.stroke(); });
+    ctx.restore();
+  }
+  function drawDexRabbit(ctx, cx, cy, r) {
+    ctx.save(); ctx.translate(cx, cy); ctx.lineWidth = Math.max(3, r * 0.09);
+    ctx.fillStyle = '#FEF08A'; ctx.strokeStyle = '#CA8A04';
+    [-0.3, 0.3].forEach(sx => {
+      ctx.beginPath(); ctx.ellipse(sx * r, -0.62 * r, 0.2 * r, 0.52 * r, -sx * 0.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#FDE047'; ctx.beginPath(); ctx.ellipse(sx * r, -0.62 * r, 0.09 * r, 0.32 * r, -sx * 0.25, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#FEF08A';
+    });
+    ctx.beginPath(); ctx.ellipse(0, 0.24 * r, 0.74 * r, 0.58 * r, 0, 0, Math.PI * 2); ctx.fillStyle = '#FEF9C3'; ctx.fill(); ctx.stroke();
+    ctx.fillStyle = 'rgba(253,186,116,.65)';
+    [-0.45, 0.45].forEach(sx => { ctx.beginPath(); ctx.ellipse(sx * r, 0.36 * r, 0.15 * r, 0.09 * r, 0, 0, Math.PI * 2); ctx.fill(); });
+    ctx.fillStyle = '#422006';
+    [-0.25, 0.25].forEach(sx => { ctx.beginPath(); ctx.arc(sx * r, 0.2 * r, 0.07 * r, 0, Math.PI * 2); ctx.fill(); });
+    ctx.fillStyle = '#EAB308'; ctx.beginPath(); ctx.ellipse(0, 0.34 * r, 0.08 * r, 0.06 * r, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#422006'; ctx.lineWidth = Math.max(2.5, r * 0.055); ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-0.12 * r, 0.46 * r); ctx.quadraticCurveTo(0, 0.56 * r, 0.12 * r, 0.46 * r); ctx.stroke();
+    ctx.restore();
+  }
+
+  document.getElementById('dexPngBtn').onclick = () => {
+    const s = dexSummary();
+    const W = 900, H = 1200;
+    const c = document.createElement('canvas'); c.width = W; c.height = H;
+    const ctx = c.getContext('2d');
+    if (!ctx) { toast('이 기기에서는 이미지 저장이 지원되지 않아요.'); return; }
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, W, H);
+    const g = ctx.createLinearGradient(0, 0, W, 320);
+    g.addColorStop(0, '#3182F6'); g.addColorStop(0.6, '#7C5CFC'); g.addColorStop(1, '#E85D75');
+    roundRect(ctx, 40, 40, W - 80, 300, 42); ctx.fillStyle = g; ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.font = '700 26px Pretendard, sans-serif';
+    ctx.fillText('치이카와 포털 · 마스코트 도감', 84, 108);
+    ctx.fillStyle = '#FFFFFF'; ctx.font = '400 50px Jua, Pretendard, sans-serif';
+    ctx.fillText('내 치이카와 마스코트 도감', 84, 184);
+    ctx.font = '400 104px Jua, Pretendard, sans-serif';
+    ctx.fillText(s.pct + '%', 84, 292);
+    ctx.font = '700 30px Pretendard, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,0.94)';
+    ctx.fillText(`${s.owned.length} / ${s.total}종 보유`, 340, 286);
+    drawDexHamster(ctx, 690, 196, 54); drawDexCat(ctx, 790, 168, 42); drawDexRabbit(ctx, 818, 252, 40);
+
+    ctx.fillStyle = '#EEF1F5'; roundRect(ctx, 60, 380, W - 120, 26, 13); ctx.fill();
+    ctx.fillStyle = '#3182F6'; roundRect(ctx, 60, 380, Math.max(26, (W - 120) * s.pct / 100), 26, 13); ctx.fill();
+
+    const stats = [['보유', s.owned.length, '#0F9D58'], ['위시', s.wish.length, '#F59F00'], ['미보유', s.total - s.owned.length - s.wish.length, '#6B7684']];
+    stats.forEach((st, i) => {
+      const bw = (W - 120) / 3 - 14, x = 60 + i * ((W - 120) / 3);
+      ctx.fillStyle = '#F6F8FB'; roundRect(ctx, x, 434, bw, 118, 24); ctx.fill();
+      ctx.fillStyle = st[2]; ctx.font = '800 46px Pretendard, sans-serif'; ctx.fillText(String(st[1]), x + 24, 512);
+      ctx.fillStyle = '#6B7684'; ctx.font = '700 24px Pretendard, sans-serif'; ctx.fillText(st[0], x + bw - 76, 508);
+    });
+
+    ctx.fillStyle = '#191F28'; ctx.font = '800 32px Pretendard, sans-serif';
+    ctx.fillText('국가별 달성률', 60, 618);
+    [['한국', s.kr, '#E85D75'], ['일본', s.jp, '#3182F6'], ['중국', s.cn, '#0F9D58']].forEach((row, i) => {
+      const v = row[1], y = 652 + i * 74, p = v.t ? Math.round(v.o / v.t * 100) : 0;
+      ctx.fillStyle = '#191F28'; ctx.font = '700 26px Pretendard, sans-serif'; ctx.fillText(row[0], 60, y + 26);
+      ctx.fillStyle = '#EEF1F5'; roundRect(ctx, 220, y + 4, 480, 28, 14); ctx.fill();
+      ctx.fillStyle = row[2]; roundRect(ctx, 220, y + 4, Math.max(6, 480 * p / 100), 28, 14); ctx.fill();
+      ctx.fillStyle = '#6B7684'; ctx.font = '700 24px Pretendard, sans-serif'; ctx.fillText(`${v.o}/${v.t} (${p}%)`, 720, y + 27);
+    });
+
+    ctx.fillStyle = '#191F28'; ctx.font = '800 32px Pretendard, sans-serif';
+    ctx.fillText('보유 하이라이트', 60, 912);
+    ctx.font = '600 24px Pretendard, sans-serif'; ctx.fillStyle = '#4B5563';
+    const hi = s.owned.slice(0, 6).map(it => '· ' + it.title);
+    if (!hi.length) {
+      ctx.fillStyle = '#8B95A1';
+      ctx.fillText('아직 보유한 마스코트가 없어요. 도감에서 첫 마스코트를 표시해 보세요!', 60, 956, W - 120);
+    } else {
+      hi.forEach((t, i) => ctx.fillText(t, 60, 956 + i * 36, W - 120));
+    }
+    ctx.strokeStyle = '#E5E8EB'; ctx.beginPath(); ctx.moveTo(60, 1128); ctx.lineTo(W - 60, 1128); ctx.stroke();
+    ctx.fillStyle = '#8B95A1'; ctx.font = '600 20px Pretendard, sans-serif';
+    ctx.fillText('치이카와 포털 · 비공식 팬 아카이브 · 공식 브랜드와 무관', 60, 1164);
+
+    const fname = `chiikawa-mascot-dex-${s.pct}pct.png`;
+    c.toBlob((blob) => {
+      if (!blob) { toast('이미지 저장에 실패했어요.'); return; }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = fname;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      toast('자랑 카드 이미지를 저장했어요!');
+    }, 'image/png');
+  };
 
   // Close Modals
   document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => document.getElementById(b.dataset.close).classList.remove('open'));
@@ -1348,7 +1755,7 @@
   renderPresets();
   calcUpdate();
   renderChart();
-  renderAuth();
+  renderDex();
 })();
 </script>
 </body>
