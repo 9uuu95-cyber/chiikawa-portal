@@ -822,6 +822,10 @@
         <button class="btn" id="dexPngBtn">🖼️ 자랑 카드 이미지 저장 (PNG)</button>
         <button class="btn dark" id="dexPostBtn">💬 커뮤니티 [도감]에 바로 자랑하기</button>
       </div>
+      <div id="dexShareWrap" style="display:none; margin-top:12px;">
+        <div style="font-size:12px; color:var(--ink-sub); font-weight:700; margin-bottom:6px;">자랑 카드 텍스트 (길게 눌러 복사)</div>
+        <textarea id="dexShareBox" readonly rows="4" style="width:100%; border-radius:12px; border:1px solid var(--line-strong); background:var(--bg-soft); padding:10px 12px; font-size:13px; line-height:1.5; color:var(--ink); user-select:text; -webkit-user-select:text; resize:vertical;"></textarea>
+      </div>
     </div>
 
     <div class="dex-filters">
@@ -1599,6 +1603,8 @@
   }
   document.getElementById('dexCopyBtn').onclick = async () => {
     const text = dexShareText();
+    const wrap = document.getElementById('dexShareWrap'), box = document.getElementById('dexShareBox');
+    box.value = text; wrap.style.display = 'block';
     let ok = false;
     try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(text); ok = true; } } catch {}
     if (!ok) {
@@ -1608,7 +1614,8 @@
       try { ok = document.execCommand('copy'); } catch {}
       document.body.removeChild(ta);
     }
-    toast(ok ? '도감 자랑 카드를 복사했어요!' : '복사가 안 되면 길게 눌러 복사해 주세요.');
+    try { box.focus(); box.select(); } catch {}
+    toast(ok ? '도감 자랑 카드를 복사했어요!' : '아래 텍스트를 길게 눌러 복사해 주세요!');
   };
 
   document.getElementById('dexPostBtn').onclick = () => {
