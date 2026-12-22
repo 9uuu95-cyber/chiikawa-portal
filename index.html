@@ -755,6 +755,7 @@
     <nav class="nav-links" aria-label="카테고리">
       <button class="nav-link active" data-goto="home">홈</button>
       <button class="nav-link" data-goto="cal">캘린더</button>
+      <button class="nav-link" data-goto="popup">팝업/카페</button>
       <button class="nav-link" data-goto="items">신상품</button>
       <button class="nav-link" data-goto="board">커뮤니티<span class="nav-new">N</span></button>
       <button class="nav-link" data-goto="calc">최근 판매가</button>
@@ -822,6 +823,16 @@
   <!-- CALENDAR VIEW -->
   <section class="view-section" id="view-cal">
     <div id="fullCalMount"></div>
+  </section>
+
+  <!-- POPUP / CAFE VIEW -->
+  <section class="view-section" id="view-popup">
+    <div class="sec-head">
+      <h2 class="sec-title">🎪 산리오 팝업 / 카페 / 전시</h2>
+      <div class="pill-bar" style="margin:0;" id="popupCountryBar"></div>
+    </div>
+    <div class="pill-bar" id="popupStatusBar"></div>
+    <div class="prod-grid" id="popupGrid"></div>
   </section>
 
   <!-- PRODUCTS VIEW -->
@@ -2300,6 +2311,7 @@
     document.querySelectorAll('.nav-link').forEach(b => b.classList.toggle('active', b.dataset.goto === view));
     if (view === 'home') mountCalendar('homeCalMount');
     if (view === 'cal') mountCalendar('fullCalMount');
+    if (view === 'popup') renderPopupView();
     if (view === 'items') renderProducts();
     if (view === 'board') renderBoards();
     if (view === 'calc') renderChart();
@@ -2787,6 +2799,7 @@
     "nav": [
       "홈",
       "캘린더",
+      "팝업/카페",
       "신상품",
       "커뮤니티",
       "최근 판매가"
@@ -2818,6 +2831,7 @@
     "nav": [
       "Home",
       "Calendar",
+      "Popup/Cafe",
       "New Items",
       "Community",
       "Market Price"
@@ -2849,6 +2863,7 @@
     "nav": [
       "ホーム",
       "カレンダー",
+      "ポップアップ",
       "新商品",
       "コミュニティ",
       "最近相場"
@@ -2880,6 +2895,7 @@
     "nav": [
       "首页",
       "日历",
+      "快闪/咖啡",
       "新品",
       "社区",
       "近期成交价"
@@ -3138,6 +3154,68 @@
 
   // === PRODUCTS ===
   window._jumpCalc = (id) => { loadPreset(PRESETS.some(x => x.id === id) ? id : 'custom'); goto('calc'); };
+
+  let popupCountry = 'ALL', popupStatus = 'ALL';
+  function isPopupCafeEvent(ev) {
+    return ['팝업', '전시', '콜라보', '특전'].includes(ev.cat) || /팝업|카페|Cafe|전시|POP UP|POP-UP|스토어|퓨로랜드|하모니랜드/i.test(ev.title + ' ' + ev.desc);
+  }
+  function renderPopupView() {
+    const cbar = document.getElementById('popupCountryBar');
+    const sbar = document.getElementById('popupStatusBar');
+    const grid = document.getElementById('popupGrid');
+    if (!cbar || !sbar || !grid) return;
+
+    cbar.innerHTML = ['ALL','KR','JP','CN'].map(c =>
+      `<button class="pill ${popupCountry===c?'active':''}" data-puc="${c}">${c==='ALL'?'전체':c==='KR'?'한국':c==='JP'?'일본':'중국'}</button>`
+    ).join('');
+    cbar.querySelectorAll('[data-puc]').forEach(b => b.onclick = () => { popupCountry = b.dataset.puc; renderPopupView(); });
+
+    sbar.innerHTML = [
+      ['ALL', '전체'],
+      ['ongoing', '🔥 진행중'],
+      ['upcoming', '🚀 다가오는 일정'],
+    ].map(([k, lbl]) => `<button class="pill ${popupStatus===k?'active':''}" data-pus="${k}">${lbl}</button>`).join('');
+    sbar.querySelectorAll('[data-pus]').forEach(b => b.onclick = () => { popupStatus = b.dataset.pus; renderPopupView(); });
+
+    const today = kstTodayStart();
+    const DAY = 86400000;
+    const arr = EVENTS.filter(ev => isPopupCafeEvent(ev) && ev.cat !== '신규 캐릭터')
+      .filter(ev => popupCountry === 'ALL' || ev.country === popupCountry)
+      .filter(ev => {
+        if (popupStatus === 'ALL') return true;
+        const dt = evDayUtc(ev);
+        if (popupStatus === 'ongoing') return isEndEvent(ev) ? dt >= today : (dt <= today && (today - dt) <= 14 * DAY);
+        if (popupStatus === 'upcoming') return !isEndEvent(ev) && dt >= today;
+        return true;
+      })
+      .sort((a, b) => evDayUtc(a) - evDayUtc(b));
+
+    grid.innerHTML = arr.length ? arr.map(ev => {
+      const diff = Math.round((evDayUtc(ev) - today) / DAY);
+      const dBadge = isEndEvent(ev)
+        ? (diff === 0 ? '오늘 마감' : diff > 0 ? `마감 D-${diff}` : '종료')
+        : (diff === 0 ? '오늘 시작' : diff > 0 ? `D-${diff}` : '진행중');
+      const dColor = (diff === 0 && isEndEvent(ev)) ? '#DC2626' : (diff > 0 && diff <= 7) ? '#2563EB' : '#DB2777';
+      return `<article class="prod-card" style="padding:16px; gap:8px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+          <div style="display:flex; gap:5px; flex-wrap:wrap;">
+            <span class="ev-tag ${ev.cat}">${ev.cat}</span>
+            <span class="badge ${ev.country}">${ev.country==='KR'?'한국':ev.country==='JP'?'일본':'중국'}</span>
+          </div>
+          <span style="font-size:11.5px; font-weight:800; color:${dColor}; background:#FFF5F9; padding:2px 8px; border-radius:999px; border:1px solid #FFD1E3;">${dBadge}</span>
+        </div>
+        <div style="font-weight:800; font-size:15px; line-height:1.4; color:var(--ink);">${ev.title}</div>
+        <div style="font-size:12.5px; font-weight:700; color:var(--primary-ink);">${ev.y}.${ev.m+1}.${ev.d}${isEndEvent(ev) ? ' 마감' : ''}</div>
+        <div style="font-size:12.5px; color:var(--ink-sub); line-height:1.5; white-space:pre-line; flex:1;">${ev.desc}</div>
+        <div class="prod-actions">
+          ${ev.url ? `<a class="btn primary" href="${ev.url}" target="_blank" rel="noopener">${ev.urlLabel || '공식 페이지 ↗'}</a>` : ''}
+          <a class="btn" href="${gCalUrl(ev)}" target="_blank" rel="noopener">캘린더</a>
+          <button class="btn" onclick="window._ics(${EVENTS.indexOf(ev)})">.ics</button>
+        </div>
+      </article>`;
+    }).join('') : `<div style="grid-column:1/-1; padding:36px 0; text-align:center; color:var(--ink-muted); font-size:14px;">조건에 맞는 팝업·카페·전시 일정이 없어요.</div>`;
+  }
+
   function renderProducts() {
     document.getElementById('prodCountryBar').innerHTML = ['ALL','KR','JP','CN'].map(c =>
       `<button class="pill ${prodCountry===c?'active':''}" data-pc="${c}">${c==='ALL'?'전체':c==='KR'?'한국':c==='JP'?'일본':'중국'}</button>`
