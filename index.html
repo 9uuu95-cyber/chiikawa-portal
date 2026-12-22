@@ -865,7 +865,7 @@
       </div>
 
       <div class="card">
-        <div class="sec-head"><h3 style="margin:0; font-size:16px;" id="chartTitle">시세 추이</h3><span id="priceUpdatedAt" style="font-size:11.5px; font-weight:700; color:var(--primary-ink); background:var(--primary-bg); padding:3px 9px; border-radius:999px;">최근 업데이트: 2026-12-22 15:02 KST</span></div>
+        <div class="sec-head"><h3 style="margin:0; font-size:16px;" id="chartTitle">시세 추이</h3><span id="priceUpdatedAt" style="font-size:11.5px; font-weight:700; color:var(--primary-ink); background:var(--primary-bg); padding:3px 9px; border-radius:999px;">최근 업데이트: 2026-12-22 16:45 KST</span></div>
         <svg id="priceChart" viewBox="0 0 360 200" style="width:100%; height:200px;"></svg>
         <div id="chartTip" style="font-size:12.5px; color:var(--ink-sub); margin-top:6px;">점을 누르면 날짜별 판매완료 중앙값이 보여요.</div>
         <div style="font-size:11.5px; color:var(--ink-muted); margin-top:8px;">조작 방지를 위해 읽기 전용으로 운영됩니다. 번개장터·메루카리 등 판매완료 실거래 기준으로 업데이트합니다.</div>
@@ -3080,7 +3080,7 @@
       else { cb.className='verdict hot'; cb.textContent='과세 주의'; cf.style.background='var(--hot)'; cd.textContent=`${qty}개 약 $${usd.toFixed(1)} 초과! 예상 세금 약 ${fmt(orderKrw*0.188)}원 추정`; }
     }
   }
-  const PRICE_LAST_UPDATED = '2026-12-22 15:02 KST';
+  const PRICE_LAST_UPDATED = '2026-12-22 16:45 KST';
   function renderChart() {
     const upEl = document.getElementById('priceUpdatedAt');
     if (upEl) upEl.textContent = `최근 업데이트: ${PRICE_LAST_UPDATED}`;
