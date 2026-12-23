@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://chiikawa-portal.9uuu95.workers.dev/sitemap.xml
+Sitemap: https://sanrio-zip.9uuu95.workers.dev/sitemap.xml
