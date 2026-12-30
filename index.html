@@ -1130,8 +1130,8 @@
       <div class="card">
         <div class="sec-head"><h3 style="margin:0; font-size:16px;" id="chartTitle">시세 추이</h3><span id="priceUpdatedAt" style="font-size:11.5px; font-weight:700; color:var(--primary-ink); background:var(--primary-bg); padding:3px 9px; border-radius:999px;">최근 업데이트: 2026-12-22 16:45 KST</span></div>
         <svg id="priceChart" viewBox="0 0 360 200" style="width:100%; height:200px;"></svg>
-        <div id="chartTip" style="font-size:12.5px; color:var(--ink-sub); margin-top:6px;">점을 누르면 날짜별 판매완료 중앙값이 보여요.</div>
-        <div style="font-size:11.5px; color:var(--ink-muted); margin-top:8px;">조작 방지를 위해 읽기 전용으로 운영됩니다. 번개장터·메루카리 등 판매완료 실거래 기준으로 업데이트합니다.</div>
+        <div id="chartTip" style="font-size:12.5px; color:var(--ink-sub); margin-top:6px;">점을 누르면 날짜별 참고 가격이 보여요.</div>
+        <div style="font-size:11.5px; color:var(--ink-muted); margin-top:8px;">조작 방지를 위해 읽기 전용으로 운영됩니다. 정가 기준 참고용이며, 실제 판매가 정보는 공식 판매처에서 확인해 주세요.</div>
         <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
           <a class="btn" id="bunjangLink" href="https://m.bunjang.co.kr/search/products?q=" target="_blank" rel="noopener">번개장터 판매완료 검색 ↗</a>
           <a class="btn" id="mercariLink" href="https://jp.mercari.com/search?keyword=&status=sold_out" target="_blank" rel="noopener">메루카리 SOLD 검색 ↗</a>
@@ -4396,7 +4396,7 @@
     "fee": 0,
     "market": null,
     "sample": [],
-    "note": "판매완료 실거래 미확인 · 메루카리·라쿠마에 호가(¥1,000~7,800, 구성 세트 포함)만 확인됨"
+    "note": "가격 미확인 · 메루카리·라쿠마에 호가(¥1,000~7,800, 구성 세트 포함)만 확인됨"
   },
   {
     "id": "mm_bd_stand",
@@ -4408,11 +4408,11 @@
     "fee": 0,
     "market": null,
     "sample": [],
-    "note": "정가 ¥1,760 확인 · 2027-01-17 발매 전이라 판매완료 실거래 미확인"
+    "note": "정가 ¥1,760 확인 · 2027-01-17 발매 전이라 가격 미확인"
   },
   {
     "id": "sbux_plush",
-    "label": "[한국] 스타벅스 × 헬로키티 그린리본 헬로키티 인형 (판매완료 미확인)",
+    "label": "[한국] 스타벅스 × 헬로키티 그린리본 헬로키티 인형 (가격 미확인)",
     "short": "스타벅스 키티 인형",
     "currency": "KRW",
     "retail": 47000,
@@ -4420,11 +4420,11 @@
     "fee": 0,
     "market": null,
     "sample": [],
-    "note": "정가 47,000원 확인 · 한정 수량으로 판매완료 실거래가는 미확인"
+    "note": "정가 47,000원 확인 · 한정 수량으로 가격 미확인"
   },
   {
     "id": "sbux_mug",
-    "label": "[한국] 스타벅스 × 헬로키티 헬로키티 머그 355ml (판매완료 미확인)",
+    "label": "[한국] 스타벅스 × 헬로키티 헬로키티 머그 355ml (가격 미확인)",
     "short": "스타벅스 키티 머그",
     "currency": "KRW",
     "retail": 38000,
@@ -4432,7 +4432,7 @@
     "fee": 0,
     "market": null,
     "sample": [],
-    "note": "정가 38,000원 확인 · 판매완료 실거래가는 미확인"
+    "note": "정가 38,000원 확인 · 가격 미확인"
   },
   {
     "id": "custom",
@@ -7012,8 +7012,8 @@
     const vb = document.getElementById('verdictBadge');
     if (mIn.value === '') {
       document.getElementById('premiumPct').textContent = '—';
-      document.getElementById('premiumDiff').textContent = '판매완료 실거래가가 아직 확인되지 않았어요';
-      vb.className = 'verdict'; vb.textContent = '시세 미확인';
+      document.getElementById('premiumDiff').textContent = '현재 판매처 가격 정보가 아직 확인되지 않았어요';
+      vb.className = 'verdict'; vb.textContent = '가격 미확인';
     } else {
       const total = (parseFloat(mIn.value)||0) + (parseFloat(feeIn.value)||0);
       const diff = total - retailKrw, pct = retailKrw ? diff/retailKrw*100 : 0;
@@ -7045,7 +7045,7 @@
     const pts = p.sample.slice();
     const el = document.getElementById('priceChart');
     if (!pts.length) {
-      el.innerHTML = `<rect x="0" y="0" width="360" height="200" rx="12" fill="#F8FAFC" /><text x="180" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#64748B">아직 판매완료 실거래가가 확인되지 않았어요.</text><text x="180" y="118" text-anchor="middle" font-size="11.5" fill="#94A3B8">발매·거래가 쌓이면 매일 오전 9시에 자동 반영됩니다.</text>`;
+      el.innerHTML = `<rect x="0" y="0" width="360" height="200" rx="12" fill="#F8FAFC" /><text x="180" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#64748B">아직 가격 정보가 확인되지 않았어요.</text><text x="180" y="118" text-anchor="middle" font-size="11.5" fill="#94A3B8">공식 판매처에서 가격을 확인해 주세요.</text>`;
       document.getElementById('chartTip').textContent = p.note || '아래 검색 버튼으로 최신 매물을 직접 확인해 보세요.';
       return;
     }
@@ -7071,13 +7071,13 @@
       s += `<rect x="${cx-44}" y="${ly-14}" width="88" height="20" rx="10" fill="#191F28"/>`;
       s += `<text x="${cx}" y="${ly}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${fmt(pts[0].p)}원</text>`;
       s += `<text x="${cx}" y="${H-8}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">${pts[0].d}</text>`;
-      document.getElementById('chartTip').textContent = `${pts[0].d} 첫 수집 · 판매완료 중앙값 ${fmt(pts[0].p)}원 (내일부터 추이 선으로 이어집니다)` + (p.note ? ` · ${p.note}` : '');
+      document.getElementById('chartTip').textContent = `${pts[0].d} 첫 수집 · 참고 가격 ${fmt(pts[0].p)}원 (내일부터 추이 선으로 이어집니다)` + (p.note ? ` · ${p.note}` : '');
     } else {
       s += `<path d="${pts.map((pt,i)=>`${i?'L':'M'} ${xOf(i)} ${yOf(pt.p)}`).join(' ')}" fill="none" stroke="#3182F6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
       pts.forEach((pt,i)=>{ s+=`<circle cx="${xOf(i)}" cy="${yOf(pt.p)}" r="5" fill="#fff" stroke="#3182F6" stroke-width="2.5" data-ci="${i}" style="cursor:pointer"/><text x="${xOf(i)}" y="${H-8}" text-anchor="middle" font-size="10" fill="#8B95A1">${pt.d}</text>`; });
     }
     el.innerHTML = s;
-    el.querySelectorAll('[data-ci]').forEach(c => c.onclick = () => { const pt = pts[Number(c.dataset.ci)]; document.getElementById('chartTip').textContent = `${pt.d} · ${fmt(pt.p)}원 (판매완료 중앙값)`; });
+    el.querySelectorAll('[data-ci]').forEach(c => c.onclick = () => { const pt = pts[Number(c.dataset.ci)]; document.getElementById('chartTip').textContent = `${pt.d} · ${fmt(pt.p)}원 (참고 가격)`; });
   }
   [rIn, fxIn, qIn, feeIn, usdIn, mIn, curSel].forEach(el => el.addEventListener('input', () => { calcUpdate(); renderChart(); }));
 

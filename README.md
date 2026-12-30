@@ -12,7 +12,7 @@
 - **상단 히어로 배너** — 다가오는·진행 중인 일정 캐러셀 (D-Day·마감일 큰 박스)
 - **산리오 신상품** — 한국·일본·중국 상품 카드 (공식 페이지 링크 + `© 출처` 표기 + 공식 이미지, 로드 실패 시 자체 SVG 폴백), 국가·캐릭터·`신규 캐릭터` 필터
 - **커뮤니티 게시판** — Supabase 실시간 다중 유저 글·댓글·조회·추천, 포털 소식·FAQ·예시 글, 분류(전체·베스트·인기·질문·후기)
-- **최근 판매가 · 직구 관부가세 계산기** — 읽기 전용 실거래가 그래프(1점 그래프 큰 점+말풍선), 수량 입력, $150 면세 한도 게이지, 선택 상품의 **번개장터 판매완료 / 메루카리 SOLD 검색** 바로가기
+- **직구 관부가세 계산기(숨김 뷰)** — 정가 기준 플미율·수량 입력, $150 면세 한도 게이지, 선택 상품의 **번개장터 / 메루카리 검색** 바로가기
 - **KO / EN / JA / ZH 4개 국어 전환** — UI + 기본 소식·FAQ 번역 내장 + 유저 글 `🌐 번역 보기` 버튼
 - 통합 검색, 모바일 반응형
 
@@ -21,7 +21,7 @@
 ```
 index.html   # 사이트 전체 (HTML + CSS + JS 인라인)
 sitemap.xml  # Google Search Console·Naver Search Advisor 제출용 (lastmod 2026-12-22)
-robots.txt   # User-agent: * / Allow: / / Sitemap: https://chiikawa-portal.9uuu95.workers.dev/sitemap.xml
+robots.txt   # User-agent: * / Allow: / / Sitemap: https://sanrio-zip.9uuu95.workers.dev/sitemap.xml
 README.md
 ```
 
@@ -29,7 +29,7 @@ README.md
 
 ## Cloudflare 배포 (자동 배포)
 
-- GitHub 저장소 `9uuu95-cyber/chiikawa-portal`의 `main` 브랜치에 커밋이 푸시되면 Cloudflare Worker `https://chiikawa-portal.9uuu95.workers.dev`가 자동으로 다시 배포됩니다.
+- GitHub 저장소 `9uuu95-cyber/chiikawa-portal`의 `main` 브랜치에 커밋이 푸시되면 Cloudflare Worker `https://sanrio-zip.9uuu95.workers.dev`가 자동으로 다시 배포됩니다.
 - 로컬 미리보기:
 
 ```bash
@@ -41,4 +41,4 @@ python3 -m http.server 8080
 
 - 일정·상품·시세 데이터는 `index.html` 안의 `EVENTS`, `PRODUCTS`, `PRESETS`, `DEFAULT_POSTS`, `POST_TR`에 들어 있습니다. (2026-12-22 기준 공식 페이지·보도자료로 확인한 내용)
 - 커뮤니티 글·댓글·추천·조회는 Supabase(`posts`, `comments` 테이블과 `inc_post_view`, `inc_post_like` RPC)에 실시간 저장됩니다.
-- 시세 그래프는 조작 방지를 위해 읽기 전용이며, 판매완료·공개 시세 기준 참고치입니다. 실제 가격은 번개장터·메루카리 검색 링크와 공식 판매처에서 확인하세요. 판매완료 실거래가가 확인되지 않은 품목은 `시세 미확인`으로 표시됩니다.
+- 시세 그래프는 조작 방지를 위해 읽기 전용이며, 정가·공개 시세 기준 참고용입니다. 실제 가격은 번개장터·메루카리 검색 링크와 공식 판매처에서 확인하세요. 가격 정보가 확인되지 않은 품목은 `가격 미확인`으로 표시됩니다.
