@@ -462,6 +462,22 @@
     .post-row { grid-template-columns: 1fr; gap: 4px; }
     .post-meta { padding-left: 2px; font-size: 11.5px; }
   }
+  .post-more { display: flex; justify-content: center; padding: 6px 0 4px; border-bottom: 1px solid var(--line); }
+  .post-more-btn {
+    border: 0; background: transparent; color: var(--primary-ink); font-size: 13px; font-weight: 800;
+    cursor: pointer; padding: 9px 14px; border-radius: 999px;
+  }
+  .post-more-btn:hover { background: var(--primary-bg); }
+  .board-pager { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; padding: 14px 0 2px; }
+  .pg-btn {
+    min-width: 38px; height: 38px; padding: 0 11px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink-sub);
+    font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .pg-btn.active { background: var(--primary-bg); color: var(--primary-ink); border-color: #BDD8FF; }
+  .pg-btn:disabled { opacity: .4; cursor: default; }
+  .pg-gap { color: var(--ink-muted); font-size: 13px; padding: 0 2px; }
+  .pg-info { width: 100%; text-align: center; font-size: 12px; color: var(--ink-muted); }
   .board-note {
     margin-top: 10px; padding: 9px 12px; border-radius: 10px;
     background: var(--bg-soft); color: var(--ink-sub); font-size: 12px;
@@ -1067,6 +1083,7 @@
       </div>
       <div class="pill-bar" id="fullBoardFilters"></div>
       <div class="post-list" id="fullPostList"></div>
+      <div class="board-pager" id="fullBoardPager"></div>
     </div>
   </section>
 
@@ -1271,86 +1288,88 @@
   const BANNERS = [
   {
     "theme": "theme-pink",
-    "country": "한국·일본",
-    "tag": "12/24 생일",
-    "ddayTarget": "2026-12-24T23:59:00+09:00",
-    "bigDate": "12.24",
-    "subDate": "키키&라라 생일",
-    "title": "리틀트윈스타즈 버스데이 라이브 & 「별꽃밭」 시리즈",
-    "desc": "12월 24일은 키키&라라 생일! 퓨로랜드 버스데이 라이브(12/20·12/24) · 산리오 숍 별꽃밭 시리즈 봉제인형 세트 ¥6,996",
-    "cta": "12/24 일정 보기",
-    "action": "openDay(2026, 11, 24)"
+    "country": "한국",
+    "tag": "내일 마감",
+    "endDate": "2026-12-31",
+    "ddayTarget": "2026-12-31T23:59:00+09:00",
+    "bigDate": "~12.31",
+    "subDate": "부산 롯데 광복점 B1",
+    "title": "바잇미 × 산리오캐릭터즈 팝업 — 부산 롯데 광복점",
+    "desc": "12/18~12/31 · 아쿠아몰 지하 1층 분수광장 옆 · 최대 56% 할인 · 5/7/10만원 구매 사은품(타포린백·지퍼파우치·마켓백)",
+    "cta": "12/31 일정 보기",
+    "action": "openDay(2026, 11, 31)"
   },
   {
     "theme": "theme-lavender",
     "country": "한국",
-    "tag": "연말 마감",
-    "ddayTarget": "2026-12-27T23:59:00+09:00",
-    "bigDate": "~12.27",
-    "subDate": "용산 리빙파크 6F",
-    "title": "산리오캐릭터즈 물음표 상점: 크리스마스 기프트 숍 마지막 날",
-    "desc": "11.25~12.27 · 일~목 10:30~20:30 / 금·토·공휴일 10:30~21:00 · 금·토·일·공휴일은 네이버 사전예약 병행 · 입장 선착순 크리스마스 머리띠",
-    "cta": "12/27 일정 보기",
-    "action": "openDay(2026, 11, 27)"
+    "tag": "내일 마감",
+    "endDate": "2026-12-31",
+    "ddayTarget": "2026-12-31T23:59:00+09:00",
+    "bigDate": "~12.31",
+    "subDate": "현대백화점 미아점 6F",
+    "title": "압소바 × 산리오 캐릭터즈 팝업 — 현대백화점 미아점",
+    "desc": "12/9~12/31 · 6층 행사장 · 26 F/W 컬렉션 일부 최초 판매가 기준 20% 할인 · 평일 10:30~20:00 / 금~일·공휴일 10:30~20:30",
+    "cta": "12/31 일정 보기",
+    "action": "openDay(2026, 11, 31)"
+  },
+  {
+    "theme": "theme-red",
+    "country": "한국",
+    "tag": "콜라보 진행 중",
+    "endDate": "2027-01-03",
+    "ddayTarget": "2027-01-03T23:59:00+09:00",
+    "bigDate": "~01.03",
+    "subDate": "CGV 인형 키링 6종",
+    "title": "산리오캐릭터즈 × tvN 드라마 '기프트' 야구부 콜라보",
+    "desc": "12/28~ · K드라마 최초 산리오 협업(덕천고 야구부 6종) · CU 쿠키·크림도넛 4종 · CGV 인형 키링 6종 ~1/3 네이버 예약 · 카카오 선물하기 캡슐토이 1/11~",
+    "cta": "콜라보 상세 보기",
+    "action": "openProduct('kr_gift_sanrio_202612')"
   },
   {
     "theme": "theme-sky",
     "country": "일본",
-    "tag": "신상 발매",
-    "ddayTarget": "2026-12-24T10:00:00+09:00",
-    "bigDate": "12.24",
-    "subDate": "산리오 숍 신상",
-    "title": "산리오 숍 12월 4주차 신상 — 마네키네코·치빗토모·사쿠란보 루즈",
-    "desc": "12/24(목) 10:00 발매 · 마네키네코 마스코트 홀더 각 ¥2,497 · 시크릿 치빗토모 ¥946 · 사쿠란보 루즈 마스코트 각 ¥2,497",
-    "cta": "신상품 보기",
-    "action": "prodCountry='JP';goto('items')"
+    "tag": "신상 가챠",
+    "endDate": "2026-12-31",
+    "ddayTarget": "2026-12-30T10:00:00+09:00",
+    "todayLabel": "오늘 발매",
+    "passedLabel": "발매중",
+    "bigDate": "12.30",
+    "subDate": "IP4 가챠 · 전 5종",
+    "title": "IP4 「산리오 치쿠타쿠 참」 가챠 — 딸기 미니 시계 참 (전 5종)",
+    "desc": "12월 발매 · 헬로키티·폼폼푸린·포차코·마이멜로디·마론크림 · 딸기 디자인 분리형 미니 시계 참 · ¥500",
+    "cta": "상품 상세 보기",
+    "action": "openProduct('ip4_tikutaku_charm_202612')"
   },
   {
     "theme": "theme-mint",
     "country": "일본",
-    "tag": "2027.1.8 개막",
-    "ddayTarget": "2027-01-08T10:00:00+09:00",
-    "bigDate": "01.08",
-    "subDate": "시나모롤 25주년",
-    "title": "CINNAMOROLL 25TH ANNIVERSARY — 시나모롤 데뷔 25주년",
-    "desc": "2027.1.8~12.31 · 퓨로랜드 'Cinnamoroll Fluffy Cafe' 리뉴얼 & 신규 그리팅 쇼 · 하모니랜드 동시 개최",
-    "cta": "1/8 일정 보기",
-    "action": "openDay(2027, 0, 8)"
+    "tag": "신상 가챠",
+    "endDate": "2026-12-31",
+    "ddayTarget": "2026-12-29T10:00:00+09:00",
+    "passedLabel": "발매중",
+    "bigDate": "12.29",
+    "subDate": "반다이 가챠 · 전 5종",
+    "title": "반다이 「산리오 드리미 도넛 참」 가챠 (전 5종)",
+    "desc": "12월 3주차 발매중 · 도넛 구멍에 쏙 들어간 슈가바니즈(시로우사·쿠로우사)·챠미키티·시나모롤·마시멜로같은 푹신냥이(가샤폰 첫 등장) · 전국 616개 점포 · ¥300",
+    "cta": "상품 상세 보기",
+    "action": "openProduct('bandai_dreamy_donut_charm_202612')"
   },
   {
     "theme": "theme-orange",
     "country": "일본",
-    "tag": "전시 2027.1.14",
-    "ddayTarget": "2027-01-14T11:00:00+09:00",
-    "bigDate": "01.14",
-    "subDate": "긴자 소니파크",
-    "title": "「好きにすなおに生きている展 WITH MY MELODY」",
-    "desc": "2027.1.14~1.24 · Ginza Sony Park 3F · 입장 무료 · 마이멜로디 생일(1/18) 전후 · 오리지널 굿즈 선행 판매",
-    "cta": "1/14 일정 보기",
-    "action": "openDay(2027, 0, 14)"
-  },
-  {
-    "theme": "theme-lavender",
-    "country": "신규 캐릭터",
-    "tag": "2027 데뷔 확정",
-    "ddayTarget": "2027-01-01T00:00:00+09:00",
-    "bigDate": "2027+",
-    "subDate": "굿즈 발매 예정",
-    "title": "신규 캐릭터 — 쵸코치라(ちょこちら) & 그란피니비(グランピーニビー)",
-    "desc": "하피리나 프렌즈에서 데뷔 확정 · 2026 산리오 캐릭터 대상 3관왕 쵸코치라 · 전용 굿즈는 2027년 이후 발매 예정",
-    "cta": "신규 캐릭터 일정 전체 보기",
-    "action": "calCat='신규 캐릭터';goto('cal')"
+    "tag": "2027 신춘",
+    "endDate": "2027-01-01",
+    "ddayTarget": "2027-01-01T10:00:00+09:00",
+    "todayLabel": "오늘 개시",
+    "passedLabel": "진행 중",
+    "bigDate": "01.01",
+    "subDate": "신춘 첫 세일 · 10시",
+    "title": "2027 산리오 신춘 첫 세일 — 시크릿 포춘즈·치빗토모 재판매",
+    "desc": "2027.1.1(금) 산리오숍·온라인숍 신춘 하츠우리(온라인 10:00~) · 「시크릿 포춘즈」 마스코트 홀더(전 18종·각 ¥1,397) 발매 + 「치빗토모」 재판매",
+    "cta": "1/1 일정 보기",
+    "action": "openDay(2027, 0, 1)"
   }
 ];
-
-  const BANNER_ACTIONS = [
-    () => openDay(2026, 11, 24),
-    () => openDay(2026, 11, 27),
-    () => { prodCountry = 'JP'; goto('items'); },
-    () => openDay(2027, 0, 8),
-    () => openDay(2027, 0, 14),
-    () => { calCat = '신규 캐릭터'; goto('cal'); },
-  ];
 
   const EVENTS = [
   {"y": 2026, "m": 12, "d": 30, "c": "JP", "cat": "가챠", "title": "[공식] IP4 「산리오 치쿠타쿠 참」 가챠 발매중 (전 5종·¥500)", "detail": "딸기 디자인 분리형 미니 시계 참(헬로키티·폼폼푸린·포차코·마이멜로디·마론크림). 2026년 12월 발매.", "url": "https://www.ip4.co.jp/cupsuletoy/2026-12-sanrio-tikutakucharm/", "urlLabel": "공식 정보"},
@@ -2599,6 +2618,21 @@
     "credit": "© SANRIO"
   }
 ];
+
+  // 일정 스키마 통일: 자동 업데이트가 1-based 월·c/detail 키로 추가한 일정도 캘린더가 읽는 0-based 월·country/desc/gStart/gEnd 형식으로 맞춘다
+  EVENTS.forEach(ev => {
+    if (ev.c !== undefined && ev.country === undefined) ev.country = ev.c;
+    if (ev.detail !== undefined && ev.desc === undefined) ev.desc = ev.detail;
+    if (ev.c !== undefined && ev.m >= 1) ev.m -= 1;
+    if (!ev.desc) ev.desc = '';
+    if (!ev.gStart || !ev.gEnd) {
+      const startUtc = Date.UTC(ev.y, ev.m, ev.d) - 9 * 3600000;
+      const pad2 = (n) => String(n).padStart(2, '0');
+      const toIcs = (ms) => { const d = new Date(ms); return `${d.getUTCFullYear()}${pad2(d.getUTCMonth() + 1)}${pad2(d.getUTCDate())}T${pad2(d.getUTCHours())}${pad2(d.getUTCMinutes())}00Z`; };
+      ev.gStart = toIcs(startUtc);
+      ev.gEnd = toIcs(startUtc + 86400000);
+    }
+  });
 
   function formatPostBody(raw) {
     const esc = String(raw || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -5880,6 +5914,9 @@
   let currentView = 'home';
   let searchQuery = '';
   let boardCat = '전체';
+  let boardPage = 1;
+  const HOME_POST_LIMIT = 6;   // 홈 「지금 핫한 게시판」 미리보기 줄 수
+  const BOARD_PAGE_SIZE = 10;  // 전체 게시판 페이지당 글 수
   let calYear = 2026, calMonth = 11; // Dec 2026 (0-indexed)
   let calMode = 'grid';
   let calCat = 'ALL';
@@ -5897,8 +5934,14 @@
     t.textContent = msg; t.classList.add('show');
     clearTimeout(toast._id); toast._id = setTimeout(() => t.classList.remove('show'), 2200);
   }
+  function normalizePost(p) {
+    // 자동 업데이트 글이 body 키로 저장된 경우에도 본문·검색이 읽는 content 키로 통일
+    if (p && (p.content === undefined || p.content === null) && p.body !== undefined) p.content = p.body;
+    if (p && typeof p.content !== 'string') p.content = p.content == null ? '' : String(p.content);
+    return p;
+  }
   function loadPosts() {
-    try { const r = localStorage.getItem('sanrio_v9_posts'); return r ? JSON.parse(r) : DEFAULT_POSTS; } catch { return DEFAULT_POSTS; }
+    try { const r = localStorage.getItem('sanrio_v9_posts'); return (r ? JSON.parse(r) : DEFAULT_POSTS).map(normalizePost); } catch { return DEFAULT_POSTS.map(normalizePost); }
   }
   function savePosts(arr) {
     try { localStorage.setItem('sanrio_v9_posts', JSON.stringify(arr)); } catch {}
@@ -5919,7 +5962,7 @@
     if (view === 'cal') mountCalendar('fullCalMount');
     if (view === 'popup') renderPopupView();
     if (view === 'items') renderProducts();
-    if (view === 'board') renderBoards();
+    if (view === 'board') { boardPage = 1; renderBoards(); }
     if (view === 'chars') renderChars();
     if (view === 'calc') renderChart();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -5934,49 +5977,113 @@
 
   document.getElementById('globalSearch').addEventListener('input', (e) => {
     searchQuery = e.target.value.trim().toLowerCase();
+    boardPage = 1;
     renderBoards();
     renderProducts();
     renderMountedCalendar();
   });
 
   // === BANNERS ===
-  function ddayText(iso) {
-    const diff = new Date(iso).getTime() - Date.now();
-    if (diff <= 0) return '진행/종료';
-    const d = Math.floor(diff / 86400000);
-    return d === 0 ? 'D-DAY' : `D-${d}`;
+  // KST(UTC+9) 기준 날짜 YYYY-MM-DD — 배너 만료 판정의 단일 기준
+  function kstDateStr(v) {
+    const d = new Date(typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v + 'T00:00:00+09:00' : v);
+    if (isNaN(d.getTime())) return '';
+    return new Date(d.getTime() + 9 * 3600000).toISOString().slice(0, 10);
+  }
+  function kstTodayStr() { return kstDateStr(Date.now()); }
+  function bannerEndDate(b) {
+    if (b.endDate) return String(b.endDate).slice(0, 10);
+    return b.ddayTarget ? kstDateStr(b.ddayTarget) : '';
+  }
+  // 만료(종료일이 KST 오늘보다 이전) 배너는 렌더링 단계에서 자동 제외 — 오늘 마감(endDate === 오늘)은 유지
+  function liveBanners() {
+    const today = kstTodayStr();
+    return BANNERS.map((b, i) => ({ b, i })).filter(({ b }) => {
+      const end = bannerEndDate(b);
+      return !!end && end >= today;
+    });
+  }
+  function ddayText(b) {
+    const target = b.ddayTarget ? kstDateStr(b.ddayTarget) : bannerEndDate(b);
+    if (!target) return '';
+    const diff = Math.round((Date.parse(target + 'T00:00:00Z') - Date.parse(kstTodayStr() + 'T00:00:00Z')) / 86400000);
+    if (diff > 0) return `D-${diff}`;
+    if (diff === 0) return b.todayLabel || '오늘 마감';
+    return b.passedLabel || '진행 중';
+  }
+  function runBannerAction(action) {
+    const act = String(action || '').trim();
+    if (!act) return;
+    let m = act.match(/^openDay\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*\)$/);
+    if (m) return openDay(Number(m[1]), Number(m[2]), Number(m[3]));
+    m = act.match(/^openProduct\(\s*['"]([^'"]+)['"]\s*\)$/);
+    if (m) return window._openProduct(m[1]);
+    if (act === "prodCountry='JP';goto('items')") { prodCountry = 'JP'; goto('items'); return; }
+    if (act === "calCat='신규 캐릭터';goto('cal')") { calCat = '신규 캐릭터'; goto('cal'); return; }
   }
   function renderBanners() {
     const track = document.getElementById('bannerTrack');
     const dots = document.getElementById('bannerDots');
-    track.innerHTML = BANNERS.map((b, i) => `
+    const prevBtn = document.getElementById('bannerPrev');
+    const nextBtn = document.getElementById('bannerNext');
+    const list = liveBanners();
+
+    if (!list.length) {
+      // 방어: 모든 배너가 만료됐을 때 — 빈 캐러셀 대신 캘린더 안내 카드 1장
+      track.innerHTML = `
+      <div class="banner-slide theme-sky">
+        <div>
+          <div class="banner-meta">
+            <span class="banner-pill">산리오.zip · 새 일정 준비 중</span>
+            <span class="banner-dday mono">업데이트 대기</span>
+          </div>
+          <h2 class="banner-title">곧 새로운 산리오 공식 일정이 올라와요</h2>
+          <p class="banner-desc">지금은 바로 안내할 진행 중인 일정이 없어요. 캘린더에서 다가오는 전체 일정을 확인해 보세요.</p>
+          <button class="banner-cta" data-bempty="1">전체 캘린더 보기 →</button>
+        </div>
+        <div class="banner-right">
+          <div class="banner-right-label">일정 업데이트 대기 중</div>
+          <div class="banner-big-date mono">--.--</div>
+          <div class="banner-sub-date">새 일정 준비 중</div>
+        </div>
+      </div>`;
+      dots.innerHTML = '';
+      if (prevBtn) prevBtn.style.display = 'none';
+      if (nextBtn) nextBtn.style.display = 'none';
+      track.querySelectorAll('[data-bempty]').forEach(btn => btn.addEventListener('click', () => goto('cal')));
+      return;
+    }
+
+    if (prevBtn) prevBtn.style.display = '';
+    if (nextBtn) nextBtn.style.display = '';
+    track.innerHTML = list.map(({ b, i }) => `
       <div class="banner-slide ${b.theme}">
         <div>
           <div class="banner-meta">
             <span class="banner-pill">${b.country} · ${b.tag}</span>
-            <span class="banner-dday mono">${ddayText(b.ddayTarget)}</span>
+            <span class="banner-dday mono">${ddayText(b)}</span>
           </div>
           <h2 class="banner-title">${b.title}</h2>
           <p class="banner-desc">${b.desc}</p>
           <button class="banner-cta" data-bidx="${i}">${b.cta} →</button>
         </div>
         <div class="banner-right">
-          <div class="banner-right-label">${b.tag} · ${ddayText(b.ddayTarget)}</div>
+          <div class="banner-right-label">${b.tag} · ${ddayText(b)}</div>
           <div class="banner-big-date mono">${b.bigDate}</div>
           <div class="banner-sub-date">${b.subDate}</div>
         </div>
       </div>`).join('');
-    dots.innerHTML = BANNERS.map((_, i) => `<button class="banner-dot ${i===0?'active':''}" data-dot="${i}"></button>`).join('');
-    track.querySelectorAll('[data-bidx]').forEach(btn => btn.addEventListener('click', () => BANNER_ACTIONS[Number(btn.dataset.bidx)]()));
+    dots.innerHTML = list.map((_, j) => `<button class="banner-dot ${j===0?'active':''}" data-dot="${j}"></button>`).join('');
+    track.querySelectorAll('[data-bidx]').forEach(btn => btn.addEventListener('click', () => runBannerAction(BANNERS[Number(btn.dataset.bidx)].action)));
     const slides = () => track.querySelectorAll('.banner-slide');
     let idx = 0;
     const go = (n) => {
-      idx = (n + BANNERS.length) % BANNERS.length;
+      idx = (n + list.length) % list.length;
       slides()[idx].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
       dots.querySelectorAll('.banner-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
     };
-    document.getElementById('bannerPrev').onclick = () => go(idx - 1);
-    document.getElementById('bannerNext').onclick = () => go(idx + 1);
+    prevBtn.onclick = () => go(idx - 1);
+    nextBtn.onclick = () => go(idx + 1);
     dots.querySelectorAll('.banner-dot').forEach(d => d.onclick = () => go(Number(d.dataset.dot)));
   }
 
@@ -6264,13 +6371,14 @@
     ['homeBoardFilters', 'fullBoardFilters'].forEach(id => {
       const el = document.getElementById(id);
       el.innerHTML = BOARD_CATS.map(c => `<button class="pill ${c===boardCat?'active':''}" data-bcat="${c}">${c}</button>`).join('');
-      el.querySelectorAll('.pill').forEach(b => b.onclick = () => { boardCat = b.dataset.bcat; renderBoards(); });
+      el.querySelectorAll('.pill').forEach(b => b.onclick = () => { boardCat = b.dataset.bcat; boardPage = 1; renderBoards(); });
     });
     const filtered = posts.filter(p =>
       (boardCat === '전체' || p.cat === boardCat) &&
       (!searchQuery || p.title.toLowerCase().includes(searchQuery) || p.content.toLowerCase().includes(searchQuery))
     );
-    const makeHtml = (arr) => arr.length ? arr.map(raw => { const p = localizePost(raw); return `
+    const emptyHtml = `<div style="padding:20px; text-align:center; color:var(--ink-muted);">검색 결과가 없어요.</div>`;
+    const makeRows = (arr) => arr.map(raw => { const p = localizePost(raw); return `
       <div class="post-row" data-pid="${escHtml(p.id)}">
         <div class="post-main">
           <span class="post-badge ${escHtml(p.cat)}">${escHtml(p.cat)}</span>
@@ -6280,12 +6388,55 @@
         <div class="post-meta">
           <span>${escHtml(p.author)}</span><span>${escHtml(p.board)}</span><span>${escHtml(p.date)}</span><span>조회 ${p.views}</span><span>👍 ${p.likes}</span>
         </div>
-      </div>`; }).join('') : `<div style="padding:20px; text-align:center; color:var(--ink-muted);">검색 결과가 없어요.</div>`;
-    ['homePostList', 'fullPostList'].forEach(id => {
-      const el = document.getElementById(id);
-      el.innerHTML = makeHtml(filtered);
-      el.querySelectorAll('.post-row').forEach(r => r.onclick = () => openPost(r.dataset.pid));
-    });
+      </div>`; }).join('');
+
+    // 1) 홈 「지금 핫한 게시판」 — 최신 HOME_POST_LIMIT(6)줄만 미리보기, 나머지는 전체 게시판에서
+    const homeEl = document.getElementById('homePostList');
+    const homeSlice = filtered.slice(0, HOME_POST_LIMIT);
+    homeEl.innerHTML = homeSlice.length
+      ? makeRows(homeSlice) + (filtered.length > HOME_POST_LIMIT
+          ? `<div class="post-more"><button class="post-more-btn" id="homeSeeAllBtn">전체 글 ${filtered.length}개 보기 ›</button></div>` : '')
+      : emptyHtml;
+    homeEl.querySelectorAll('.post-row').forEach(r => r.onclick = () => openPost(r.dataset.pid));
+    const seeAllBtn = document.getElementById('homeSeeAllBtn');
+    if (seeAllBtn) seeAllBtn.onclick = () => goto('board');
+
+    // 2) 전체 커뮤니티 게시판 — 페이지당 BOARD_PAGE_SIZE(10)개 + 페이지네이션
+    const fullEl = document.getElementById('fullPostList');
+    const pagerEl = document.getElementById('fullBoardPager');
+    const total = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total / BOARD_PAGE_SIZE));
+    boardPage = Math.min(Math.max(1, boardPage), totalPages);
+    const pageSlice = filtered.slice((boardPage - 1) * BOARD_PAGE_SIZE, boardPage * BOARD_PAGE_SIZE);
+    fullEl.innerHTML = pageSlice.length ? makeRows(pageSlice) : emptyHtml;
+    fullEl.querySelectorAll('.post-row').forEach(r => r.onclick = () => openPost(r.dataset.pid));
+    if (pagerEl) {
+      if (total <= BOARD_PAGE_SIZE) {
+        pagerEl.innerHTML = total ? `<span class="pg-info">전체 ${total}개 글</span>` : '';
+      } else {
+        const nums = [];
+        let prevP = 0;
+        for (let p = 1; p <= totalPages; p++) {
+          if (p === 1 || p === totalPages || Math.abs(p - boardPage) <= 2) {
+            if (prevP && p - prevP > 1) nums.push('<span class="pg-gap">…</span>');
+            nums.push(`<button class="pg-btn ${p===boardPage?'active':''}" data-page="${p}" ${p===boardPage?'aria-current="page"':''}>${p}</button>`);
+            prevP = p;
+          }
+        }
+        pagerEl.innerHTML =
+          `<button class="pg-btn pg-nav" data-page="${boardPage - 1}" ${boardPage===1?'disabled':''}>‹ 이전</button>` +
+          nums.join('') +
+          `<button class="pg-btn pg-nav" data-page="${boardPage + 1}" ${boardPage===totalPages?'disabled':''}>다음 ›</button>` +
+          `<span class="pg-info">전체 ${total}개 · ${boardPage} / ${totalPages} 페이지</span>`;
+        pagerEl.querySelectorAll('[data-page]').forEach(b => b.onclick = () => {
+          const p = Number(b.dataset.page);
+          if (!(p >= 1 && p <= totalPages) || p === boardPage) return;
+          boardPage = p; renderBoards();
+          const sec = document.getElementById('view-board');
+          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    }
   }
 
   function openPost(id) {
@@ -6385,7 +6536,7 @@
         });
         document.getElementById('writeForm').reset();
         document.getElementById('writeModal').classList.remove('open');
-        renderBoards(); toast('실시간 게시판에 등록됐어요!');
+        boardPage = 1; renderBoards(); toast('실시간 게시판에 등록됐어요!');
         return;
       } catch {
         toast('DB 저장에 실패했어요. 잠시 후 다시 시도해 주세요.');
@@ -6396,7 +6547,7 @@
     savePosts(posts.filter(x => !x.remote));
     document.getElementById('writeForm').reset();
     document.getElementById('writeModal').classList.remove('open');
-    renderBoards(); toast('새 글이 등록됐어요! (로컬)');
+    boardPage = 1; renderBoards(); toast('새 글이 등록됐어요! (로컬)');
   };
   setTimeout(syncRemotePosts, 50);
 
