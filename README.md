@@ -37,8 +37,17 @@ python3 -m http.server 8080
 # 브라우저에서 http://localhost:8080 열기
 ```
 
+## SEO 동적 페이지 (Worker, `src/worker.js`)
+
+- `wrangler.toml`의 `run_worker_first = ["/sitemap.xml", "/post/*", "/item/*"]`로 세 경로를 Worker가 먼저 처리하고 나머지 정적 파일은 `env.ASSETS`로 넘깁니다.
+- `/post/:id` — Supabase 글 또는 `index.html`의 `DEFAULT_POSTS`를 SSR HTML로 반환합니다. `Article` + `BreadcrumbList` JSON-LD와 관련 소식·상품 내부 링크 4개가 들어가고, 없는 글이면 404 + `X-Robots-Tag: noindex`입니다.
+- `/item/:id` — `index.html`의 `PRODUCTS` 배열을 5분 TTL 캐시로 파싱해 상품별 SSR 페이지를 반환합니다. `<title>상품명 | 산리오.zip</title>`, `meta description`, `canonical`, `og:*`, `Product` + `BreadcrumbList` JSON-LD, 관련 상품 4~6개 내부 링크가 들어가고, 없는 상품이면 404 + `X-Robots-Tag: noindex`입니다.
+- `/sitemap.xml` — 홈(`priority 1.0`) + `/post/*` 전부(`0.7`, weekly) + `/item/*` 전부(`0.8`, weekly)를 동적으로 생성합니다.
+- 홈(`index.html`) `<head>`에는 `<link rel="canonical" href="https://sanrio-zip.9uuu95.workers.dev/" />`가 들어 있습니다.
+
 ## 데이터 갱신 참고
 
 - 일정·상품·시세 데이터는 `index.html` 안의 `EVENTS`, `PRODUCTS`, `PRESETS`, `DEFAULT_POSTS`, `POST_TR`에 들어 있습니다. (2026-12-22 기준 공식 페이지·보도자료로 확인한 내용)
+- `DEFAULT_POSTS` 제목은 검색어가 앞쪽에 오도록 `산리오 … — 12/30 오전 업데이트` 형식으로 작성합니다. `id`·`date`·`body` 구조는 그대로 유지합니다.
 - 커뮤니티 글·댓글·추천·조회는 Supabase(`posts`, `comments` 테이블과 `inc_post_view`, `inc_post_like` RPC)에 실시간 저장됩니다.
 - 시세 그래프는 조작 방지를 위해 읽기 전용이며, 정가·공개 시세 기준 참고용입니다. 실제 가격은 번개장터·메루카리 검색 링크와 공식 판매처에서 확인하세요. 가격 정보가 확인되지 않은 품목은 `가격 미확인`으로 표시됩니다.
